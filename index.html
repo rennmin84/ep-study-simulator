@@ -103,16 +103,17 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
 .modal h3 .t { margin-left: auto; font-family: var(--font-mono); color: var(--accent); text-transform: none; letter-spacing: 0; }
 .modal textarea { background: #0d1114; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; min-height: 90px; resize: vertical; }
 .modal .row { justify-content: flex-end; }
-.popover { position: absolute; right: 8px; top: 8px; z-index: 5; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 12px 16px; width: 440px; max-height: calc(100% - 16px); overflow: auto; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+/* Setting: in the middle of the screen, never a scroll bar. The rows (--rows, set in app.js) shrink in a low window; 100px is all the rest */
+.popover { --rh: clamp(12px, calc((100vh - 100px) / var(--rows, 14)), 29px); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 12px 16px; width: 440px; max-width: calc(100vw - 16px); box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .popover h3 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
-.chrow { display: grid; grid-template-columns: 22px 1fr 56px 46px 28px 28px 72px; align-items: center; gap: 8px; padding: 2px 0; font-family: var(--font-mono); font-size: 14px; }
-.chrow button { background: var(--panel-2); border: 1px solid var(--line); border-radius: 3px; width: 28px; height: 25px; padding: 0; }
-.chrow input[type=checkbox] { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
-.chrow input[type=color] { width: 32px; height: 25px; padding: 2px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
+.chrow { display: grid; grid-template-columns: 22px 1fr 56px 46px 28px 28px 72px; align-items: center; gap: 8px; height: var(--rh); font-family: var(--font-mono); font-size: min(14px, calc(var(--rh) - 2px)); line-height: 1; }
+.chrow button { background: var(--panel-2); border: 1px solid var(--line); border-radius: 3px; width: 28px; height: calc(var(--rh) - 4px); padding: 0; line-height: 1; }
+.chrow input[type=checkbox] { width: 16px; height: min(16px, calc(var(--rh) - 2px)); margin: 0; accent-color: var(--accent); }
+.chrow input[type=color] { width: 32px; height: calc(var(--rh) - 4px); padding: 2px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
 .chrow input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
 .chrow input[type=color]::-webkit-color-swatch { border: 0; border-radius: 2px; }
 .chrow input[type=color], .chrow .iv { justify-self: center; }
-.chrow.chhead { position: sticky; top: -12px; z-index: 1; background: var(--panel); border-bottom: 1px solid var(--line); padding: 4px 0; margin-bottom: 4px; font-family: var(--font-ui); font-size: 13px; color: var(--muted); text-align: center; }
+.chrow.chhead { height: auto; border-bottom: 1px solid var(--line); padding: 4px 0; margin-bottom: 4px; font-family: var(--font-ui); font-size: 13px; color: var(--muted); text-align: center; }
 .chhead :first-child { grid-column: span 2; text-align: left; }
 .chhead .gh { grid-column: span 3; }
 .chrow .g { width: 46px; text-align: right; color: var(--muted); }
@@ -301,13 +302,15 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
       </div>
       <span class="clock" id="clock">t 0.0 s</span>
     </div>
-    <div class="popover" id="channelsPop" hidden>
-      <h3>Setting</h3>
+  </section>
+  </div>
+
+  <div class="modal" id="channelsPop" hidden role="dialog" aria-modal="true" aria-labelledby="channelsTitle">
+    <div class="popover">
+      <h3 id="channelsTitle">Setting</h3>
       <div class="chrow chhead"><span>Channel</span><span>Color</span><span class="gh">Gain</span><span title="Interval between beats, in ms">Interval</span></div>
       <div id="chList"></div>
-      <p class="fine">Gain and color change the display only. <button class="linkbtn" id="btnColorReset" style="text-decoration:underline">Reset colors</button></p>
     </div>
-  </section>
   </div>
 
   <div class="modal" id="noteDlg" hidden role="dialog" aria-modal="true" aria-labelledby="noteDlgTitle">
@@ -3051,10 +3054,19 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
   $('speed').addEventListener('change', (e) => { S.speed = +e.target.value; if (!S.live) syncScroll(); });
   function toggleLadder(on) { S.ladder = on; ladCanvas.hidden = !on; $('btnLadder').setAttribute('aria-pressed', String(on)); }
   $('btnLadder').addEventListener('click', () => toggleLadder(!S.ladder));
-  $('btnChannels').addEventListener('click', () => { const p = $('channelsPop'); p.hidden = !p.hidden; $('btnChannels').setAttribute('aria-pressed', String(!p.hidden)); renderChannels(); });
+  const settingOpen = () => !$('channelsPop').hidden;
+  function showSetting(on) {
+    $('channelsPop').hidden = !on; $('btnChannels').setAttribute('aria-pressed', String(on));
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    if (on) renderChannels();
+  }
+  $('btnChannels').addEventListener('click', () => showSetting(!settingOpen()));
+  $('channelsPop').addEventListener('mousedown', (e) => { if (e.target === $('channelsPop')) showSetting(false); });
   function renderChannels() {
     const box = $('chList'); box.innerHTML = '';
-    for (const c of CH.filter((c) => (S.view === '12' ? c.in12 : c.inEgm))) {
+    const list = CH.filter((c) => (S.view === '12' ? c.in12 : c.inEgm));
+    $('channelsPop').style.setProperty('--rows', list.length);   // the row height follows from it, so the list never scrolls
+    for (const c of list) {
       const row = document.createElement('div'); row.className = 'chrow';
       const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = c.on; cb.id = 'ch_' + c.idx; cb.setAttribute('aria-label', 'Show ' + c.id);
       cb.addEventListener('change', () => { c.on = cb.checked; });
@@ -3073,7 +3085,6 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
       row.append(cb, nm, col, gv, m, p, iv); box.appendChild(row);
     }
   }
-  $('btnColorReset').addEventListener('click', () => { for (const c of CH) c.tint = null; renderChannels(); renderSites(); });
   $('scroll').addEventListener('input', () => { setPlay(0); const v = $('scroll').value; if (S.live) { freeze(); $('scroll').value = v; } setFromScroll(); });
 
   function pacingStops() {
@@ -3272,6 +3283,11 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
       return;
     }
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (settingOpen()) {
+      if (e.key === 'F5') e.preventDefault();
+      else if (!e.repeat && (e.key === 'Escape' || keyChar(e) === 's')) { e.preventDefault(); showSetting(false); }
+      return;
+    }
     if (caseMenuOpen()) { caseMenuKey(e); return; }
     const fk = !e.shiftKey && { F5: 'burst', F8: 'extra', F9: 'hisPVC' }[e.key];
     if (fk) {
