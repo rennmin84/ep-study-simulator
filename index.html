@@ -4,6 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<script>
+(() => {
+  if (!matchMedia('(pointer: coarse)').matches) return;
+  const MIN_W = 1280, MIN_H = 720;   // the smallest window the layout is made for
+  const root = document.documentElement, meta = document.querySelector('meta[name="viewport"]');
+  root.classList.add('phone');
+  let width = 0, height = 0, held;
+  const typing = () => { const e = document.activeElement; return !!e && (e.tagName === 'TEXTAREA' || (e.tagName === 'INPUT' && !/range|checkbox|color/.test(e.type))); };
+  function setWidth(w) {
+    if (Math.abs(w - width) < 2) return;
+    width = w;
+    meta.content = 'width=' + w + ', user-scalable=no';   // the browser scales a page of this width to the screen
+  }
+  function fit() {
+    const now = screen.orientation ? screen.orientation.type : window.orientation;
+    if (now === held && typing()) return;
+    held = now;
+    const ratio = innerWidth / innerHeight, wide = ratio > 1;
+    const w = wide ? Math.max(MIN_W, Math.round(MIN_H * ratio)) : MIN_W, h = wide ? Math.floor(w / ratio) : MIN_H;
+    setWidth(w);
+    if (h === height && root.style.getPropertyValue('--vw') === w / 100 + 'px') return;
+    height = h;
+    root.style.setProperty('--vw', w / 100 + 'px');
+    root.style.setProperty('--vh', h / 100 + 'px');
+    if (document.body) dispatchEvent(new Event('resize'));   // the app lays out again for the new size
+  }
+  setWidth(MIN_W);
+  fit();
+  for (const e of ['DOMContentLoaded', 'load', 'resize', 'orientationchange']) addEventListener(e, fit);
+  addEventListener('orientationchange', () => setTimeout(fit, 400));   // iOS reports the new size late
+  addEventListener('focusout', () => setTimeout(fit, 400));
+  addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+})();
+
+</script>
 </head>
 <body>
 <title>EP study simulator</title>
@@ -26,6 +61,7 @@
   --hra: #b8f2c9; --his: #f4e04d; --cs: #46c7f0; --rva: #ff6fae; --ecg: #ffffff;
   --font-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --vw: 1vw; --vh: 1vh;   /* 1% of the screen of the app; on a phone set in phone.js */
   color-scheme: dark;
 }
 html, body { height: 100%; }
@@ -35,6 +71,10 @@ body {
   padding-block: 8px; box-sizing: border-box; overflow: hidden;
 }
 * { box-sizing: border-box; }
+/* phones and tablets (phone.js): the body is the screen of a computer. Its transform makes the windows inside (position: fixed) keep to it */
+html.phone { padding: 0; overflow: hidden; overscroll-behavior: none; background: #000; touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.phone body { width: calc(100 * var(--vw)); height: calc(100 * var(--vh)); transform: translateZ(0); }
+.phone canvas { touch-action: none; }  /* a finger draws a caliper */
 button, select, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -102,13 +142,13 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
 .linkbtn { background: none; border: 0; padding: 0; color: var(--muted); font-size: 11px; }
 .linkbtn:hover { color: var(--fg); }
 .modal { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; }
-.modal .box { width: min(440px, 90vw); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.modal .box { width: min(440px, calc(90 * var(--vw))); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .modal h3 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; display: flex; gap: 8px; }
 .modal h3 .t { margin-left: auto; font-family: var(--font-mono); color: var(--accent); text-transform: none; letter-spacing: 0; }
 .modal textarea { background: #0d1114; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; min-height: 90px; resize: vertical; }
 .modal .row { justify-content: flex-end; }
 /* Setting: in the middle of the screen, never a scroll bar. The rows (--rows, set in app.js) shrink in a low window; 100px is all the rest */
-.popover { --rh: clamp(12px, calc((100vh - 100px) / var(--rows, 14)), 29px); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 12px 16px; width: 440px; max-width: calc(100vw - 16px); box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.popover { --rh: clamp(12px, calc((calc(100 * var(--vh)) - 100px) / var(--rows, 14)), 29px); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 12px 16px; width: 440px; max-width: calc(calc(100 * var(--vw)) - 16px); box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .popover h3 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
 .chrow { display: grid; grid-template-columns: 22px 1fr 56px 46px 28px 28px 72px; align-items: center; gap: 8px; height: var(--rh); font-family: var(--font-mono); font-size: min(14px, calc(var(--rh) - 2px)); line-height: 1; }
 .chrow button { background: var(--panel-2); border: 1px solid var(--line); border-radius: 3px; width: 28px; height: calc(var(--rh) - 4px); padding: 0; line-height: 1; }
@@ -145,7 +185,7 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
 .steptab svg, .stepgo svg { flex: none; width: 6px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .steptab[hidden], .steps[hidden] { display: none; }
 .panel.nosteps { grid-template-columns: 340px minmax(0, 1fr); }  /* a bradycardia: Case and Stimulator only */
-.steps { width: clamp(236px, 18vw, 300px); }
+.steps { width: clamp(236px, calc(18 * var(--vw)), 300px); }
 .steps h2 button { width: 18px; height: 15px; padding: 0; background: none; border: 0; color: var(--muted); font-size: 16px; line-height: 15px; }
 .steps h2 button:hover { color: var(--fg); }
 .dotrow { display: flex; align-items: center; justify-content: space-between; font-size: 11px; line-height: 14px; color: var(--muted); white-space: nowrap; }
@@ -249,7 +289,7 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
 
 /* learning guide: a large window over the tracings */
 .modal.guide { background: rgba(0,0,0,0.72); }
-.gbox { width: min(1360px, 96vw); height: 92vh; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; display: flex; flex-direction: column; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.gbox { width: min(1360px, calc(96 * var(--vw))); height: calc(92 * var(--vh)); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; display: flex; flex-direction: column; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .ghead { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .ghead h2 { margin: 0; font-size: 15px; font-weight: 600; }
 .gpick { display: inline-flex; flex-wrap: wrap; gap: 8px 12px; }
@@ -304,7 +344,7 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
 .home { position: fixed; inset: 0; z-index: 30; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
 .home h1 { margin: 0; font-family: var(--font-mono); font-size: 30px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .home h1 b { color: var(--fg); font-weight: 600; }
-.homelist { width: min(500px, 92vw); display: flex; flex-direction: column; gap: 10px; }
+.homelist { width: min(500px, calc(92 * var(--vw))); display: flex; flex-direction: column; gap: 10px; }
 .homelist button { display: flex; flex-direction: column; gap: 2px; padding: 13px 18px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
 .homelist button:hover, .homelist button:focus-visible { background: var(--panel-2); border-color: var(--accent); }
 .homelist b { font-size: 18px; font-weight: 600; }
@@ -318,9 +358,9 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
 .homeback { position: absolute; top: 12px; right: 16px; }
 
 /* shortcuts: a picture of the screen with labels, as large as the window allows without a scroll bar */
-.gbox.keys { width: auto; height: auto; max-width: 96vw; max-height: 96vh; }
+.gbox.keys { width: auto; height: auto; max-width: calc(96 * var(--vw)); max-height: calc(96 * var(--vh)); }
 .kbody { padding: 14px; min-height: 0; overflow: auto; }
-.kshot { position: relative; container-type: inline-size; width: min(calc(96vw - 32px), calc((96vh - 90px) * 1280 / 760)); border: 1px solid var(--line); }
+.kshot { position: relative; container-type: inline-size; width: min(calc(calc(96 * var(--vw)) - 32px), calc((calc(96 * var(--vh)) - 90px) * 1280 / 760)); border: 1px solid var(--line); }
 .kshot img { display: block; width: 100%; height: auto; }
 .kshot .spot { position: absolute; border: 1.5px solid var(--accent); border-radius: 3px; }
 .kshot .spot.middle { border: 0; }
@@ -1297,7 +1337,7 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
 </script>
 <script>
 /* Surface 12-lead waveforms for sinus P waves and for ventricular beats conducted over the
- * His-Purkinje system. Values were measured from the reference 12-lead 
+ * His-Purkinje system. Values were measured from the reference 12-lead
  * (25 mm/s, 10 mm/mV): amplitudes in mV, times in ms. Every other activation (paced, ectopic,
  * retrograde) goes through the schematic dipole at the end of this file.
  *
@@ -1819,12 +1859,12 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
 
 </script>
 <script>
-/* Learning guide: what to look for in each case.
+/* Learning guide: what to look for in each case (Dec 23, 2026).
  *
  * Text only. Every number about the simulator comes from the facts F (scripts/facts.js measures them on the model and
  * build.js inlines them as EPS_FACTS), so the guide follows the model and cannot drift from it. The bold line of a row
  * (LEAD) is worded by one function for all cases; the sentence under it is written per case (TEXT) and left out when
- * there is nothing to add. As short as possible. [[Knight 2000]] is a link to the paper (REFS).
+ * there is nothing to add. As short as possible (Dec 23, 2026). [[Knight 2000]] is a link to the paper (REFS).
  */
 (function (root) {
   'use strict';
@@ -1931,7 +1971,7 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
   const LATERAL = 'Longer than the RP: the A starts at the lateral wall and reaches the septum late.';
   const PRE_SITES = (f) => { const x = f.preexcitation.sites; return `HRA: QRS ${x.HRA.qrs} ms at CL 600, ${x.fast.qrs} ms at ${x.fast.cl}. CS 1-2: ${x.CS.qrs} ms already at 600, and the delta wave starts ${x.CS.sv} ms after the stimulus instead of ${x.HRA.sv} ms ([[Denes 1977]]).`; };
 
-  const LEAD_IDS = ['II', 'III', 'aVF', 'V1'];
+  const LEAD_IDS = ['II', 'III', 'aVF', 'V1'];   // the only leads the guide discusses for the P wave (Dec 23, 2026)
   function pText(p) {
     const has = (s) => LEAD_IDS.filter((id) => p[id] === s), out = [];
     for (const [s, word] of [['−', 'negative'], ['+', 'positive'], ['0', 'flat']]) if (has(s).length) out.push(word + ' in ' + list(has(s)));
@@ -2773,8 +2813,13 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
   const chColor = (c) => c.tint || colors[c.color] || css(c.color);
   let MONO = 'monospace';
   function readColors() { MONO = css('--font-mono'); for (const k of ['--hra', '--his', '--cs', '--rva', '--ecg', '--muted', '--accent', '--fg', '--danger', '--line']) colors[k] = css(k); }
+  const isPhone = document.documentElement.classList.contains('phone');
+  function pixelRatio() {
+    const r = window.devicePixelRatio || 1;
+    return isPhone && window.visualViewport ? Math.max(1, Math.min(r, r * visualViewport.scale)) : r;
+  }
   function sizeCanvas(cv) {
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = pixelRatio();
     const w = cv.clientWidth, h = cv.clientHeight;
     if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
     const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return ctx;
@@ -2852,7 +2897,7 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
     const ctx = sizeCanvas(egmCanvas);
     const W = egmCanvas.clientWidth, H = egmCanvas.clientHeight;
     const pxPerMs = S.speed * PX_PER_MM / 1000;
-    const dpr = window.devicePixelRatio || 1, q = Math.max(1, Math.round(dpr));
+    const dpr = pixelRatio(), q = Math.max(1, Math.round(dpr));
     const spp = q / dpr / pxPerMs, cols = (W - GUTTER) * dpr / q;
     let p0 = S.viewEnd / spp - cols;
     if (!S.live && !S.play) p0 = Math.round(p0 * q) / q;
@@ -3101,7 +3146,7 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
         : '<button disabled>' + esc(c) + '</button>').join('') + '</div></div>').join('') + '</div>').join('') + '</div>';
     showCaseGroup(known ? caseGroup(S.kind).id : 'narrow');   // the same group for every unknown case, and before the first case
     caseMenu.hidden = false;
-    caseMenu.style.left = r.left + 'px'; caseMenu.style.maxHeight = (home ? innerHeight - r.bottom : r.top) - 14 + 'px';
+    caseMenu.style.left = r.left + 'px'; caseMenu.style.maxHeight = (home ? document.body.clientHeight - r.bottom : r.top) - 14 + 'px';
     caseMenu.style.top = (home ? r.bottom + 6 : Math.max(8, r.top - 6 - caseMenu.offsetHeight)) + 'px';
     btn.setAttribute('aria-expanded', 'true');
     (caseMenu.querySelector('[aria-current]') || caseMenu.querySelector('[aria-pressed="true"]')).focus();
@@ -3580,8 +3625,8 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
       m.appendChild(b);
     }
     document.body.appendChild(m);
-    m.style.left = Math.min(x, innerWidth - m.offsetWidth - 4) + 'px';
-    m.style.top = Math.min(y, innerHeight - m.offsetHeight - 4) + 'px';
+    m.style.left = Math.min(x, document.body.clientWidth - m.offsetWidth - 4) + 'px';
+    m.style.top = Math.min(y, document.body.clientHeight - m.offsetHeight - 4) + 'px';
     siteMenu = m;
   }
   document.addEventListener('pointerdown', (e) => { if (siteMenu && !siteMenu.contains(e.target)) closeSiteMenu(); }, true);
