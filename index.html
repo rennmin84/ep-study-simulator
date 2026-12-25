@@ -7,7 +7,7 @@
 </head>
 <body>
 <title>EP study simulator</title>
-<meta name="description" content="An interactive electrophysiology study simulator for teaching. A recording-system style screen shows intracardiac electrograms, a 12-lead ECG and a ladder diagram while you pace from HRA, CS, His and RV catheters. Practice basic EPS, induce and terminate AVNRT, orthodromic AVRT, PJRT, junctional and atrial tachycardia, try differential pacing, ventricular overdrive pacing and His-synchronous PVCs, and measure the intervals with calipers.">
+<meta name="description" content="An interactive electrophysiology study simulator for teaching. A recording-system style screen shows intracardiac electrograms, a 12-lead ECG and a ladder diagram while you pace from HRA, CS, His and RV catheters. Practice basic EPS, induce and terminate AVNRT, orthodromic AVRT, PJRT, junctional and atrial tachycardia, try differential pacing, ventricular overdrive pacing, His-synchronous PVCs and late atrial premature beats, and measure the intervals with calipers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
@@ -145,7 +145,7 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
 .casemenu .panes { display: grid; padding: 8px; }
 .casemenu .pane { grid-area: 1 / 1; min-width: 296px; }
 .casemenu .pane:not(.on) { visibility: hidden; }
-.casemenu .grp { display: grid; grid-template-columns: 62px 1fr; padding: 4px 0; }
+.casemenu .grp { display: grid; grid-template-columns: 68px 1fr; padding: 4px 0; }
 .casemenu .grp + .grp { border-top: 1px solid var(--line); }
 .casemenu .grp > span { padding: 5px 0 5px 8px; font-size: 11px; line-height: 17px; color: var(--muted); }
 .casemenu .grp > div { display: flex; flex-direction: column; }
@@ -391,7 +391,7 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
 </div>
 
 <script>
-window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"aS1":{"ok":400,"first":66,"last":110,"then":{"cl":390,"how":"block"},"induces":null},"aS2":{"jump":null,"block":310,"erp":240,"shortest":{"s2":320,"x":141,"h":null},"induces":null,"echo":{},"x500":71},"vS1":{"RVA":{"sa":124,"first":"His"},"RVB":{"sa":149,"first":"His"},"ok":390,"first":124,"last":162,"then":{"cl":380,"how":"block"},"induces":null},"vS2":{"jump":null,"block":320,"erp":240,"shortest":{"s2":330,"x":178,"h":77},"induces":null,"echo":{},"x500":127},"ph":{"cl":600,"tachy":false,"his":{"sa":49,"sh":0,"first":"His"},"v":{"sa":149,"sh":100,"first":"His"},"d":100,"quiet":true},"start":null,"self":null,"t":null},"avnrt":{"sinus":{"cl":752,"ah":60,"hv":45,"pr":144,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"aS1":{"ok":460,"first":64,"last":124,"then":{"cl":450,"how":"jump"},"induces":[410,390]},"aS2":{"jump":{"s2":390,"from":124,"to":232,"site":""},"block":260,"erp":240,"shortest":{"s2":270,"x":319,"h":null},"induces":[340,290],"echo":{"1":[370,280,270],"2":[360,350]},"x500":75},"vS1":{"RVA":{"sa":143,"first":"His"},"RVB":{"sa":168,"first":"His"},"ok":270,"first":143,"last":181,"then":{"cl":260,"how":"starts"},"induces":[300,270]},"vS2":{"jump":null,"block":320,"erp":240,"shortest":{"s2":330,"x":181,"h":77},"induces":null,"echo":{},"x500":144},"ph":{"cl":600,"tachy":false,"his":{"sa":68,"sh":0,"first":"His"},"v":{"sa":168,"sh":100,"first":"His"},"d":100,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":314,"vcl":314,"av":"1:1","ah":238,"hv":45,"va":31,"ha":76,"first":"His","order":[["His",0],["CS 9-10",15],["CS 7-8",27],["CS 5-6",39],["HRA",40],["CS 3-4",51],["CS 1-2",63]],"rp":67,"rp2":null,"pr":247,"p":{"I":"−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"+/−","V2":"−","V3":"0","V4":"0","V5":"−/+","V6":"−/+"},"cl":280},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":150,"cppi":154,"sa":170,"saVa":139},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":202,"cppi":206,"sa":191,"saVa":160}},"ppiByCl":[[300,141],[290,144],[280,150],[270,160]],"aod":{"cl":280,"seq":"A-H-A","va":[59,59],"goesOn":true},"pvc":{"RVA":{"late":null,"most":null,"stop":null},"HIS":{"late":null,"most":null,"stop":null}},"stops":{"RVA":240,"HRA":250}},"avnrt21":{"sinus":{"cl":752,"ah":60,"hv":45,"pr":144,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"aS1":{"ok":450,"first":63,"last":110,"then":{"cl":440,"how":"starts"},"induces":[440,270]},"aS2":{"jump":{"s2":370,"from":132,"to":275,"site":""},"block":null,"erp":240,"shortest":{"s2":250,"x":279,"h":null},"induces":[370,250],"echo":{},"x500":73},"vS1":{"RVA":{"sa":125,"first":"His"},"RVB":{"sa":150,"first":"His"},"ok":330,"first":125,"last":136,"then":{"cl":320,"how":"starts"},"induces":[300,260]},"vS2":{"jump":null,"block":320,"erp":240,"shortest":{"s2":330,"x":174,"h":77},"induces":null,"echo":{},"x500":127},"ph":{"cl":600,"tachy":false,"his":{"sa":50,"sh":0,"first":"His"},"v":{"sa":150,"sh":100,"first":"His"},"d":100,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":313,"vcl":626,"av":"A > V","ah":281,"hv":45,"va":-13,"ha":32,"first":"His","order":[["His",0],["CS 9-10",15],["CS 7-8",27],["CS 5-6",39],["HRA",40],["CS 3-4",51],["CS 1-2",63]],"rp":23,"rp2":336,"pr":290,"p":{"I":"−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"+/−","V2":"−","V3":"0","V4":"0","V5":"−/+","V6":"−/+"},"cl":280},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-A-V","withHis":"V-H-A-H-A-V","pseudo":true,"ppi":204,"cppi":193,"sa":165,"saVa":178},"RVB":{"va11":true,"stops":false,"response":"V-A-A-V","withHis":"V-H-A-H-A-V","pseudo":true,"ppi":255,"cppi":244,"sa":186,"saVa":199}},"ppiByCl":[[300,194],[290,197],[280,204],[270,216]],"aod":{"cl":280,"seq":"A-H-A","va":[-13,-3],"goesOn":true},"pvc":{"RVA":{"late":null,"most":null,"stop":null},"HIS":{"late":null,"most":null,"stop":null}},"stops":{"RVA":null,"HRA":null}},"avnrtFS":{"sinus":{"cl":752,"ah":60,"hv":45,"pr":143,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"aS1":{"ok":430,"first":61,"last":67,"then":{"cl":420,"how":"starts"},"induces":[420,330]},"aS2":{"jump":null,"block":260,"erp":240,"shortest":{"s2":270,"x":121,"h":null},"induces":[400,270],"echo":{},"x500":62},"vS1":{"RVA":{"sa":120,"first":"His"},"RVB":{"sa":145,"first":"His"},"ok":400,"first":120,"last":151,"then":{"cl":390,"how":"starts"},"induces":[390,370]},"vS2":{"jump":{"s2":340,"from":166,"to":407,"site":"CS 9-10"},"block":320,"erp":240,"shortest":{"s2":330,"x":415,"h":77},"induces":[340,330],"echo":{},"x500":122},"ph":{"cl":600,"tachy":false,"his":{"sa":45,"sh":0,"first":"His"},"v":{"sa":145,"sh":100,"first":"His"},"d":100,"quiet":true},"start":["extra","RVA"],"self":null,"t":{"tcl":395,"vcl":395,"av":"1:1","ah":72,"hv":45,"va":278,"ha":323,"first":"CS 9-10","order":[["CS 9-10",0],["His",10],["CS 7-8",12],["CS 5-6",24],["CS 3-4",36],["CS 1-2",48],["HRA",50]],"rp":294,"rp2":null,"pr":101,"p":{"I":"+/−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"−/+/−","V2":"+","V3":"0","V4":"0","V5":"−/+","V6":"−/+"},"cl":370},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-A-V","withHis":"V-A-H-A-H-V","pseudo":"vaLong","ppi":156,"cppi":156,"sa":399,"saVa":141},"RVB":{"va11":true,"stops":false,"response":"V-A-A-V","withHis":"V-A-H-A-H-V","pseudo":"vaLong","ppi":211,"cppi":211,"sa":424,"saVa":166}},"ppiByCl":[[380,145],[370,156],[360,172],[350,null]],"aod":{"cl":370,"seq":"A-H-A","va":[292,292],"goesOn":true},"pvc":{"RVA":{"late":{"h":-90,"adv":9},"most":null,"stop":null},"HIS":{"late":null,"most":null,"stop":null}},"stops":{"RVA":280,"HRA":null}},"ortLL":{"sinus":{"cl":752,"ah":95,"hv":45,"pr":178,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"aS1":{"ok":430,"first":95,"last":96,"then":{"cl":420,"how":"starts"},"induces":[420,300]},"aS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":144,"h":null},"induces":[420,250],"echo":{},"x500":95},"vS1":{"RVA":{"sa":155,"first":"CS 1-2"},"RVB":{"sa":155,"first":"CS 1-2"},"ok":300,"first":155,"last":168,"then":{"cl":290,"how":"starts"},"induces":[340,300]},"vS2":{"jump":null,"block":280,"erp":240,"shortest":{"s2":290,"x":167,"h":80},"induces":[320,290],"echo":{},"x500":155},"ph":{"cl":600,"tachy":false,"his":{"sa":155,"sh":0,"first":"CS 1-2"},"v":{"sa":155,"sh":100,"first":"CS 1-2"},"d":0,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":346,"vcl":346,"av":"1:1","ah":103,"hv":45,"va":197,"ha":242,"first":"CS 1-2","order":[["CS 1-2",0],["CS 3-4",12],["CS 5-6",24],["CS 7-8",36],["CS 9-10",48],["His",63],["HRA",95]],"rp":164,"rp2":null,"pr":182,"p":{"I":"−","II":"−","III":"+","aVR":"+","aVL":"−","aVF":"−","V1":"+","V2":"+","V3":"+","V4":"0","V5":"−","V6":"−"},"cl":320},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":52,"cppi":44,"sa":163,"saVa":29},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":82,"cppi":74,"sa":163,"saVa":29}},"ppiByCl":[[330,46],[320,52],[310,61]],"aod":{"cl":320,"seq":"A-H-A","va":[201,201],"goesOn":true},"pvc":{"RVA":{"late":{"h":10,"adv":9},"most":{"h":0,"adv":18},"stop":{"h":-50,"s2":236,"reachedA":false}},"HIS":{"late":{"h":10,"adv":9},"most":{"h":0,"adv":18},"stop":null}},"stops":{"RVA":280,"HRA":null}},"ortPS":{"sinus":{"cl":752,"ah":64,"hv":45,"pr":148,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"aS1":{"ok":450,"first":68,"last":80,"then":{"cl":440,"how":"starts"},"induces":[440,260]},"aS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":120,"h":null},"induces":[430,250],"echo":{},"x500":74},"vS1":{"RVA":{"sa":90,"first":"CS 9-10"},"RVB":{"sa":60,"first":"CS 9-10"},"ok":260,"first":90,"last":103,"then":null,"induces":null},"vS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":102,"h":134},"induces":null,"echo":{},"x500":90},"ph":{"cl":600,"tachy":false,"his":{"sa":60,"sh":0,"first":"CS 9-10"},"v":{"sa":60,"sh":100,"first":"CS 9-10"},"d":0,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":295,"vcl":295,"av":"1:1","ah":124,"hv":45,"va":126,"ha":171,"first":"CS 9-10","order":[["CS 9-10",0],["CS 7-8",12],["His",15],["CS 5-6",24],["CS 3-4",36],["CS 1-2",48],["HRA",50]],"rp":141,"rp2":null,"pr":154,"p":{"I":"−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"+","V2":"+","V3":"0","V4":"0","V5":"−","V6":"−"},"cl":270},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-A-H-V","pseudo":null,"ppi":24,"cppi":4,"sa":100,"saVa":-11},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-A-H-V","pseudo":null,"ppi":24,"cppi":4,"sa":70,"saVa":-41}},"ppiByCl":[[280,13],[270,24],[260,39],[250,null]],"aod":{"cl":270,"seq":"A-H-A","va":[130,130],"goesOn":true},"pvc":{"RVA":{"late":{"h":50,"adv":8},"most":{"h":20,"adv":33},"stop":{"h":10,"s2":245,"reachedA":false}},"HIS":{"late":{"h":80,"adv":8},"most":{"h":50,"adv":33},"stop":{"h":40,"s2":245,"reachedA":false}}},"stops":{"RVA":250,"HRA":null}},"ortRFW":{"sinus":{"cl":752,"ah":64,"hv":45,"pr":148,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"aS1":{"ok":480,"first":68,"last":76,"then":{"cl":470,"how":"starts"},"induces":[470,260]},"aS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":120,"h":null},"induces":[460,250],"echo":{},"x500":74},"vS1":{"RVA":{"sa":110,"first":"HRA"},"RVB":{"sa":90,"first":"HRA"},"ok":260,"first":110,"last":120,"then":null,"induces":null},"vS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":120,"h":134},"induces":null,"echo":{},"x500":110},"ph":{"cl":600,"tachy":false,"his":{"sa":90,"sh":0,"first":"HRA"},"v":{"sa":90,"sh":100,"first":"HRA"},"d":0,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":306,"vcl":306,"av":"1:1","ah":117,"hv":45,"va":144,"ha":189,"first":"HRA","order":[["HRA",0],["His",15],["CS 9-10",30],["CS 7-8",42],["CS 5-6",54],["CS 3-4",66],["CS 1-2",78]],"rp":129,"rp2":null,"pr":177,"p":{"I":"+","II":"+","III":"−","aVR":"−","aVL":"+","aVF":"0","V1":"−","V2":"−","V3":"−","V4":"0","V5":"+","V6":"+"},"cl":280},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-A-H-V","pseudo":null,"ppi":20,"cppi":3,"sa":116,"saVa":-13},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-A-H-V","pseudo":null,"ppi":30,"cppi":13,"sa":96,"saVa":-33}},"ppiByCl":[[290,11],[280,20],[270,31]],"aod":{"cl":280,"seq":"A-H-A","va":[146,146],"goesOn":true},"pvc":{"RVA":{"late":{"h":50,"adv":9},"most":{"h":0,"adv":52},"stop":{"h":-20,"s2":226,"reachedA":false}},"HIS":{"late":{"h":70,"adv":9},"most":{"h":10,"adv":59},"stop":{"h":0,"s2":216,"reachedA":false}}},"stops":{"RVA":240,"HRA":null}},"ortLLm":{"sinus":{"cl":752,"ah":76,"hv":14,"pr":128,"qrs":105,"lead":31,"delta":{"I":"−","II":"+","III":"+","aVR":"−","aVL":"−","aVF":"+","V1":"+","V2":"+","V3":"+","V4":"+","V5":"−","V6":"−"}},"preexcitation":{"s1":{"first":[600,35],"last":[330,77],"block":320},"s2":{"first":[500,41],"last":[330,66],"block":320}},"aS1":{"ok":260,"first":80,"last":187,"then":null,"induces":[320,260]},"aS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":135,"h":null},"induces":[320,250],"echo":{},"x500":86},"vS1":{"RVA":{"sa":155,"first":"CS 1-2"},"RVB":{"sa":153,"first":"CS 1-2"},"ok":260,"first":155,"last":167,"then":null,"induces":[340,260]},"vS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":167,"h":107},"induces":[320,280],"echo":{},"x500":155},"ph":{"cl":600,"tachy":false,"his":{"sa":153,"sh":0,"first":"CS 1-2"},"v":{"sa":153,"sh":100,"first":"CS 1-2"},"d":0,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":353,"vcl":353,"av":"1:1","ah":113,"hv":45,"va":195,"ha":240,"first":"CS 1-2","order":[["CS 1-2",0],["CS 3-4",12],["CS 5-6",24],["CS 7-8",36],["CS 9-10",48],["His",63],["HRA",95]],"rp":162,"rp2":null,"pr":191,"p":{"I":"−","II":"−","III":"+","aVR":"+","aVL":"−","aVF":"−","V1":"+","V2":"+","V3":"+","V4":"0","V5":"−","V6":"−"},"cl":320},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":55,"cppi":42,"sa":158,"saVa":26},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":83,"cppi":70,"sa":156,"saVa":24}},"ppiByCl":[[340,45],[330,50],[320,55],[310,61]],"aod":{"cl":320,"seq":"A-H-A","va":[196,196],"goesOn":true},"pvc":{"RVA":{"late":{"h":10,"adv":9},"most":{"h":0,"adv":19},"stop":null},"HIS":{"late":{"h":10,"adv":11},"most":{"h":0,"adv":21},"stop":null}},"stops":{"RVA":230,"HRA":null}},"pjrt":{"sinus":{"cl":752,"ah":63,"hv":45,"pr":146,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"aS1":{"ok":null,"first":null,"last":null,"then":{"cl":600,"how":"starts"},"induces":[600,400]},"aS2":{"jump":null,"block":500,"erp":null,"shortest":{"s2":240,"x":222,"h":null},"induces":[500,230],"echo":{},"x500":null},"vS1":{"RVA":{"sa":229,"first":"CS 9-10"},"RVB":{"sa":199,"first":"CS 9-10"},"ok":510,"first":229,"last":266,"then":{"cl":500,"how":"block"},"induces":[440,400]},"vS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":383,"h":134},"induces":[470,250],"echo":{},"x500":257},"ph":{"cl":600,"tachy":false,"his":{"sa":199,"sh":0,"first":"CS 9-10"},"v":{"sa":199,"sh":100,"first":"CS 9-10"},"d":0,"quiet":null},"start":["wait",14000],"self":{"after":5,"back":[2,6]},"t":{"tcl":441,"vcl":441,"av":"1:1","ah":82,"hv":45,"va":314,"ha":359,"first":"CS 9-10","order":[["CS 9-10",0],["CS 7-8",12],["His",15],["CS 5-6",24],["CS 3-4",36],["CS 1-2",48],["HRA",50]],"rp":329,"rp2":null,"pr":112,"p":{"I":"−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"+","V2":"+","V3":"0","V4":"0","V5":"−","V6":"−"},"cl":410},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":93,"cppi":83,"sa":367,"saVa":68},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":93,"cppi":83,"sa":337,"saVa":38}},"ppiByCl":[[430,52],[420,70],[410,93],[400,125]],"aod":{"cl":410,"seq":"A-H-A","va":[359,362],"goesOn":true},"pvc":{"RVA":{"late":{"h":10,"adv":7},"most":{"h":0,"adv":11},"stop":{"h":-100,"s2":281,"reachedA":false}},"HIS":{"late":{"h":40,"adv":7},"most":{"h":0,"adv":23},"stop":{"h":-70,"s2":281,"reachedA":false}}},"stops":{"RVA":null,"HRA":null}},"dualAVN":{"sinus":{"cl":809,"ah":60,"hv":45,"pr":144,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"aS1":{"ok":460,"first":64,"last":124,"then":{"cl":450,"how":"jump"},"induces":null},"aS2":{"jump":{"s2":390,"from":124,"to":252,"site":""},"block":270,"erp":240,"shortest":{"s2":280,"x":308,"h":null},"induces":null,"echo":{"1":[310,300,290,280]},"x500":75},"vS1":{"RVA":{"sa":124,"first":"His"},"RVB":{"sa":149,"first":"His"},"ok":390,"first":124,"last":162,"then":{"cl":380,"how":"block"},"induces":null},"vS2":{"jump":null,"block":320,"erp":240,"shortest":{"s2":330,"x":178,"h":77},"induces":null,"echo":{},"x500":127},"ph":{"cl":600,"tachy":false,"his":{"sa":49,"sh":0,"first":"His"},"v":{"sa":149,"sh":100,"first":"His"},"d":100,"quiet":true},"start":null,"self":null,"t":null},"avnrtSS":{"sinus":{"cl":752,"ah":60,"hv":45,"pr":144,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"aS1":{"ok":460,"first":64,"last":124,"then":{"cl":450,"how":"starts"},"induces":[450,310]},"aS2":{"jump":{"s2":390,"from":124,"to":245,"site":""},"block":null,"erp":240,"shortest":{"s2":250,"x":250,"h":null},"induces":[390,250],"echo":{},"x500":75},"vS1":{"RVA":{"sa":190,"first":"CS 9-10"},"RVB":{"sa":215,"first":"CS 9-10"},"ok":310,"first":190,"last":222,"then":{"cl":300,"how":"block"},"induces":[310,310]},"vS2":{"jump":null,"block":320,"erp":240,"shortest":{"s2":330,"x":226,"h":77},"induces":null,"echo":{},"x500":191},"ph":{"cl":600,"tachy":false,"his":{"sa":115,"sh":0,"first":"CS 9-10"},"v":{"sa":215,"sh":100,"first":"CS 9-10"},"d":100,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":361,"vcl":361,"av":"1:1","ah":224,"hv":45,"va":92,"ha":137,"first":"CS 9-10","order":[["CS 9-10",0],["CS 7-8",12],["His",15],["CS 5-6",24],["CS 3-4",36],["CS 1-2",48],["HRA",50]],"rp":107,"rp2":null,"pr":254,"p":{"I":"−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"+","V2":"+","V3":"0","V4":"0","V5":"−","V6":"−"},"cl":330},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":146,"cppi":145,"sa":206,"saVa":129},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":200,"cppi":199,"sa":231,"saVa":154}},"ppiByCl":[[350,139],[340,142],[330,146],[320,152]],"aod":{"cl":330,"seq":"A-H-A","va":[95,95],"goesOn":true},"pvc":{"RVA":{"late":null,"most":null,"stop":null},"HIS":{"late":null,"most":null,"stop":null}},"stops":{"RVA":280,"HRA":null}},"jt":{"sinus":{"cl":788,"ah":65,"hv":45,"pr":149,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"aS1":{"ok":400,"first":66,"last":110,"then":{"cl":390,"how":"block"},"induces":null},"aS2":{"jump":null,"block":310,"erp":240,"shortest":{"s2":320,"x":141,"h":null},"induces":null,"echo":{},"x500":71},"vS1":{"RVA":{"sa":133,"first":"His"},"RVB":{"sa":158,"first":"His"},"ok":390,"first":133,"last":165,"then":{"cl":380,"how":"block"},"induces":null},"vS2":{"jump":null,"block":330,"erp":240,"shortest":{"s2":340,"x":177,"h":76},"induces":null,"echo":{},"x500":135},"ph":{"cl":400,"tachy":true,"his":{"sa":81,"sh":0,"first":"His"},"v":{"sa":181,"sh":100,"first":"His"},"d":100,"quiet":null},"start":["wait",16000],"self":{"after":6,"back":[6,7]},"t":{"tcl":431,"vcl":432,"av":"1:1","ah":362,"hv":45,"va":24,"ha":69,"first":"His","order":[["His",0],["CS 9-10",15],["CS 7-8",27],["CS 5-6",39],["HRA",40],["CS 3-4",51],["CS 1-2",63]],"rp":59,"rp2":null,"pr":366,"p":{"I":"−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"+/−","V2":"−","V3":"0","V4":"0","V5":"−/+","V6":"−/+"},"cl":400},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":135,"cppi":148,"sa":156,"saVa":132},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":189,"cppi":202,"sa":181,"saVa":157}},"ppiByCl":[[420,134],[410,134],[400,135],[390,135]],"aod":{"cl":400,"seq":"A-H-H-A","va":[446,446],"goesOn":true},"pvc":{"RVA":{"late":{"h":-90,"adv":10},"most":null,"stop":null},"HIS":{"late":{"h":-100,"adv":7},"most":null,"stop":null}},"stops":{"RVA":null,"HRA":null}},"at":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"aS1":{"ok":400,"first":66,"last":110,"then":{"cl":390,"how":"block"},"induces":[320,260]},"aS2":{"jump":null,"block":310,"erp":240,"shortest":{"s2":320,"x":141,"h":null},"induces":null,"echo":{},"x500":71},"vS1":{"RVA":{"sa":124,"first":"His"},"RVB":{"sa":149,"first":"His"},"ok":390,"first":124,"last":162,"then":{"cl":380,"how":"block"},"induces":null},"vS2":{"jump":null,"block":320,"erp":240,"shortest":{"s2":330,"x":178,"h":77},"induces":null,"echo":{},"x500":127},"ph":{"cl":600,"tachy":false,"his":{"sa":49,"sh":0,"first":"His"},"v":{"sa":149,"sh":100,"first":"His"},"d":100,"quiet":true},"start":["burst","HRA",300,10],"self":null,"t":{"tcl":420,"vcl":420,"av":"1:1","ah":91,"hv":45,"va":284,"ha":329,"first":"CS 9-10","order":[["CS 9-10",0],["His",10],["CS 7-8",12],["CS 5-6",24],["CS 3-4",36],["CS 1-2",48],["HRA",50]],"rp":288,"rp2":null,"pr":132,"p":{"I":"+/−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"−/+/−","V2":"+","V3":"0","V4":"0","V5":"0","V6":"+/−/+"},"cl":390},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-A-V","withHis":"V-H-A-A-H-V","pseudo":null,"ppi":335,"cppi":357,"sa":162,"saVa":-122},"RVB":{"va11":true,"stops":false,"response":"V-A-A-V","withHis":"V-H-A-A-H-V","pseudo":null,"ppi":390,"cppi":412,"sa":187,"saVa":-97}},"ppiByCl":[[410,null],[400,324],[390,335],[380,null]],"aod":{"cl":390,"seq":"A-H-A","va":[275,354],"goesOn":true},"pvc":{"RVA":{"late":null,"most":null,"stop":null},"HIS":{"late":null,"most":null,"stop":null}},"stops":{"RVA":null,"HRA":null}}};
+window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"wide":null,"aS1":{"ok":400,"first":66,"last":110,"then":{"cl":390,"how":"block"},"induces":null},"aS2":{"jump":null,"block":310,"erp":240,"shortest":{"s2":320,"x":141,"h":null},"induces":null,"echo":{},"x500":71},"vS1":{"RVA":{"sa":124,"first":"His"},"RVB":{"sa":149,"first":"His"},"ok":390,"first":124,"last":162,"then":{"cl":380,"how":"block"},"induces":null},"vS2":{"jump":null,"block":320,"erp":240,"shortest":{"s2":330,"x":178,"h":77},"induces":null,"echo":{},"x500":127},"ph":{"cl":600,"tachy":false,"his":{"sa":49,"sh":0,"first":"His"},"v":{"sa":149,"sh":100,"first":"His"},"d":100,"quiet":true},"start":null,"self":null,"t":null},"avnrt":{"sinus":{"cl":752,"ah":60,"hv":45,"pr":144,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"wide":null,"aS1":{"ok":460,"first":64,"last":124,"then":{"cl":450,"how":"jump"},"induces":[410,390]},"aS2":{"jump":{"s2":390,"from":124,"to":232,"site":""},"block":260,"erp":240,"shortest":{"s2":270,"x":319,"h":null},"induces":[340,290],"echo":{"1":[370,280,270],"2":[360,350]},"x500":75},"vS1":{"RVA":{"sa":143,"first":"His"},"RVB":{"sa":168,"first":"His"},"ok":270,"first":143,"last":181,"then":{"cl":260,"how":"starts"},"induces":[300,270]},"vS2":{"jump":null,"block":320,"erp":240,"shortest":{"s2":330,"x":181,"h":77},"induces":null,"echo":{},"x500":144},"ph":{"cl":600,"tachy":false,"his":{"sa":68,"sh":0,"first":"His"},"v":{"sa":168,"sh":100,"first":"His"},"d":100,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":314,"vcl":314,"av":"1:1","qrs":{"width":67,"type":null,"sign":{"I":"+","II":"+","III":"+","aVR":"−","aVL":"−","aVF":"+","V1":"−","V2":"−","V3":"+","V4":"+","V5":"+","V6":"+"}},"hv":45,"vh":null,"diss":false,"ah":238,"va":31,"ha":76,"first":"His","order":[["His",0],["CS 9-10",15],["CS 7-8",27],["CS 5-6",39],["HRA",40],["CS 3-4",51],["CS 1-2",63]],"rp":67,"rp2":null,"pr":247,"p":{"I":"−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"+/−","V2":"−","V3":"0","V4":"0","V5":"−/+","V6":"−/+"},"cl":280},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":150,"cppi":154,"sa":170,"saVa":139},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":202,"cppi":206,"sa":191,"saVa":160}},"ppiByCl":[[300,141],[290,144],[280,150],[270,160]],"aod":{"cl":280,"seq":"A-H-A","va":[59,59],"goesOn":true,"vOff":41},"pvc":{"RVA":{"late":null,"most":null,"stop":null},"HIS":{"late":null,"most":null,"stop":null}},"stops":{"RVA":240,"HRA":250}},"avnrt21":{"sinus":{"cl":752,"ah":60,"hv":45,"pr":144,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"wide":null,"aS1":{"ok":450,"first":63,"last":110,"then":{"cl":440,"how":"starts"},"induces":[440,270]},"aS2":{"jump":{"s2":370,"from":132,"to":275,"site":""},"block":null,"erp":240,"shortest":{"s2":250,"x":279,"h":null},"induces":[370,250],"echo":{},"x500":73},"vS1":{"RVA":{"sa":125,"first":"His"},"RVB":{"sa":150,"first":"His"},"ok":330,"first":125,"last":136,"then":{"cl":320,"how":"starts"},"induces":[300,260]},"vS2":{"jump":null,"block":320,"erp":240,"shortest":{"s2":330,"x":174,"h":77},"induces":null,"echo":{},"x500":127},"ph":{"cl":600,"tachy":false,"his":{"sa":50,"sh":0,"first":"His"},"v":{"sa":150,"sh":100,"first":"His"},"d":100,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":313,"vcl":626,"av":"A > V","qrs":{"width":67,"type":null,"sign":{"I":"+","II":"+","III":"+","aVR":"−","aVL":"−","aVF":"+","V1":"−","V2":"−","V3":"+","V4":"+","V5":"+","V6":"+"}},"hv":45,"vh":null,"diss":false,"ah":281,"va":-13,"ha":32,"first":"His","order":[["His",0],["CS 9-10",15],["CS 7-8",27],["CS 5-6",39],["HRA",40],["CS 3-4",51],["CS 1-2",63]],"rp":23,"rp2":336,"pr":290,"p":{"I":"−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"+/−","V2":"−","V3":"0","V4":"0","V5":"−/+","V6":"−/+"},"cl":280},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-A-V","withHis":"V-H-A-H-A-V","pseudo":true,"ppi":204,"cppi":193,"sa":165,"saVa":178},"RVB":{"va11":true,"stops":false,"response":"V-A-A-V","withHis":"V-H-A-H-A-V","pseudo":true,"ppi":255,"cppi":244,"sa":186,"saVa":199}},"ppiByCl":[[300,194],[290,197],[280,204],[270,216]],"aod":{"cl":280,"seq":"A-H-A","va":[-13,-3],"goesOn":true,"vOff":297},"pvc":{"RVA":{"late":null,"most":null,"stop":null},"HIS":{"late":null,"most":null,"stop":null}},"stops":{"RVA":null,"HRA":null}},"avnrtFS":{"sinus":{"cl":752,"ah":60,"hv":45,"pr":143,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"wide":null,"aS1":{"ok":430,"first":61,"last":67,"then":{"cl":420,"how":"starts"},"induces":[420,330]},"aS2":{"jump":null,"block":260,"erp":240,"shortest":{"s2":270,"x":121,"h":null},"induces":[400,270],"echo":{},"x500":62},"vS1":{"RVA":{"sa":120,"first":"His"},"RVB":{"sa":145,"first":"His"},"ok":400,"first":120,"last":151,"then":{"cl":390,"how":"starts"},"induces":[390,370]},"vS2":{"jump":{"s2":340,"from":166,"to":407,"site":"CS 9-10"},"block":320,"erp":240,"shortest":{"s2":330,"x":415,"h":77},"induces":[340,330],"echo":{},"x500":122},"ph":{"cl":600,"tachy":false,"his":{"sa":45,"sh":0,"first":"His"},"v":{"sa":145,"sh":100,"first":"His"},"d":100,"quiet":true},"start":["extra","RVA"],"self":null,"t":{"tcl":395,"vcl":395,"av":"1:1","qrs":{"width":67,"type":null,"sign":{"I":"+","II":"+","III":"+","aVR":"−","aVL":"−","aVF":"+","V1":"−","V2":"−","V3":"+","V4":"+","V5":"+","V6":"+"}},"hv":45,"vh":null,"diss":false,"ah":72,"va":278,"ha":323,"first":"CS 9-10","order":[["CS 9-10",0],["His",10],["CS 7-8",12],["CS 5-6",24],["CS 3-4",36],["CS 1-2",48],["HRA",50]],"rp":294,"rp2":null,"pr":101,"p":{"I":"+/−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"−/+/−","V2":"+","V3":"0","V4":"0","V5":"−/+","V6":"−/+"},"cl":370},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-A-V","withHis":"V-A-H-A-H-V","pseudo":"vaLong","ppi":156,"cppi":156,"sa":399,"saVa":141},"RVB":{"va11":true,"stops":false,"response":"V-A-A-V","withHis":"V-A-H-A-H-V","pseudo":"vaLong","ppi":211,"cppi":211,"sa":424,"saVa":166}},"ppiByCl":[[380,145],[370,156],[360,172],[350,null]],"aod":{"cl":370,"seq":"A-H-A","va":[292,292],"goesOn":true,"vOff":25},"pvc":{"RVA":{"late":{"h":-90,"adv":9},"most":null,"stop":null},"HIS":{"late":null,"most":null,"stop":null}},"stops":{"RVA":280,"HRA":null}},"ortLL":{"sinus":{"cl":752,"ah":95,"hv":45,"pr":178,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"wide":null,"aS1":{"ok":430,"first":95,"last":96,"then":{"cl":420,"how":"starts"},"induces":[420,300]},"aS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":144,"h":null},"induces":[420,250],"echo":{},"x500":95},"vS1":{"RVA":{"sa":155,"first":"CS 1-2"},"RVB":{"sa":155,"first":"CS 1-2"},"ok":300,"first":155,"last":168,"then":{"cl":290,"how":"starts"},"induces":[340,300]},"vS2":{"jump":null,"block":280,"erp":240,"shortest":{"s2":290,"x":167,"h":80},"induces":[320,290],"echo":{},"x500":155},"ph":{"cl":600,"tachy":false,"his":{"sa":155,"sh":0,"first":"CS 1-2"},"v":{"sa":155,"sh":100,"first":"CS 1-2"},"d":0,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":346,"vcl":346,"av":"1:1","qrs":{"width":67,"type":null,"sign":{"I":"+","II":"+","III":"+","aVR":"−","aVL":"−","aVF":"+","V1":"−","V2":"−","V3":"+","V4":"+","V5":"+","V6":"+"}},"hv":45,"vh":null,"diss":false,"ah":103,"va":197,"ha":242,"first":"CS 1-2","order":[["CS 1-2",0],["CS 3-4",12],["CS 5-6",24],["CS 7-8",36],["CS 9-10",48],["His",63],["HRA",95]],"rp":164,"rp2":null,"pr":182,"p":{"I":"−","II":"−","III":"+","aVR":"+","aVL":"−","aVF":"−","V1":"+","V2":"+","V3":"+","V4":"0","V5":"−","V6":"−"},"cl":320},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":52,"cppi":44,"sa":163,"saVa":29},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":82,"cppi":74,"sa":163,"saVa":29}},"ppiByCl":[[330,46],[320,52],[310,61]],"aod":{"cl":320,"seq":"A-H-A","va":[201,201],"goesOn":true,"vOff":26},"pvc":{"RVA":{"late":{"h":10,"adv":9},"most":{"h":0,"adv":18},"stop":{"h":-50,"s2":236,"reachedA":false}},"HIS":{"late":{"h":10,"adv":9},"most":{"h":0,"adv":18},"stop":null}},"stops":{"RVA":280,"HRA":null}},"ortPS":{"sinus":{"cl":752,"ah":64,"hv":45,"pr":148,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"wide":null,"aS1":{"ok":450,"first":68,"last":80,"then":{"cl":440,"how":"starts"},"induces":[440,260]},"aS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":120,"h":null},"induces":[430,250],"echo":{},"x500":74},"vS1":{"RVA":{"sa":90,"first":"CS 9-10"},"RVB":{"sa":60,"first":"CS 9-10"},"ok":260,"first":90,"last":103,"then":null,"induces":null},"vS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":102,"h":134},"induces":null,"echo":{},"x500":90},"ph":{"cl":600,"tachy":false,"his":{"sa":60,"sh":0,"first":"CS 9-10"},"v":{"sa":60,"sh":100,"first":"CS 9-10"},"d":0,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":295,"vcl":295,"av":"1:1","qrs":{"width":67,"type":null,"sign":{"I":"+","II":"+","III":"+","aVR":"−","aVL":"−","aVF":"+","V1":"−","V2":"−","V3":"+","V4":"+","V5":"+","V6":"+"}},"hv":45,"vh":null,"diss":false,"ah":124,"va":126,"ha":171,"first":"CS 9-10","order":[["CS 9-10",0],["CS 7-8",12],["His",15],["CS 5-6",24],["CS 3-4",36],["CS 1-2",48],["HRA",50]],"rp":141,"rp2":null,"pr":154,"p":{"I":"−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"+","V2":"+","V3":"0","V4":"0","V5":"−","V6":"−"},"cl":270},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-A-H-V","pseudo":null,"ppi":24,"cppi":4,"sa":100,"saVa":-11},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-A-H-V","pseudo":null,"ppi":24,"cppi":4,"sa":70,"saVa":-41}},"ppiByCl":[[280,13],[270,24],[260,39],[250,null]],"aod":{"cl":270,"seq":"A-H-A","va":[130,130],"goesOn":true,"vOff":25},"pvc":{"RVA":{"late":{"h":50,"adv":8},"most":{"h":20,"adv":33},"stop":{"h":10,"s2":245,"reachedA":false}},"HIS":{"late":{"h":80,"adv":8},"most":{"h":50,"adv":33},"stop":{"h":40,"s2":245,"reachedA":false}}},"stops":{"RVA":250,"HRA":null}},"ortRFW":{"sinus":{"cl":752,"ah":64,"hv":45,"pr":148,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"wide":null,"aS1":{"ok":480,"first":68,"last":76,"then":{"cl":470,"how":"starts"},"induces":[470,260]},"aS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":120,"h":null},"induces":[460,250],"echo":{},"x500":74},"vS1":{"RVA":{"sa":110,"first":"HRA"},"RVB":{"sa":90,"first":"HRA"},"ok":260,"first":110,"last":120,"then":null,"induces":null},"vS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":120,"h":134},"induces":null,"echo":{},"x500":110},"ph":{"cl":600,"tachy":false,"his":{"sa":90,"sh":0,"first":"HRA"},"v":{"sa":90,"sh":100,"first":"HRA"},"d":0,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":306,"vcl":306,"av":"1:1","qrs":{"width":67,"type":null,"sign":{"I":"+","II":"+","III":"+","aVR":"−","aVL":"−","aVF":"+","V1":"−","V2":"−","V3":"+","V4":"+","V5":"+","V6":"+"}},"hv":45,"vh":null,"diss":false,"ah":117,"va":144,"ha":189,"first":"HRA","order":[["HRA",0],["His",15],["CS 9-10",30],["CS 7-8",42],["CS 5-6",54],["CS 3-4",66],["CS 1-2",78]],"rp":129,"rp2":null,"pr":177,"p":{"I":"+","II":"+","III":"−","aVR":"−","aVL":"+","aVF":"0","V1":"−","V2":"−","V3":"−","V4":"0","V5":"+","V6":"+"},"cl":280},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-A-H-V","pseudo":null,"ppi":20,"cppi":3,"sa":116,"saVa":-13},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-A-H-V","pseudo":null,"ppi":30,"cppi":13,"sa":96,"saVa":-33}},"ppiByCl":[[290,11],[280,20],[270,31]],"aod":{"cl":280,"seq":"A-H-A","va":[146,146],"goesOn":true,"vOff":26},"pvc":{"RVA":{"late":{"h":50,"adv":9},"most":{"h":0,"adv":52},"stop":{"h":-20,"s2":226,"reachedA":false}},"HIS":{"late":{"h":70,"adv":9},"most":{"h":10,"adv":59},"stop":{"h":0,"s2":216,"reachedA":false}}},"stops":{"RVA":240,"HRA":null}},"ortLLm":{"sinus":{"cl":752,"ah":76,"hv":14,"pr":128,"qrs":105,"lead":31,"delta":{"I":"−","II":"+","III":"+","aVR":"−","aVL":"−","aVF":"+","V1":"+","V2":"+","V3":"+","V4":"+","V5":"−","V6":"−"}},"preexcitation":{"s1":{"first":[600,35],"last":[330,77],"block":320},"s2":{"first":[500,41],"last":[330,66],"block":320}},"wide":null,"aS1":{"ok":260,"first":80,"last":187,"then":null,"induces":[320,260]},"aS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":135,"h":null},"induces":[320,250],"echo":{},"x500":86},"vS1":{"RVA":{"sa":155,"first":"CS 1-2"},"RVB":{"sa":153,"first":"CS 1-2"},"ok":260,"first":155,"last":167,"then":null,"induces":[340,260]},"vS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":167,"h":107},"induces":[320,280],"echo":{},"x500":155},"ph":{"cl":600,"tachy":false,"his":{"sa":153,"sh":0,"first":"CS 1-2"},"v":{"sa":153,"sh":100,"first":"CS 1-2"},"d":0,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":353,"vcl":353,"av":"1:1","qrs":{"width":67,"type":null,"sign":{"I":"+","II":"+","III":"+","aVR":"−","aVL":"−","aVF":"+","V1":"−","V2":"−","V3":"+","V4":"+","V5":"+","V6":"+"}},"hv":45,"vh":null,"diss":false,"ah":113,"va":195,"ha":240,"first":"CS 1-2","order":[["CS 1-2",0],["CS 3-4",12],["CS 5-6",24],["CS 7-8",36],["CS 9-10",48],["His",63],["HRA",95]],"rp":162,"rp2":null,"pr":191,"p":{"I":"−","II":"−","III":"+","aVR":"+","aVL":"−","aVF":"−","V1":"+","V2":"+","V3":"+","V4":"0","V5":"−","V6":"−"},"cl":320},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":55,"cppi":42,"sa":158,"saVa":26},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":83,"cppi":70,"sa":156,"saVa":24}},"ppiByCl":[[340,45],[330,50],[320,55],[310,61]],"aod":{"cl":320,"seq":"A-H-A","va":[196,196],"goesOn":true,"vOff":45},"pvc":{"RVA":{"late":{"h":10,"adv":9},"most":{"h":0,"adv":19},"stop":null},"HIS":{"late":{"h":10,"adv":11},"most":{"h":0,"adv":21},"stop":null}},"stops":{"RVA":230,"HRA":null}},"pjrt":{"sinus":{"cl":752,"ah":63,"hv":45,"pr":146,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"wide":null,"aS1":{"ok":null,"first":null,"last":null,"then":{"cl":600,"how":"starts"},"induces":[600,400]},"aS2":{"jump":null,"block":500,"erp":null,"shortest":{"s2":240,"x":222,"h":null},"induces":[500,230],"echo":{},"x500":null},"vS1":{"RVA":{"sa":229,"first":"CS 9-10"},"RVB":{"sa":199,"first":"CS 9-10"},"ok":510,"first":229,"last":266,"then":{"cl":500,"how":"block"},"induces":[440,400]},"vS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":383,"h":134},"induces":[470,250],"echo":{},"x500":257},"ph":{"cl":600,"tachy":false,"his":{"sa":199,"sh":0,"first":"CS 9-10"},"v":{"sa":199,"sh":100,"first":"CS 9-10"},"d":0,"quiet":null},"start":["wait",14000],"self":{"after":5,"back":[2,6]},"t":{"tcl":441,"vcl":441,"av":"1:1","qrs":{"width":67,"type":null,"sign":{"I":"+","II":"+","III":"+","aVR":"−","aVL":"−","aVF":"+","V1":"−","V2":"−","V3":"+","V4":"+","V5":"+","V6":"+"}},"hv":45,"vh":null,"diss":false,"ah":82,"va":314,"ha":359,"first":"CS 9-10","order":[["CS 9-10",0],["CS 7-8",12],["His",15],["CS 5-6",24],["CS 3-4",36],["CS 1-2",48],["HRA",50]],"rp":329,"rp2":null,"pr":112,"p":{"I":"−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"+","V2":"+","V3":"0","V4":"0","V5":"−","V6":"−"},"cl":410},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":93,"cppi":83,"sa":367,"saVa":68},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":93,"cppi":83,"sa":337,"saVa":38}},"ppiByCl":[[430,52],[420,70],[410,93],[400,125]],"aod":{"cl":410,"seq":"A-H-A","va":[359,362],"goesOn":true,"vOff":31},"pvc":{"RVA":{"late":{"h":10,"adv":7},"most":{"h":0,"adv":11},"stop":{"h":-100,"s2":281,"reachedA":false}},"HIS":{"late":{"h":40,"adv":7},"most":{"h":0,"adv":23},"stop":{"h":-70,"s2":281,"reachedA":false}}},"stops":{"RVA":null,"HRA":null}},"dualAVN":{"sinus":{"cl":809,"ah":60,"hv":45,"pr":144,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"wide":null,"aS1":{"ok":460,"first":64,"last":124,"then":{"cl":450,"how":"jump"},"induces":null},"aS2":{"jump":{"s2":390,"from":124,"to":252,"site":""},"block":270,"erp":240,"shortest":{"s2":280,"x":308,"h":null},"induces":null,"echo":{"1":[310,300,290,280]},"x500":75},"vS1":{"RVA":{"sa":124,"first":"His"},"RVB":{"sa":149,"first":"His"},"ok":390,"first":124,"last":162,"then":{"cl":380,"how":"block"},"induces":null},"vS2":{"jump":null,"block":320,"erp":240,"shortest":{"s2":330,"x":178,"h":77},"induces":null,"echo":{},"x500":127},"ph":{"cl":600,"tachy":false,"his":{"sa":49,"sh":0,"first":"His"},"v":{"sa":149,"sh":100,"first":"His"},"d":100,"quiet":true},"start":null,"self":null,"t":null},"avnrtSS":{"sinus":{"cl":752,"ah":60,"hv":45,"pr":144,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"wide":null,"aS1":{"ok":460,"first":64,"last":124,"then":{"cl":450,"how":"starts"},"induces":[450,310]},"aS2":{"jump":{"s2":390,"from":124,"to":245,"site":""},"block":null,"erp":240,"shortest":{"s2":250,"x":250,"h":null},"induces":[390,250],"echo":{},"x500":75},"vS1":{"RVA":{"sa":190,"first":"CS 9-10"},"RVB":{"sa":215,"first":"CS 9-10"},"ok":310,"first":190,"last":222,"then":{"cl":300,"how":"block"},"induces":[310,310]},"vS2":{"jump":null,"block":320,"erp":240,"shortest":{"s2":330,"x":226,"h":77},"induces":null,"echo":{},"x500":191},"ph":{"cl":600,"tachy":false,"his":{"sa":115,"sh":0,"first":"CS 9-10"},"v":{"sa":215,"sh":100,"first":"CS 9-10"},"d":100,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":361,"vcl":361,"av":"1:1","qrs":{"width":67,"type":null,"sign":{"I":"+","II":"+","III":"+","aVR":"−","aVL":"−","aVF":"+","V1":"−","V2":"−","V3":"+","V4":"+","V5":"+","V6":"+"}},"hv":45,"vh":null,"diss":false,"ah":224,"va":92,"ha":137,"first":"CS 9-10","order":[["CS 9-10",0],["CS 7-8",12],["His",15],["CS 5-6",24],["CS 3-4",36],["CS 1-2",48],["HRA",50]],"rp":107,"rp2":null,"pr":254,"p":{"I":"−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"+","V2":"+","V3":"0","V4":"0","V5":"−","V6":"−"},"cl":330},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":146,"cppi":145,"sa":206,"saVa":129},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":200,"cppi":199,"sa":231,"saVa":154}},"ppiByCl":[[350,139],[340,142],[330,146],[320,152]],"aod":{"cl":330,"seq":"A-H-A","va":[95,95],"goesOn":true,"vOff":31},"pvc":{"RVA":{"late":null,"most":null,"stop":null},"HIS":{"late":null,"most":null,"stop":null}},"stops":{"RVA":280,"HRA":null}},"jt":{"sinus":{"cl":788,"ah":65,"hv":45,"pr":149,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"wide":null,"aS1":{"ok":400,"first":66,"last":110,"then":{"cl":390,"how":"block"},"induces":null},"aS2":{"jump":null,"block":310,"erp":240,"shortest":{"s2":320,"x":141,"h":null},"induces":null,"echo":{},"x500":71},"vS1":{"RVA":{"sa":133,"first":"His"},"RVB":{"sa":158,"first":"His"},"ok":390,"first":133,"last":165,"then":{"cl":380,"how":"block"},"induces":null},"vS2":{"jump":null,"block":330,"erp":240,"shortest":{"s2":340,"x":177,"h":76},"induces":null,"echo":{},"x500":135},"ph":{"cl":400,"tachy":true,"his":{"sa":81,"sh":0,"first":"His"},"v":{"sa":181,"sh":100,"first":"His"},"d":100,"quiet":null},"start":["wait",16000],"self":{"after":6,"back":[6,7]},"t":{"tcl":431,"vcl":432,"av":"1:1","qrs":{"width":67,"type":null,"sign":{"I":"+","II":"+","III":"+","aVR":"−","aVL":"−","aVF":"+","V1":"−","V2":"−","V3":"+","V4":"+","V5":"+","V6":"+"}},"hv":45,"vh":null,"diss":false,"ah":362,"va":24,"ha":69,"first":"His","order":[["His",0],["CS 9-10",15],["CS 7-8",27],["CS 5-6",39],["HRA",40],["CS 3-4",51],["CS 1-2",63]],"rp":59,"rp2":null,"pr":366,"p":{"I":"−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"+/−","V2":"−","V3":"0","V4":"0","V5":"−/+","V6":"−/+"},"cl":400},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":135,"cppi":148,"sa":156,"saVa":132},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":189,"cppi":202,"sa":181,"saVa":157}},"ppiByCl":[[420,134],[410,134],[400,135],[390,135]],"aod":{"cl":400,"seq":"A-H-H-A","va":[446,446],"goesOn":true,"vOff":31},"pvc":{"RVA":{"late":{"h":-90,"adv":9},"most":null,"stop":null},"HIS":{"late":{"h":-100,"adv":7},"most":null,"stop":null}},"stops":{"RVA":null,"HRA":null}},"at":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"wide":null,"aS1":{"ok":400,"first":66,"last":110,"then":{"cl":390,"how":"block"},"induces":[320,260]},"aS2":{"jump":null,"block":310,"erp":240,"shortest":{"s2":320,"x":141,"h":null},"induces":null,"echo":{},"x500":71},"vS1":{"RVA":{"sa":124,"first":"His"},"RVB":{"sa":149,"first":"His"},"ok":390,"first":124,"last":162,"then":{"cl":380,"how":"block"},"induces":null},"vS2":{"jump":null,"block":320,"erp":240,"shortest":{"s2":330,"x":178,"h":77},"induces":null,"echo":{},"x500":127},"ph":{"cl":600,"tachy":false,"his":{"sa":49,"sh":0,"first":"His"},"v":{"sa":149,"sh":100,"first":"His"},"d":100,"quiet":true},"start":["burst","HRA",300,10],"self":null,"t":{"tcl":420,"vcl":420,"av":"1:1","qrs":{"width":67,"type":null,"sign":{"I":"+","II":"+","III":"+","aVR":"−","aVL":"−","aVF":"+","V1":"−","V2":"−","V3":"+","V4":"+","V5":"+","V6":"+"}},"hv":45,"vh":null,"diss":false,"ah":91,"va":284,"ha":329,"first":"CS 9-10","order":[["CS 9-10",0],["His",10],["CS 7-8",12],["CS 5-6",24],["CS 3-4",36],["CS 1-2",48],["HRA",50]],"rp":288,"rp2":null,"pr":132,"p":{"I":"+/−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"−/+/−","V2":"+","V3":"0","V4":"0","V5":"0","V6":"+/−/+"},"cl":390},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-A-V","withHis":"V-H-A-A-H-V","pseudo":null,"ppi":335,"cppi":357,"sa":162,"saVa":-122},"RVB":{"va11":true,"stops":false,"response":"V-A-A-V","withHis":"V-H-A-A-H-V","pseudo":null,"ppi":390,"cppi":412,"sa":187,"saVa":-97}},"ppiByCl":[[410,null],[400,324],[390,335],[380,null]],"aod":{"cl":390,"seq":"A-H-A","va":[275,354],"goesOn":true,"vOff":281},"pvc":{"RVA":{"late":null,"most":null,"stop":null},"HIS":{"late":null,"most":null,"stop":null}},"stops":{"RVA":null,"HRA":null}},"antiLL":{"sinus":{"cl":752,"ah":89,"hv":1,"pr":128,"qrs":143,"lead":44,"delta":{"I":"−","II":"+","III":"+","aVR":"0","aVL":"−","aVF":"+","V1":"+","V2":"+","V3":"+","V4":"+","V5":"−","V6":"−"}},"preexcitation":{"s1":{"first":[600,48],"last":[460,90],"block":450},"s2":{"first":[500,61],"last":[270,90],"block":260}},"wide":null,"aS1":{"ok":460,"first":93,"last":149,"then":{"cl":450,"how":"starts"},"induces":[320,270]},"aS2":{"jump":null,"block":390,"erp":240,"shortest":{"s2":400,"x":152,"h":null},"induces":[390,270],"echo":{},"x500":106},"vS1":{"RVA":{"sa":155,"first":"His"},"RVB":{"sa":180,"first":"His"},"ok":260,"first":155,"last":226,"then":null,"induces":null},"vS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":217,"h":134},"induces":null,"echo":{},"x500":155},"ph":{"cl":600,"tachy":false,"his":{"sa":80,"sh":0,"first":"His"},"v":{"sa":180,"sh":100,"first":"His"},"d":100,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":302,"vcl":302,"av":"1:1","qrs":{"width":152,"type":"pre","sign":{"I":"−","II":"+","III":"+","aVR":"+","aVL":"−","aVF":"+","V1":"+","V2":"+","V3":"+","V4":"+","V5":"−","V6":"−"}},"hv":-120,"vh":120,"diss":false,"ah":218,"va":204,"ha":84,"first":"His","order":[["His",0],["CS 9-10",15],["CS 7-8",27],["CS 5-6",39],["HRA",40],["CS 3-4",51],["CS 1-2",63]],"rp":240,"rp2":null,"pr":62,"p":{"I":"−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"+/−","V2":"−","V3":"0","V4":"0","V5":"−/+","V6":"−/+"},"cl":270},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-V","pseudo":null,"ppi":56,"cppi":88,"sa":172,"saVa":-32},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-V","pseudo":null,"ppi":74,"cppi":106,"sa":193,"saVa":-11}},"ppiByCl":[[290,49],[280,52],[270,56],[260,null]],"aod":{"cl":270,"seq":"A-H-A","va":[212,212],"goesOn":true,"vOff":45},"pvc":{"RVA":{"late":{"h":-93,"adv":8},"most":null,"stop":null},"HIS":{"late":{"h":-115,"adv":10},"most":null,"stop":null}},"pac":{"site":"CS 1-2","n":3,"v":30,"a":24,"end":"stops"},"stops":{"RVA":null,"HRA":null}},"atrioF":{"sinus":{"cl":752,"ah":62,"hv":45,"pr":146,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"wide":{"hv":[[410,45],[370,16]]},"aS1":{"ok":440,"first":65,"last":141,"then":{"cl":430,"how":"starts"},"induces":[310,270]},"aS2":{"jump":null,"block":360,"erp":240,"shortest":{"s2":370,"x":136,"h":null},"induces":[360,250],"echo":{},"x500":74},"vS1":{"RVA":{"sa":110,"first":"His"},"RVB":{"sa":155,"first":"His"},"ok":260,"first":110,"last":180,"then":null,"induces":null},"vS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":165,"h":106},"induces":null,"echo":{},"x500":110},"ph":{"cl":600,"tachy":false,"his":{"sa":55,"sh":0,"first":"His"},"v":{"sa":155,"sh":100,"first":"His"},"d":100,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":301,"vcl":301,"av":"1:1","qrs":{"width":144,"type":"pre","sign":{"I":"+","II":"−","III":"−","aVR":"−","aVL":"+","aVF":"−","V1":"−","V2":"−","V3":"−","V4":"−","V5":"−","V6":"+"}},"hv":-16,"vh":16,"diss":false,"ah":241,"va":77,"ha":61,"first":"His","order":[["His",0],["CS 9-10",15],["CS 7-8",27],["CS 5-6",39],["HRA",40],["CS 3-4",51],["CS 1-2",63]],"rp":113,"rp2":null,"pr":188,"p":{"I":"−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"+/−","V2":"−","V3":"0","V4":"0","V5":"−/+","V6":"−/+"},"cl":270},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-V","pseudo":null,"ppi":52,"cppi":47,"sa":124,"saVa":47},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-V","pseudo":null,"ppi":157,"cppi":150,"sa":172,"saVa":95}},"ppiByCl":[[290,44],[280,48],[270,52],[260,58]],"aod":{"cl":270,"seq":"A-H-A","va":[84,84],"goesOn":true,"vOff":31},"pvc":{"RVA":{"late":{"h":-66,"adv":9},"most":null,"stop":null},"HIS":{"late":null,"most":null,"stop":null}},"pac":{"site":"HRA","n":9,"v":31,"a":25,"end":null},"stops":{"RVA":null,"HRA":null}},"nodoF":{"sinus":{"cl":752,"ah":64,"hv":45,"pr":148,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"wide":{"hv":[[390,45]]},"aS1":{"ok":460,"first":67,"last":106,"then":{"cl":450,"how":"starts"},"induces":[440,310]},"aS2":{"jump":null,"block":380,"erp":240,"shortest":{"s2":390,"x":130,"h":null},"induces":[380,310],"echo":{},"x500":78},"vS1":{"RVA":{"sa":123,"first":"His"},"RVB":{"sa":168,"first":"His"},"ok":410,"first":123,"last":166,"then":{"cl":400,"how":"block"},"induces":null},"vS2":{"jump":null,"block":340,"erp":240,"shortest":{"s2":350,"x":180,"h":55},"induces":null,"echo":{},"x500":127},"ph":{"cl":600,"tachy":false,"his":{"sa":68,"sh":0,"first":"His"},"v":{"sa":168,"sh":100,"first":"His"},"d":100,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":303,"vcl":303,"av":"V > A","qrs":{"width":144,"type":"pre","sign":{"I":"+","II":"−","III":"−","aVR":"−","aVL":"+","aVF":"−","V1":"−","V2":"−","V3":"−","V4":"−","V5":"−","V6":"+"}},"hv":-16,"vh":16,"diss":true,"acl":759,"ah":null,"va":null,"ha":null,"first":null,"order":[],"rp":null,"rp2":null,"pr":null,"p":null,"cl":270},"vop":{"RVA":{"va11":false,"stops":false,"response":"V-A-V","withHis":"V-A-H-V","pseudo":null,"ppi":54,"cppi":295,"saVa":null},"RVB":{"va11":false,"stops":false,"response":"V-A-V","withHis":"V-H-A-V","pseudo":null,"ppi":159,"cppi":599,"saVa":null}},"ppiByCl":[[290,null],[280,null],[270,null],[260,null]],"aod":{"cl":270,"va":[null,null],"goesOn":true,"vOff":0},"pvc":{"RVA":{"late":null,"most":null,"stop":null},"HIS":{"late":null,"most":null,"stop":null}},"pac":{"site":"HRA","n":3,"v":0,"a":0,"end":null},"stops":{"RVA":230,"HRA":null}},"avnrtBy":{"sinus":{"cl":752,"ah":104,"hv":21,"pr":163,"qrs":99,"lead":24,"delta":{"I":"−","II":"+","III":"+","aVR":"−","aVL":"−","aVF":"+","V1":"+","V2":"+","V3":"+","V4":"+","V5":"0","V6":"−"}},"preexcitation":{"s1":{"first":[600,28],"last":[440,24],"block":430},"s2":{"first":[500,43],"last":[270,90],"block":260}},"wide":null,"aS1":{"ok":480,"first":108,"last":147,"then":{"cl":470,"how":"jump"},"induces":[430,270]},"aS2":{"jump":{"s2":430,"from":148,"to":220,"site":""},"block":null,"erp":240,"shortest":{"s2":250,"x":222,"h":null},"induces":[410,250],"echo":{},"x500":123},"vS1":{"RVA":{"sa":143,"first":"His"},"RVB":{"sa":168,"first":"His"},"ok":350,"first":143,"last":148,"then":{"cl":340,"how":"starts"},"induces":[330,270]},"vS2":{"jump":null,"block":320,"erp":240,"shortest":{"s2":330,"x":181,"h":77},"induces":null,"echo":{},"x500":144},"ph":{"cl":600,"tachy":false,"his":{"sa":68,"sh":0,"first":"His"},"v":{"sa":168,"sh":100,"first":"His"},"d":100,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":301,"vcl":301,"av":"1:1","qrs":{"width":152,"type":"pre","sign":{"I":"−","II":"+","III":"+","aVR":"+","aVL":"−","aVF":"+","V1":"+","V2":"+","V3":"+","V4":"+","V5":"−","V6":"−"}},"hv":-90,"vh":90,"diss":false,"ah":223,"va":168,"ha":78,"first":"His","order":[["His",0],["CS 9-10",15],["CS 7-8",27],["CS 5-6",39],["HRA",40],["CS 3-4",51],["CS 1-2",63]],"rp":204,"rp2":null,"pr":97,"p":{"I":"−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"+/−","V2":"−","V3":"0","V4":"0","V5":"−/+","V6":"−/+"},"cl":270},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-V","pseudo":null,"ppi":100,"cppi":100,"sa":181,"saVa":13},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-V","pseudo":null,"ppi":118,"cppi":118,"sa":201,"saVa":33}},"ppiByCl":[[290,82],[280,89],[270,100],[260,null]],"aod":{"cl":270,"seq":"A-H-A","va":[197,197],"goesOn":true,"vOff":31},"pvc":{"RVA":{"late":null,"most":null,"stop":null},"HIS":{"late":null,"most":null,"stop":null}},"pac":{"site":"CS 1-2","n":4,"v":30,"a":0,"end":"narrow"},"narrow":{"tcl":301,"vcl":301,"av":"1:1","qrs":{"width":67,"type":null,"sign":{"I":"+","II":"+","III":"+","aVR":"−","aVL":"−","aVF":"+","V1":"−","V2":"−","V3":"+","V4":"+","V5":"+","V6":"+"}},"hv":45,"vh":null,"diss":false,"ah":223,"va":34,"ha":79,"first":"His","order":[["His",0],["CS 9-10",15],["CS 7-8",27],["CS 5-6",39],["HRA",40],["CS 3-4",51],["CS 1-2",63]],"rp":70,"rp2":null,"pr":231,"p":{"I":"−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"+/−","V2":"−","V3":"0","V4":"0","V5":"−/+","V6":"−/+"},"cl":320},"stops":{"RVA":null,"HRA":null}},"atRB":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"wide":{"bbb":{"s1":400,"s2":390}},"aS1":{"ok":330,"first":66,"last":110,"then":{"cl":320,"how":"starts"},"induces":[320,260]},"aS2":{"jump":null,"block":260,"erp":240,"shortest":{"s2":270,"x":121,"h":null},"induces":null,"echo":{},"x500":67},"vS1":{"RVA":{"sa":124,"first":"His"},"RVB":{"sa":149,"first":"His"},"ok":300,"first":124,"last":177,"then":{"cl":290,"how":"starts"},"induces":[310,290]},"vS2":{"jump":null,"block":350,"erp":240,"shortest":{"s2":360,"x":178,"h":76},"induces":null,"echo":{},"x500":129},"ph":{"cl":600,"tachy":false,"his":{"sa":49,"sh":0,"first":"His"},"v":{"sa":149,"sh":100,"first":"His"},"d":100,"quiet":true},"start":["burst","HRA",300,10],"self":null,"t":{"tcl":370,"vcl":370,"av":"1:1","qrs":{"width":142,"type":"R","sign":{"I":"−","II":"+","III":"+","aVR":"−","aVL":"−","aVF":"+","V1":"−","V2":"−","V3":"+","V4":"+","V5":"+","V6":"+"}},"hv":45,"vh":null,"diss":false,"ah":82,"va":243,"ha":288,"first":"CS 9-10","order":[["CS 9-10",0],["His",10],["CS 7-8",12],["CS 5-6",24],["CS 3-4",36],["CS 1-2",48],["HRA",50]],"rp":247,"rp2":null,"pr":123,"p":{"I":"+/−/+","II":"−","III":"−","aVR":"+","aVL":"+","aVF":"−","V1":"−/+/−","V2":"+","V3":"0","V4":"0","V5":"0","V6":"+/−/+"},"cl":340},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-A-V","withHis":"V-H-A-A-H-V","pseudo":null,"ppi":312,"cppi":326,"sa":140,"saVa":-103},"RVB":{"va11":true,"stops":false,"response":"V-A-A-V","withHis":"V-H-A-A-H-V","pseudo":null,"ppi":367,"cppi":381,"sa":165,"saVa":-78}},"ppiByCl":[[360,null],[350,309],[340,312],[330,316]],"aod":{"cl":340,"seq":"A-H-A","va":[271,271],"goesOn":true,"vOff":30},"pvc":{"RVA":{"late":null,"most":null,"stop":null},"HIS":{"late":null,"most":null,"stop":null}},"stops":{"RVA":null,"HRA":null}},"ortLB":{"sinus":{"cl":752,"ah":95,"hv":45,"pr":178,"qrs":66,"lead":0,"delta":null},"preexcitation":null,"wide":null,"aS1":{"ok":300,"first":95,"last":134,"then":{"cl":290,"how":"starts"},"induces":[390,300]},"aS2":{"jump":null,"block":null,"erp":240,"shortest":{"s2":250,"x":144,"h":null},"induces":[380,250],"echo":{},"x500":95},"vS1":{"RVA":{"sa":190,"first":"CS 1-2"},"RVB":{"sa":155,"first":"CS 1-2"},"ok":370,"first":190,"last":193,"then":{"cl":360,"how":"starts"},"induces":[360,300]},"vS2":{"jump":null,"block":280,"erp":240,"shortest":{"s2":290,"x":202,"h":80},"induces":[360,290],"echo":{},"x500":190},"ph":{"cl":600,"tachy":false,"his":{"sa":155,"sh":0,"first":"CS 1-2"},"v":{"sa":155,"sh":100,"first":"CS 1-2"},"d":0,"quiet":true},"start":["extra","HRA"],"self":null,"t":{"tcl":346,"vcl":346,"av":"1:1","qrs":{"width":67,"type":null,"sign":{"I":"+","II":"+","III":"+","aVR":"−","aVL":"−","aVF":"+","V1":"−","V2":"−","V3":"+","V4":"+","V5":"+","V6":"+"}},"hv":45,"vh":null,"diss":false,"ah":103,"va":197,"ha":242,"first":"CS 1-2","order":[["CS 1-2",0],["CS 3-4",12],["CS 5-6",24],["CS 7-8",36],["CS 9-10",48],["His",63],["HRA",95]],"rp":164,"rp2":null,"pr":182,"p":{"I":"−","II":"−","III":"+","aVR":"+","aVL":"−","aVF":"−","V1":"+","V2":"+","V3":"+","V4":"0","V5":"−","V6":"−"},"cl":320},"vop":{"RVA":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":87,"cppi":79,"sa":198,"saVa":64},"RVB":{"va11":true,"stops":false,"response":"V-A-V","withHis":"V-H-A-H-V","pseudo":null,"ppi":82,"cppi":74,"sa":163,"saVa":29}},"ppiByCl":[[330,81],[320,87],[310,96]],"aod":{"cl":320,"seq":"A-H-A","va":[201,201],"goesOn":true,"vOff":26},"pvc":{"RVA":{"late":{"h":-30,"adv":13},"most":null,"stop":null},"HIS":{"late":{"h":10,"adv":9},"most":{"h":0,"adv":18},"stop":null}},"bbb":{"tcl":411,"vcl":411,"av":"1:1","qrs":{"width":162,"type":"L","sign":{"I":"+","II":"+","III":"−","aVR":"−","aVL":"+","aVF":"−","V1":"−","V2":"−","V3":"−","V4":"−","V5":"+","V6":"+"}},"hv":60,"vh":null,"diss":false,"ah":97,"va":254,"ha":314,"first":"CS 1-2","order":[["CS 1-2",0],["CS 3-4",12],["CS 5-6",24],["CS 7-8",36],["CS 9-10",48],["His",63],["HRA",95]],"rp":221,"rp2":null,"pr":190,"p":{"I":"−","II":"−","III":"+","aVR":"+","aVL":"−","aVF":"−","V1":"+","V2":"+","V3":"+","V4":"0","V5":"−","V6":"−"},"lasts":16},"stops":{"RVA":280,"HRA":null}}};
 </script>
 <script>
 /* EPS simulator conduction model.
@@ -429,7 +429,9 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     PSD:   { ch: 'V', pos: [0.1, 2.7, 0.3], erp: 250, mass: 0.2, optional: true },
     RVFW:  { ch: 'V', pos: [-1.6, 2.0, 2.2], erp: 250, mass: 0.3, optional: true },
     LVML:  { ch: 'V', pos: [3.9, 1.2, -1.6], erp: 250, mass: 0.3, optional: true },
-    LCP:   { ch: 'N', pos: [0.1, 0.8, 0.1], erp: 280, mass: 0, optional: true }
+    LCP:   { ch: 'N', pos: [0.1, 0.8, 0.1], erp: 280, mass: 0, optional: true },
+    RBD:   { ch: 'N', pos: [1.0, 4.4, 2.0], erp: 240, mass: 0, optional: true },
+    NU:    { ch: 'N', pos: [0.0, 0.5, 0.0], erp: 240, mass: 0, optional: true }
   };
 
   const MUSCLE = [
@@ -442,7 +444,8 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     ['RVPS', 'RVB', 20], ['RVPS', 'RVA', 50], ['RVPS', 'LVP', 35],
     ['PSD', 'LVS', 45], ['PSD', 'RVA', 65], ['PSD', 'RVB', 35],
     ['RVFW', 'RVB', 30], ['RVFW', 'RVA', 50],
-    ['LVML', 'LVL', 12], ['LVML', 'LVP', 45]
+    ['LVML', 'LVL', 12], ['LVML', 'LVP', 45],
+    ['RBD', 'RVA', 20]
   ];
 
   function hp(base) {
@@ -556,6 +559,65 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
       fp: { ab: { base: 65, amp: 80, tau: 70, rmin: 250 }, ba: { base: 48, amp: 60, tau: 65, rmin: 275 } },
       sp: null, ap: null,
       at: { cl: 420, triggerCL: 320, triggerCount: 4 }
+    },
+    antiLL: {
+      name: 'Antidromic AVRT (left lateral pathway)',
+      sinusCL: 750,
+      nodes: ['LVML'],
+      erp: { LVML: 170, LVL: 180 },
+      fp: { ab: { base: 88, amp: 70, tau: 80, rmin: 300 }, ba: { base: 80, amp: 30, tau: 50, rmin: 110 } },
+      sp: null,
+      ap: { from: 'LVML', to: 'CS12', ab: { base: 200, amp: 0, tau: 50, rmin: 100, conceal: true }, ba: { base: 35, amp: 0, tau: 50, rmin: 235 } },
+      at: null
+    },
+    atrioF: {
+      name: 'Atriofascicular pathway (antidromic tachycardia)',
+      sinusCL: 750,
+      nodes: ['RBD'],
+      rb: { rmin: 180 },
+      fp: { ab: { base: 62, amp: 80, tau: 70, rmin: 300 }, ba: { base: 55, amp: 40, tau: 50, rmin: 140 } },
+      sp: null,
+      ap: { from: 'RBD', to: 'RAL', ab: { base: 170, amp: -120, tau: 60, rmin: 0, conceal: true }, ba: { base: 135, amp: 60, tau: 80, rmin: 70 } },
+      at: null
+    },
+    nodoF: {
+      name: 'Nodofascicular pathway (antidromic tachycardia)',
+      sinusCL: 750,
+      nodes: ['RBD', 'NU'],
+      rb: { rmin: 180 },
+      ucp: { ab: { base: 12, amp: 10, tau: 50, rmin: 290, hold: true }, ba: { base: 12, amp: 60, tau: 60, rmin: 335, hold: true } },
+      fp: { ab: { base: 52, amp: 70, tau: 70, rmin: 330 }, ba: { base: 55, amp: 40, tau: 50, rmin: 140 } },
+      sp: null, ap: null, at: null,
+      nf: { from: 'RBD', to: 'NU', ab: { base: 200, amp: -150, tau: 60, rmin: 0, conceal: true }, ba: { base: 185, amp: 40, tau: 60, rmin: 60 } }
+    },
+    avnrtBy: {
+      name: 'AVNRT (typical) with a bystander left lateral pathway',
+      sinusCL: 750,
+      nodes: ['LVML'],
+      fp: { ab: { base: 104, amp: 45, tau: 70, rmin: 330, pen: 30 }, ba: { base: 68, amp: 40, tau: 50, rmin: 258, quick: 156 } },
+      sp: { ab: { base: 200, amp: 30, tau: 40, rmin: 0 }, ba: { base: 245, amp: 115, tau: 90, rmin: 112, quick: 150, conceal: true } },
+      ap: { from: 'LVML', to: 'CS12', ab: { base: 200, amp: 0, tau: 50, rmin: 100, conceal: true }, ba: { base: 70, amp: 0, tau: 50, rmin: 200 } },
+      at: null
+    },
+    atRB: {
+      name: 'Atrial tachycardia with right bundle branch block',
+      sinusCL: 800,
+      septum: 70,
+      rb: { rmin: 345, rest: 0.88 },
+      fp: { ab: { base: 65, amp: 60, tau: 70, rmin: 200 }, ba: { base: 48, amp: 60, tau: 65, rmin: 305, quick: 190 } },
+      sp: null, ap: null,
+      at: { cl: 370, triggerCL: 320, triggerCount: 4 }
+    },
+    ortLB: {
+      name: 'Orthodromic AVRT with left bundle branch block (Coumel sign)',
+      sinusCL: 750,
+      septum: 70,
+      erp: { H: 285 },
+      lb: { rmin: 370, rest: 0.62, adapt: { by: 45, beats: 20 } },
+      fp: { ab: { base: 95, amp: 80, tau: 50, rmin: 130 }, ba: { base: 190, amp: 0, tau: 50, rmin: 185, conceal: true } },
+      sp: null,
+      ap: { from: 'LVL', to: 'CS12', ab: { base: 80, amp: 15, tau: 50, rmin: 200 }, ba: { base: 180, amp: 0, tau: 50, rmin: 240, conceal: true } },
+      at: null
     }
   };
 
@@ -630,18 +692,21 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
       this.adj[id] = [];
     }
     const add = (l) => { l.idx = this.links.length; l.starts = [-3e9, -2e9, -1e9]; this.links.push(l); this.adj[l.a].push(l); this.adj[l.b].push(l); };
-    for (const m of MUSCLE) if (this.nodes[m[0]] && this.nodes[m[1]]) add({ a: m[0], b: m[1], kind: 'muscle', d: m[2] });
+    for (const m of MUSCLE) if (this.nodes[m[0]] && this.nodes[m[1]]) add({ a: m[0], b: m[1], kind: 'muscle', d: p.septum && m[0] === 'LVA' && m[1] === 'RVA' ? p.septum : m[2] });
     if (p.at) { add({ a: 'ATF', b: 'CS910', kind: 'muscle', d: 12 }); add({ a: 'ATF', b: 'ASEP', kind: 'muscle', d: 22 }); }
-    add(Object.assign({ a: 'H', b: 'LVS', kind: 'hp', name: 'LB' }, hp(45), { busy: -1e9, lastExit: -1e9 }));
-    add(Object.assign({ a: 'H', b: 'LVA', kind: 'hp', name: 'LAF' }, hp(55), { busy: -1e9, lastExit: -1e9 }));
-    const rb = hp(60); rb.ba.base = 75;
-    add(Object.assign({ a: 'H', b: 'RVA', kind: 'hp', name: 'RB' }, rb, { busy: -1e9, lastExit: -1e9 }));
+    const lb = hp(45), laf = hp(55); Object.assign(lb.ab, p.lb); Object.assign(laf.ab, p.lb);
+    add(Object.assign({ a: 'H', b: 'LVS', kind: 'hp', name: 'LB' }, lb, { busy: -1e9, lastExit: -1e9 }));
+    add(Object.assign({ a: 'H', b: 'LVA', kind: 'hp', name: 'LAF' }, laf, { busy: -1e9, lastExit: -1e9 }));
+    const rbd = !!this.nodes.RBD, rb = hp(rbd ? 40 : 60); rb.ba.base = rbd ? 35 : 75; Object.assign(rb.ab, p.rb);
+    add(Object.assign({ a: 'H', b: rbd ? 'RBD' : 'RVA', kind: 'hp', name: 'RB' }, rb, { busy: -1e9, lastExit: -1e9 }));
     const nodal = p.lcp ? 'LCP' : 'H';
-    add({ a: 'ASEP', b: nodal, kind: 'avn', name: 'FP', ab: p.fp.ab, ba: p.fp.ba, busy: -1e9, lastExit: -1e9 });
+    if (p.ucp) add({ a: 'ASEP', b: 'NU', kind: 'avn', name: 'UCP', ab: p.ucp.ab, ba: p.ucp.ba, busy: -1e9, lastExit: -1e9 });
+    add({ a: p.ucp ? 'NU' : 'ASEP', b: nodal, kind: 'avn', name: 'FP', ab: p.fp.ab, ba: p.fp.ba, busy: -1e9, lastExit: -1e9 });
     if (p.sp) add({ a: 'ASP', b: nodal, kind: 'avn', name: 'SP', ab: p.sp.ab, ba: p.sp.ba, busy: -1e9, lastExit: -1e9 });
     if (p.sp2) add({ a: 'CS910', b: nodal, kind: 'avn', name: 'SP2', ab: p.sp2.ab, ba: p.sp2.ba, busy: -1e9, lastExit: -1e9 });
     if (p.lcp) add({ a: 'LCP', b: 'H', kind: 'avn', name: 'LCP', ab: p.lcp.ab, ba: p.lcp.ba, busy: -1e9, lastExit: -1e9 });
     if (p.ap) add({ a: p.ap.from, b: p.ap.to, kind: 'ap', name: 'AP', ab: p.ap.ab, ba: p.ap.ba, busy: -1e9, lastExit: -1e9 });
+    if (p.nf) add({ a: p.nf.from, b: p.nf.to, kind: 'ap', name: 'NF', ab: p.nf.ab, ba: p.nf.ba, busy: -1e9, lastExit: -1e9 });
 
     const sa = this.nodes.SA;
     sa.pace = { cl: p.sinusCL, vary: 0.015, token: 0, on: true };
@@ -686,6 +751,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
       if (t - b.start > 150) { b.start = t; b.origin = n.id; }
       rec.origin = b.origin; rec.beatStart = b.start;
       if (n.ch === 'V' && b.start === this.hisCapT) rec.hisCap = b.start;
+      if (n.wave === 'conducted' && this.bbb && t - this.bbbT < 300) rec.bbb = this.bbb;
     }
     this.emit('act', rec);
     if (n.id === 'H') { this.hPrev = this.hLast; this.hLast = t; this.onHis(t); }
@@ -698,10 +764,12 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
       if (n.armed && !n.pace.on) this.q.push({ t: t + this.p.at.cl, type: 'atStart' });
     }
     const via = typeof src === 'number' ? src : -1;
+    if (n.id === 'H') this.hpBlock = {};
     for (const l of this.adj[n.id]) {
       if (l.idx === via) continue;
       this.enter(l, n.id, t);
     }
+    if (n.id === 'H') { const k = this.hpBlock, left = k.LB && k.LAF; this.bbb = left && !k.RB ? 'L' : k.RB && !left ? 'R' : null; this.bbbT = t; }
   };
 
   Sim.prototype.waveOf = function (n, src) {
@@ -726,15 +794,21 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     const w = t < l.busy ? l.wave : null;   // the wave now inside the pathway
     if (w && (w.dir === dir || w.met)) return;
     const hid = l.hid && l.hid.dir !== dir ? l.hid.t : -1e9;
-    const R = t - Math.max(l.lastExit, hid);
+    let R = t - Math.max(l.lastExit, hid);
+    const left = this.p.lb && dir === 'ab' ? l.name : null;
+    if (left === 'LB') R = Math.max(R, t - this.links.find((x) => x.name === 'LAF').lastExit);
     let rmin = p.rmin;
     if (p.rest && l.prevExit > -1e8) rmin = Math.min(p.rmin, p.rest * (l.lastExit - l.prevExit) - (p.restOff || 0));
     const slow = p.quick == null ? 1 : Math.min(1, Math.max(0, (Math.min(l.starts[2] - l.starts[1], l.starts[1] - l.starts[0]) - 400) / 40));
     if (p.quick != null) rmin = p.quick + (p.rmin - p.quick) * slow;
+    if (p.adapt) { l.fast = (l.fast || 0) + ((t - l.starts[2] < 460 ? 1 : 0) - (l.fast || 0)) / p.adapt.beats; rmin -= p.adapt.by * l.fast; }
+    if (left === 'LAF') rmin = this.hpBlock.LB ? Infinity : 0;
     if (!w) { l.starts.shift(); l.starts.push(t); }
     if (R < rmin) {
       this.linkRec({ t0: t, t1: t, link: l.idx, name: l.name, dir: dir, ok: false });
       if (p.pen != null) l.hid = { t: t + p.pen, dir: dir };
+      if (p.hold) { l.prevExit = l.lastExit; l.lastExit = t; }   // the blocked wave leaves the entrance refractory again
+      if (l.kind === 'hp' && dir === 'ab') this.hpBlock[l.name] = true;
       return;
     }
     const d = p.base + p.amp * Math.exp(-(R - rmin) / p.tau);
@@ -939,7 +1013,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     const p = this.protocol;
     if (p && p.site !== site && !p.outputs) { p.site = site; p.chamber = s.chamber; p.siteNode = s.low[0]; changed = true; }
     const v = this.pvc;
-    if (v && v.site !== site && s.chamber === 'V') { v.site = site; v.node = s.low[0]; changed = true; }
+    if (v && v.site !== site) { v.site = site; v.node = s.low[0]; changed = true; }
     if (changed) this.emit('proto', { type: 'update', t: this.t, proto: p || null });
     return changed;
   };
@@ -1116,14 +1190,17 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     return ref;
   })();
 
-  function handles(rec) { return rec.wave === 'sinus' || rec.wave === 'conducted' || (rec.hisCap != null && rec.src !== 'stim'); }
+  function blocked(rec) { return rec.bbb === 'L' || (rec.bbb === 'R' && rec.n === 'RVA'); }
+  function handles(rec) { return rec.wave === 'sinus' || (rec.wave === 'conducted' && !blocked(rec)) || (rec.hisCap != null && rec.src !== 'stim'); }
 
-  function render(rec, add) {
+  function render(rec, add, qrsOnly) {
     const r = REF[rec.n];
     if (!r) return;
     const t = rec.hisCap != null ? rec.hisCap + REF.HV : rec.t - r.off;
     if (rec.wave === 'sinus') {
       for (const id in LEADS) add(id, t, (x) => r.share * pWave(id, x), 0, 90);
+    } else if (qrsOnly) {
+      for (const id in LEADS) add(id, t, (x) => r.share * LEADS[id].qrs(x), 0, 90);
     } else {
       const f = Math.min(1, Math.cbrt(rec.cyc / QT_REF_CL));
       for (const id in LEADS) add(id, t, (x) => r.share * qrst(id, x, f), 0, 360);
@@ -1145,17 +1222,22 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     for (const id in M.NODE_DEFS) { const d = M.NODE_DEFS[id]; if (d.ch === 'V' && !d.optional) { m += d.mass; for (let i = 0; i < 3; i++) c[i] += d.mass * d.pos[i]; } }
     return c.map((x) => x / m);
   })();
-  function dipole(rec, add) {
+  const at = (id) => M.NODE_DEFS[id].pos;
+  const RV_MID = at('RVA').map((x, i) => (x + at('RVB')[i]) / 2);
+  const RV_LATE = { from: at('LVS'), to: at('RVFW'), w: 0.24, at: 30, sd: 17 };
+  function dipole(rec, add, qrsOnly) {
     const def = M.NODE_DEFS[rec.n];
     if (handles(rec) || !def || !(def.mass > 0) || !rec.origin) return;
-    const o = M.NODE_DEFS[rec.origin].pos;
+    const o = rec.bbb === 'L' ? RV_MID : rec.bbb === 'R' ? RV_LATE.from : at(rec.origin);
     const shape = (at, sd, k, v) => { const n = Math.ceil(3 * sd); add(rec.t + at, (x) => k * gauss(x, sd), -n, n, v); };
     const vec = (p, w) => [(p[0] - o[0]) * w, (p[1] - o[1]) * w, (p[2] - o[2]) * w];
     if (def.ch !== 'V') { shape(A.at, A.sd, 1, vec(def.pos, def.mass * A.w)); return; }
     const first = rec.n === rec.origin && rec.t === rec.beatStart;
-    const v = first ? vec(MID, V.slur) : vec(def.pos, def.mass * V.w);
-    if (first && rec.hisCap != null) shape(HIS_SLUR[1], HIS_SLUR[2], HIS_SLUR[0], v);
+    const v = rec.bbb === 'R' ? vec(RV_LATE.to, RV_LATE.w) : first ? vec(MID, V.slur) : vec(def.pos, def.mass * V.w);
+    if (rec.bbb === 'R') shape(RV_LATE.at, RV_LATE.sd, 1, v);
+    else if (first && rec.hisCap != null) shape(HIS_SLUR[1], HIS_SLUR[2], HIS_SLUR[0], v);
     else if (first) shape(V.slurAt, V.slurSd, 1, v); else shape(V.at, V.sd, 1, v);
+    if (qrsOnly) return;
     const f = Math.min(1, Math.cbrt(rec.cyc / QT_REF_CL));
     shape(V.tAt * f, V.tSd * f, V.t, v);
   }
@@ -1234,7 +1316,14 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     for (let i = 1; i < ab.length; i++) aa.push(ab[i].t - ab[i - 1].t);
     for (let i = 1; i < vb.length; i++) vv.push(vb[i].t - vb[i - 1].t);
     const acl = median(aa.slice(-4)), vcl = median(vv.slice(-4));
-    return { aBeats: ab, vBeats: vb, acl: acl, vcl: vcl, tachy: acl != null && acl < 560 && ab.length >= 3 };
+    const v = vb.slice(-5).some((b) => b.paced) ? null : vcl;
+    const cl = acl == null ? v : v == null ? acl : Math.min(acl, v), n = cl === acl ? ab.length : vb.length;
+    return { aBeats: ab, vBeats: vb, acl: acl, vcl: vcl, cl: cl, tachy: cl != null && cl < 560 && n >= 3 };
+  }
+
+  function vOfH(acts, h) {
+    const vb = beats(acts, h - 400, h + 200, 'V').filter((b) => b.t >= h - 170);
+    return vb[0] || null;
   }
 
   function live(sim, t) {
@@ -1242,15 +1331,15 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     const w0 = t - 4000;
     const rh = rhythm(acts, w0, t - 200);
     const hs = times(acts, w0, t - 200, 'H');
-    const out = { acl: r(rh.acl), vcl: r(rh.vcl), ah: null, hv: null, va: null, earliestA: null, av: null };
+    const out = { acl: r(rh.acl), vcl: r(rh.vcl), tcl: r(rh.cl || rh.vcl), ah: null, hv: null, va: null, earliestA: null, av: null };
     if (hs.length) {
       const h = hs[hs.length - 1];
       const asep = times(acts, h - 600, h, 'ASEP');
       if (asep.length) out.ah = r(h - asep[asep.length - 1]);
-      const vb = beats(acts, h, h + 200, 'V');
-      if (vb.length && !vb[0].paced) out.hv = r(vb[0].t - h);
+      const vh = vOfH(acts, h);
+      if (vh && !vh.paced) out.hv = r(vh.t - h);   // negative: the V comes first (pre-excited tachycardia)
       for (let i = hs.length - 1; i >= Math.max(0, hs.length - 3); i--) {
-        const v = beats(acts, hs[i], hs[i] + 200, 'V')[0];
+        const v = vOfH(acts, hs[i]);
         if (!v) continue;
         const after = times(acts, v.t - 80, v.t + 400, 'ASEP').filter((x) => x > hs[i]);
         if (after.length) { out.va = r(after[0] - v.t); break; }
@@ -1285,7 +1374,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     const capturedAll = stims.filter((s) => s.captured.length).length;
     res.values.captured = capturedAll + '/' + stims.length;
 
-    if (pre.tachy) res.values.tcl = r(pre.acl);
+    if (pre.tachy) res.values.tcl = r(pre.cl);
 
     if (proto.kind === 'extra') {
       const s2 = stims[stims.length - 1];
@@ -1365,11 +1454,11 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
         }
       }
       if (pre.tachy) {
-        res.lines.unshift('Tachycardia CL before pacing: ' + r(pre.acl) + ' ms; pacing CL ' + r(proto.cl));
+        res.lines.unshift('Tachycardia CL before pacing: ' + r(pre.cl) + ' ms; pacing CL ' + r(proto.cl));
         const node = proto.siteNode;
         if (ch === 'V') {
           const ret = slice(acts, lastS.t + 1, lastS.t + 1500).filter((a) => a.n === node && a.src !== 'stim')[0];
-          if (ret) { res.values.ppi = r(ret.t - lastS.t); res.values.ppiTcl = r(ret.t - lastS.t - pre.acl); }
+          if (ret) { res.values.ppi = r(ret.t - lastS.t); res.values.ppiTcl = r(ret.t - lastS.t - pre.cl); }
           const seq = [];
           const ab2 = beats(acts, lastS.t - 200, lastS.t + 2000, 'A').filter((b) => b.t > lastS.t + 5).map((b) => ({ t: b.t, c: 'A' }));
           const vb2 = beats(acts, lastS.t - 1, lastS.t + 2000, 'V').slice(1).map((b) => ({ t: b.t, c: 'V' }));
@@ -1421,7 +1510,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
         const lastA = preA.filter((b) => b.t < s.t).slice(-1)[0];
         const nextA = beats(acts, s.t - 60, s.t + 1200, 'A').filter((b) => b.t > (lastA ? lastA.t + 100 : s.t))[0];
         if (lastA && nextA) {
-          const expected = lastA.t + pre.acl;
+          const expected = lastA.t + pre.cl;
           const adv = r(expected - nextA.t);
           res.values.aAdvance = adv;
           res.lines.push(Math.abs(adv) <= 10 ? 'Next A on time (not advanced)' : (adv > 0 ? 'Next A advanced by ' + adv + ' ms' : 'Next A delayed by ' + (-adv) + ' ms'));
@@ -1429,9 +1518,14 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
       }
     }
 
-    if (!pre.tachy && postTachy) res.lines.push('Tachycardia induced, CL ' + r(post.acl) + ' ms');
+    if (proto.kind === 'hisPVC' && pre.tachy) {
+      const s = stims[stims.length - 1], hs = times(acts, s.t - 1500, s.t + 1200, 'H'), last = hs.filter((t) => t < s.t).pop(), next = hs.find((t) => t >= s.t && t > last + 100);
+      if (last != null && next != null) res.values.hAdvance = r(last + pre.cl - next);
+    }
+
+    if (!pre.tachy && postTachy) res.lines.push('Tachycardia induced, CL ' + r(post.cl) + ' ms');
     if (pre.tachy && !postTachy) res.lines.push('Tachycardia terminated');
-    if (pre.tachy && postTachy && proto.kind !== 'extra') res.lines.push('Tachycardia continues, CL ' + r(post.acl) + ' ms');
+    if (pre.tachy && postTachy && proto.kind !== 'extra') res.lines.push('Tachycardia continues, CL ' + r(post.cl) + ' ms');
     res.values.induced = !pre.tachy && postTachy;
     res.values.terminated = pre.tachy && !postTachy;
     return res;
@@ -1439,7 +1533,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
 
   function signed(x) { return (x > 0 ? '+' : '') + x; }
 
-  const api = { live: live, analyse: analyse, beats: beats, rhythm: rhythm, times: times, lowerBound: lowerBound, aOfStim: aOfStim, hOfStim: hOfStim, A_CHANNEL: A_CHANNEL, isA: isA, isV: isV };
+  const api = { live: live, vOfH: vOfH, analyse: analyse, beats: beats, rhythm: rhythm, times: times, lowerBound: lowerBound, aOfStim: aOfStim, hOfStim: hOfStim, A_CHANNEL: A_CHANNEL, isA: isA, isV: isV };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.EPSMeasure = api;
 })(this);
 
@@ -1487,24 +1581,27 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
 
 </script>
 <script>
-/* Learning guide: what to look for in each case (Dec 23, 2026).
+/* Learning guide: what to look for in each case.
  *
  * Text only. Every number about the simulator comes from the facts F (scripts/facts.js measures them on the model and
  * build.js inlines them as EPS_FACTS), so the guide follows the model and cannot drift from it. The bold line of a row
  * (LEAD) is worded by one function for all cases; the sentence under it is written per case (TEXT) and left out when
- * there is nothing to add. As short as possible (Dec 23, 2026). [[Knight 2000]] is a link to the paper (REFS).
+ * there is nothing to add. As short as possible. [[Knight 2000]] is a link to the paper (REFS).
  */
 (function (root) {
   'use strict';
 
-  const ORDER = ['normal', 'dualAVN', 'avnrt', 'avnrt21', 'avnrtFS', 'avnrtSS', 'ortLL', 'ortLLm', 'ortPS', 'ortRFW', 'pjrt', 'jt', 'at'];
+  const ORDER = ['normal', 'dualAVN', 'avnrt', 'avnrt21', 'avnrtFS', 'avnrtSS', 'ortLL', 'ortLLm', 'ortPS', 'ortRFW', 'pjrt', 'jt', 'at',
+    'antiLL', 'atrioF', 'nodoF', 'avnrtBy', 'atRB', 'ortLB'];
   const NAMES = {
     normal: 'Normal heart', dualAVN: 'Dual AV nodal physiology',
     avnrt: 'AVNRT, typical (slow–fast)', avnrt21: 'AVNRT, typical with 2:1 block (LCP)',
     avnrtFS: 'AVNRT, atypical (fast–slow)', avnrtSS: 'AVNRT, atypical (slow–slow)',
     ortLL: 'ORT, left lateral AP (concealed)', ortLLm: 'ORT, left lateral AP (manifest)',
     ortPS: 'ORT, posteroseptal AP (concealed)', ortRFW: 'ORT, right free wall AP (concealed)',
-    pjrt: 'PJRT', jt: 'Junctional tachycardia', at: 'Atrial tachycardia'
+    pjrt: 'PJRT', jt: 'Junctional tachycardia', at: 'Atrial tachycardia',
+    antiLL: 'Antidromic AVRT, left lateral AP', atrioF: 'Atriofascicular pathway', nodoF: 'Nodofascicular pathway',
+    avnrtBy: 'AVNRT with bystander pathway', atRB: 'AT with aberrancy (RBBB)', ortLB: 'Coumel sign (ORT with LBBB)'
   };
 
   const CASE_MENU = [
@@ -1516,27 +1613,40 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
       ['Other', [['jt', 'Junctional tachycardia'], ['at', 'Atrial tachycardia']]],
       ['Planned', ['Typical atrial flutter', 'Mitral annular flutter']]] },
     { id: 'wide', label: 'Wide complex', heads: [
-      ['Planned', ['Antidromic AVRT', 'Atriofascicular pathway', 'Nodofascicular pathway', 'AVNRT with bystander pathway', 'AT with aberrancy',
-        'Coumel sign (ORT with BBB)', 'Ischemic VT', 'Bundle branch reentrant VT', 'Fascicular VT']]] },
+      ['Pre\u2011excited', [['antiLL', 'Antidromic AVRT'], ['atrioF', 'Atriofascicular pathway'], ['nodoF', 'Nodofascicular pathway'], ['avnrtBy', 'AVNRT with bystander pathway']]],
+      ['Aberrancy', [['atRB', 'AT with aberrancy'], ['ortLB', 'Coumel sign (ORT with BBB)']]],
+      ['Planned', ['Ischemic VT', 'Bundle branch reentrant VT', 'Fascicular VT']]] },
     { id: 'brady', label: 'Bradycardia', heads: [
       ['Planned', ['Sick sinus syndrome', 'SA exit block', 'First-degree AV block', 'Second-degree AV block, Mobitz I', 'Second-degree AV block, Mobitz II', 'Third-degree AV block']]] }
   ];
 
   const REFS = {
     'Aguinaga 1998': '10.1111/j.1540-8159.1998.tb01126.x',
+    'Atié 1990': '10.1016/0002-9149(90)90509-y',
+    'Chilson 1984': '10.1016/0002-9149(84)90189-9',
     'Derval 2013': '10.1016/j.hrthm.2013.09.068',
     'Fan 2011': '10.1016/j.hrthm.2011.01.011',
+    'Gandhavadi 2013': '10.1016/j.hrthm.2013.07.009',
+    'Glikson 1999': '10.1111/j.1540-8159.1999.tb00459.x',
+    'Grogin 1994': '10.1161/01.cir.90.1.272',
     'Haghjoo 2012': '10.1093/europace/eus109',
     'Heidbüchel 2004': '10.1016/j.eupc.2004.03.004',
     'Ho 2013': '10.1161/CIRCEP.113.000187',
+    'Hoffmayer 2015': '10.1161/CIRCEP.114.001924',
+    'Kerr 1982': '10.1161/01.cir.66.1.196',
     'Kistler 2005': '10.1016/j.jacc.2005.01.042',
     'Knight 1999': '10.1016/s0735-1097(98)00614-7',
     'Knight 2000': '10.1016/s0735-1097(00)00770-1',
     'Letsas 2010': '10.2143/AC.65.2.2047050',
     'Maruyama 2007': '10.1111/j.1540-8167.2007.00928.x',
     'Martínez-Alday 1994': '10.1161/01.cir.89.3.1060',
+    'McClelland 1994': '10.1161/01.cir.89.6.2655',
     'Michaud 2001': '10.1016/s0735-1097(01)01480-2',
+    'Nazer 2019': '10.1161/CIRCEP.119.007337',
     'Owada 2005': '10.1111/j.1540-8159.2005.00151.x',
+    'Sternick 2009': '10.1016/j.hrthm.2009.05.024',
+    'Ward 1984': '10.1136/hrt.52.4.369',
+    'Yang 2000': '10.1016/s0002-9149(99)00875-9'
   };
 
   const NO_TACHY = 'No tachycardia.';
@@ -1563,8 +1673,10 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
   const PVC_STOP = PVC_YES + ' A slightly earlier one stops the tachycardia without an A: not AT ([[Knight 2000]]).';
   const PVC_LEFT = PVC_YES + ' Only in a narrow window, so no effect does not rule out a left lateral pathway.';
   const SAME = 'S-A and sequence unchanged without the His.';
+  const PRE_BASE = 'The pathway reaches the ventricle first.';
+  const NEARLY = 'VA nearly as in the tachycardia: the A is linked to the V.';
 
-  const LEAD_IDS = ['II', 'III', 'aVF', 'V1'];   // the only leads the guide discusses for the P wave (Dec 23, 2026)
+  const LEAD_IDS = ['II', 'III', 'aVF', 'V1'];   // the only leads the guide discusses for the P wave
   function pText(p) {
     const has = (s) => LEAD_IDS.filter((id) => p[id] === s), out = [];
     for (const [s, word] of [['−', 'negative'], ['+', 'positive'], ['0', 'flat']]) if (has(s).length) out.push(word + ' in ' + list(has(s)));
@@ -1577,9 +1689,9 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
   const LEAD = {
     sinus: (f) => (f.sinus.lead ? `Pre-excited: PR ${f.sinus.pr} ms, QRS ${f.sinus.qrs} ms` : 'Normal'),
     base: (f) => (f.sinus.hv < 35 ? `Short HV: ${f.sinus.hv} ms` : 'Normal'),
-    rate: () => 'Narrow',
-    p: (f) => pText(f.t.p),
-    rp: (f) => (f.t.rp2 != null ? `${f.t.rp} ms (first P), ${f.t.rp2} ms (second P)` : `${f.t.rp < f.t.pr ? 'Short' : 'Long'}: ${f.t.rp} ms`),
+    rate: (f) => { const q = f.t.qrs; return q.type ? `Wide, ${q.width} ms: ${q.type === 'pre' ? (f.sinus.lead ? 'fully pre-excited' : 'LBBB pattern') : q.type + 'BBB'}` : 'Narrow'; },
+    p: (f) => (f.t.diss ? 'Sinus P waves, not related to the QRS' : pText(f.t.p)),
+    rp: (f) => (f.t.diss ? 'Changes from beat to beat' : f.t.rp2 != null ? `${f.t.rp} ms (first P), ${f.t.rp2} ms (second P)` : `${f.t.rp < f.t.pr ? 'Short' : 'Long'}: ${f.t.rp} ms`),
     vs1: (f) => { const c = f.vS1.RVA.first; return `${c === 'His' ? 'Concentric' : c === 'CS 9-10' ? 'Nearly concentric' : 'Eccentric'}, earliest A at ${at(c)}`; },
     vs2: (f) => (grows(f.vS2) < 20 ? 'Non-decremental' : 'Decremental') + (f.vS2.jump ? ', then VA jump and induction' : f.vS2.induces ? '; induces' : ''),
     as1: (f) => {
@@ -1593,15 +1705,15 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
       if (!x.jump) return x.induces ? 'Induces without a jump' : 'Decremental, no jump';
       return !x.induces ? 'AH jump and echo, no induction' : echo ? 'AH jump, echo beats, then induction' : 'AH jump and induction together';
     },
-    av: (f) => (twoToOne(f) ? '2:1' : '1:1'),
-    first: (f) => f.t.first,
-    va: (f) => `${num(f.t.va)} ms`,
-    ah: (f) => `AH ${f.t.ah} ms, HV ${f.t.hv} ms`,
-    vop: (f) => { const a = f.vop.RVA; return `${a.response}${a.pseudo ? ' (pseudo)' : ''}` + (applies(f) ? `. PPI − TCL ${a.ppi} ms, S-A − VA ${num(a.saVa)} ms` : ''); },
-    aod: (f) => (f.aod.va[1] - f.aod.va[0] > 40 ? `VA not linked: the first VA after pacing varies, ${f.aod.va[0]} to ${f.aod.va[1]} ms` : `${f.aod.seq}. First VA after pacing ${span(f.aod.va)} ms (tachycardia ${num(f.t.va)} ms)`),
+    av: (f) => (f.t.diss ? 'VA dissociation: more V than A' : twoToOne(f) ? '2:1' : '1:1'),
+    first: (f) => (f.t.diss ? 'HRA: sinus rhythm' : f.t.first),
+    va: (f) => (f.t.diss ? 'None' : `${num(f.t.va)} ms`),
+    ah: (f) => (f.t.vh ? `The H follows the V: VH ${f.t.vh} ms` : `AH ${f.t.ah} ms, HV ${f.t.hv} ms`),
+    vop: (f) => { const a = f.vop.RVA; return f.t.diss ? `The A stays dissociated. PPI − TCL ${a.ppi} ms` : `${a.response}${a.pseudo ? ' (pseudo)' : ''}` + (applies(f) ? `. PPI − TCL ${a.ppi} ms, S-A − VA ${num(a.saVa)} ms` : ''); },
+    aod: (f) => (f.t.diss ? 'No effect on the V' : f.aod.va[1] - f.aod.va[0] > 40 ? `VA not linked: the first VA after pacing varies, ${f.aod.va[0]} to ${f.aod.va[1]} ms` : `${f.t.vh ? 'A-V-H-A' : f.aod.seq}. First VA after pacing ${span(f.aod.va)} ms (tachycardia ${num(f.t.va)} ms)`),
     ph: (f) => `${nodal(f) ? 'Nodal' : 'Pathway'} response: S-A ${f.ph.his.sa} ms with the His, ${f.ph.v.sa} ms without`,
     diff: (f) => `${dRV(f) > 10 ? 'Nodal response' : dRV(f) < -10 ? 'Pathway response' : 'Not a nodal response'}: S-A ${f.vS1.RVA.sa} ms from the apex, ${f.vS1.RVB.sa} ms from the base`,
-    pvc: (f) => (isEarly(f.pvc.RVA) ? 'Pathway present' : 'No evidence of a pathway')
+    pvc: (f) => (f.t.vh ? 'No meaning: the H follows the V. Late PAC: ' + (!f.pac.v ? 'no effect on the V' : f.pac.a ? 'the next V and A come early' : 'the next V comes early, the A on time') : isEarly(f.pvc.RVA) ? 'Pathway present' : 'No evidence of a pathway')
   };
 
   const EP_ROWS = ['vs1', 'vs2', 'as1', 'as2'];
@@ -1751,7 +1863,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
         (f) => `Atrial S2 ${f.preexcitation.s2.block}: the pathway blocks, the QRS turns normal and the tachycardia starts.`
       ],
       sinus: 'Delta wave negative in I, aVL and V5–V6, positive in II, III, aVF and V1–V4.',
-      base: 'The pathway reaches the ventricle first.',
+      base: PRE_BASE,
       rate: 'No delta wave.',
       p: 'V1 positive: activated from the left.',
       rp: RP100,
@@ -1877,6 +1989,142 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
       ph: 'No pathway. Says nothing about the tachycardia.',
       diff: BASE_LONG + ' Says nothing about the tachycardia.',
       pvc: PVC_NO + ' Nor does an earlier one.'
+    },
+
+    antiLL: {
+      circuit: 'Down a left lateral pathway, up the AV node.',
+      key: [
+        (f) => `Fully pre-excited (${f.t.qrs.width} ms), positive in V1–V4: the QRS alone does not tell it from VT.`,
+        (f) => `1:1, the H follows the V (VH ${f.t.vh} ms) and the earliest A is at the His: up the AV node.`,
+        (f) => `Ventricle in the circuit: PPI − TCL ${f.vop.RVA.ppi} ms.`,
+        'Look for a second pathway: 33% of these patients have more than one ([[Atié 1990]]).'
+      ],
+      sinus: 'Delta wave negative in I, aVL and V5–V6, positive in II, III, aVF and V1–V4.',
+      base: PRE_BASE,
+      as1: { lead: 'Delta wave grows, then the AV node blocks and the tachycardia starts' },
+      as2: { lead: 'Delta wave grows, then the AV node blocks and the tachycardia starts', text: 'The beat goes down the pathway alone and back up the AV node. With a manifest pathway and ORT it is the pathway that blocks.' },
+      rate: 'The delta wave of sinus rhythm, fully developed.',
+      av: 'VA dissociation would rule it out.',
+      first: 'Concentric: up the AV node.',
+      ah: 'The His is activated from below.',
+      vop: 'Short PPI: the ventricle is in the circuit.',
+      pvc: (f) => `From ${f.pac.site}: the pathway is in the circuit. An earlier PAC blocks in it and stops the tachycardia.`,
+      aod: NEARLY,
+      ph: 'The pathway conducts only downwards.',
+      diff: BASE_LONG
+    },
+
+    atrioF: {
+      circuit: 'Down a decremental pathway from the lateral right atrium to the right bundle branch, up the AV node.',
+      key: [
+        (f) => `Normal QRS in sinus rhythm. As the atrial S2 shortens, the HV shortens (${f.wide.hv[0][1]} → ${f.wide.hv[1][1]} ms) and the QRS turns LBBB.`,
+        (f) => `Tachycardia: LBBB pattern with a very short VH (${f.t.vh} ms), because the pathway ends in the right bundle branch ([[Gandhavadi 2013]]).`,
+        (f) => `AV ${f.t.tcl - f.t.va} ms at the His: ≥ 150 ms points to a decremental pathway ([[Sternick 2009]]).`,
+        'Ablate at the lateral tricuspid annulus, at the pathway potential ([[McClelland 1994]]).'
+      ],
+      as1: { lead: 'LBBB grows as the HV shortens, then induction' },
+      as2: { lead: 'LBBB grows as the HV shortens, then induction', text: 'Starts when the AV node blocks: down the pathway alone.' },
+      rate: 'Negative in II, III and aVF.',
+      av: 'VA dissociation would rule it out.',
+      first: 'Concentric: up the AV node.',
+      ah: 'The His is activated from below, over the right bundle branch.',
+      vop: (f) => `Much longer from the base (${f.vop.RVB.ppi} ms): the pathway ends near the apex.`,
+      pvc: (f) => `From the ${f.pac.site}, too late to enter the AV node: the pathway starts in the atrium ([[McClelland 1994]]).`,
+      aod: NEARLY,
+      ph: 'The pathway conducts only downwards.',
+      diff: BASE_LONG
+    },
+
+    nodoF: {
+      circuit: 'Down a pathway from the AV node to the right bundle branch, up the AV node. The atrium is not in the circuit.',
+      key: [
+        'Wide QRS with VA dissociation: easily mistaken for VT.',
+        (f) => `Every V is followed by an H (VH ${f.t.vh} ms); QRS and VH are those of the atriofascicular pathway.`,
+        'VA dissociation rules out an atriofascicular pathway and antidromic AVRT ([[Hoffmayer 2015]]).',
+        'Often only a bystander: in the circuit in 3 of 8 patients ([[Nazer 2019]]).'
+      ],
+      as1: { lead: 'Decremental, then LBBB and induction' },
+      as2: { lead: 'Decremental, then LBBB and induction', text: 'LBBB appears at once when the AV node blocks, without growing before.' },
+      rate: 'Negative in II, III and aVF.',
+      av: 'The atrium is not needed.',
+      ah: 'The His is activated from below, over the right bundle branch.',
+      vop: (f) => `Much longer from the base (${f.vop.RVB.ppi} ms): the pathway ends near the apex.`,
+      pvc: (f) => `From the ${f.pac.site}: the pathway does not start in the atrium ([[Grogin 1994]]).`,
+      aod: 'The paced A does not reach the circuit.',
+      ph: 'The pathway conducts only downwards.',
+      diff: BASE_LONG
+    },
+
+    avnrtBy: {
+      circuit: 'Typical AVNRT. A left lateral pathway pre-excites the ventricle, but is not in the circuit.',
+      key: [
+        'Same QRS as in antidromic AVRT, and 1:1 as well.',
+        (f) => `An RVA burst at CL 330–300 starts the same tachycardia with a narrow QRS. Same TCL (${f.narrow.tcl} ms) with and without the pathway: it is a bystander.`,
+        (f, F) => `VH ${f.t.vh} ms, in antidromic AVRT ${F.antiLL.t.vh} ms: the H comes down the slow pathway, not up from the ventricle.`,
+        'Ablation of the pathway leaves the AVNRT ([[Glikson 1999]]).'
+      ],
+      sinus: 'Delta wave negative in I, aVL and V6, positive in II, III, aVF and V1–V4.',
+      base: PRE_BASE,
+      as1: { lead: 'Delta wave grows; AH jump, then induction' },
+      as2: { lead: 'Delta wave grows; AH jump, then induction', text: 'The pathway goes on conducting: the tachycardia starts pre-excited.' },
+      rate: 'The pathway was essential in only 6 of 13 pre-excited tachycardias ([[Ward 1984]]).',
+      av: 'Also when the QRS is narrow.',
+      first: 'Concentric.',
+      va: (f) => `With a narrow QRS ${f.narrow.va} ms, as in typical AVNRT.`,
+      ah: (f) => `AH ${f.t.ah} ms: the slow pathway. The V has already started over the accessory pathway.`,
+      vop: 'The limits for AVNRT (> 115 and > 85 ms) hold for a narrow QRS: here the V comes early over the pathway.',
+      pvc: (f) => `From ${f.pac.site}: the pathway is a bystander. An earlier PAC blocks in it: the QRS turns narrow and the tachycardia goes on.`,
+      aod: 'Longer than in the tachycardia, but the same each time.',
+      ph: 'The pathway conducts only downwards.',
+      diff: BASE_LONG
+    },
+
+    atRB: {
+      circuit: 'No circuit: a focus near the CS os. At its rate the right bundle branch does not recover in time.',
+      key: [
+        (f) => `RBBB in the tachycardia only, with an H before every V and the HV of sinus rhythm (${f.t.hv} ms): not VT.`,
+        (f) => `Atrial pacing at CL ${f.wide.bbb.s1} and shorter gives the same RBBB: it comes with the rate.`,
+        (f) => `Ventricular overdrive: ${f.vop.RVA.response}. The mechanism is found as with a narrow QRS.`
+      ],
+      as1: { lead: 'Decremental, no jump; RBBB, then induction', text: (f) => `RBBB from CL ${f.wide.bbb.s1}. Only a fast burst starts the focus.` },
+      as2: { lead: 'Decremental, no jump; RBBB', text: (f) => `RBBB from S2 ${f.wide.bbb.s2}.` },
+      rate: 'rSR′ in V1, wide S in I and V6. After a long cycle the right bundle branch blocks first, at a fast rate the left ([[Chilson 1984]]).',
+      p: 'As in the AT with a narrow QRS.',
+      rp: LONG_RP,
+      av: 'AT can go on with AV block, ORT cannot.',
+      first: 'At the focus near the CS os.',
+      va: 'No meaning: the V does not cause the next A.',
+      ah: 'Normal: down the AV node, then the left bundle branch.',
+      vop: 'A-A-V in all 19 AT, A-V in all AVNRT and ORT ([[Knight 1999]]).',
+      aod: 'The VA changes with the pacing site (shorter from the CS): not linked ([[Maruyama 2007]]).',
+      ph: 'No pathway. Says nothing about the tachycardia.',
+      diff: BASE_LONG + ' Says nothing about the tachycardia.',
+      pvc: PVC_NO + ' Nor does an earlier one.'
+    },
+
+    ortLB: {
+      circuit: 'Down the AV node, up a concealed left lateral pathway. At first the left bundle branch, on the side of the pathway, is blocked.',
+      key: [
+        (f) => `Coumel sign: with LBBB the VA is ${f.bbb.va - f.t.va} ms longer (${f.bbb.va} → ${f.t.va} ms) and the tachycardia slower (TCL ${f.bbb.tcl} → ${f.t.tcl} ms).`,
+        'So the left ventricle is in the circuit: ORT over a left free wall pathway. RBBB would change nothing ([[Kerr 1982]]).',
+        'VA ≥ 40 ms longer with the block: free wall pathway. Less: septal ([[Yang 2000]]).',
+        (f) => `The LBBB goes away by itself after about ${f.bbb.lasts} s, or at once with an early PVC from the RVA.`,
+        'Compare the VA, not the TCL alone: a shorter AH can hide the change ([[Kerr 1982]]).'
+      ],
+      p: 'V1 positive: activated from the left.',
+      rate: { lead: (f) => `LBBB (${f.bbb.qrs.width} ms), then narrow` },
+      rp: { lead: (f) => `${f.bbb.rp} ms with LBBB, ${f.t.rp} ms when narrow`, text: RP100 },
+      as1: 'Mostly narrow from the start: use the S2 to see the LBBB.',
+      as2: 'Starts when the S2 blocks at the atrial end of the pathway, and always with LBBB.',
+      av: ONE_TO_ONE,
+      first: 'Eccentric: lateral to septal, HRA last. The same with and without LBBB.',
+      va: { lead: (f) => `${f.bbb.va} ms with LBBB, ${f.t.va} ms when narrow`, text: 'The way from the right to the left ventricle is added.' },
+      ah: { lead: (f) => `AH ${f.bbb.ah} and HV ${f.bbb.hv} ms with LBBB, AH ${f.t.ah} and HV ${f.t.hv} ms when narrow` },
+      vop: BELOW,
+      aod: LINKED,
+      ph: SAME,
+      diff: BASE_SHORT,
+      pvc: 'No effect once the QRS is narrow: does not rule out a left lateral pathway. During LBBB an early PVC from the RVA restores the narrow QRS.'
     }
   };
   function echoSpan(f) { const e = f.aS2.echo[1]; return span([e[0], e[e.length - 1]]); }
@@ -1973,7 +2221,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     P: {
       burst: { site: 2, cl: 600, ma: 10, width: 2 },
       extra: { site: 2, s1: 600, n: 8, s2: 500, s3: 0, dec: 10, ma: 10, width: 2 },
-      hisPVC: { site: 2, s2: 600, dec: 10, ma: 10, width: 2 }
+      hisPVC: { site: 1, s2: 600, dec: 10, ma: 10, width: 2 }
     },
     freezeAt: null, cals: [], clearedTo: -1, lastReal: 0, simClock: 0,
     notes: [], session: 0
@@ -2084,8 +2332,9 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     }
   }
 
+  const isPac = (site) => !!site && SITES[site].chamber === 'A';
   function pvcTitle(p, what) {
-    return 'His-sync PVC from ' + SITE_SHORT[p.site] + (p.ma != null ? ' (' + p.ma + ' mA, ' + p.width + ' ms)' : '') + ', ' + what + ' ' + p.s2 + ' ms';
+    return (isPac(p.site) ? 'PAC' : 'His-sync PVC') + ' from ' + SITE_SHORT[p.site] + (p.ma != null ? ' (' + p.ma + ' mA, ' + p.width + ' ms)' : '') + ', ' + what + ' ' + p.s2 + ' ms';
   }
   function protoTitle(p) {
     const at = ' from ' + SITE_SHORT[p.site] + (p.ma != null ? ' (' + p.ma + ' mA, ' + p.width + ' ms)' : '');
@@ -2354,7 +2603,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     ctx.fillStyle = '#05080a'; ctx.fillRect(0, 0, W, H);
     const pxPerMs = S.speed * PX_PER_MM / 1000;
     const X = (t) => GUTTER + (t - t0) * pxPerMs;
-    const yA0 = 8, yA1 = 28, yAV0 = 30, yAV1 = 72, yLCP = 58, yH = 76, yV0 = 94, yV1 = 112;
+    const yA0 = 8, yA1 = 28, yAV0 = 30, yAV1 = 72, yNU = 40, yLCP = 58, yH = 76, yV0 = 94, yV1 = 112;
     ctx.font = '600 10px ' + MONO;
     const rows = [['A', (yA0 + yA1) / 2], ['AV node', (yAV0 + yAV1) / 2], ['His', yH], ['V', (yV0 + yV1) / 2]];
     ctx.fillStyle = colors['--muted'];
@@ -2406,30 +2655,37 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     };
     const DASH = { SP: [5, 3], SP2: [2, 3] };
     const ev = S.sim.linkEv;
+    const leftOk = (i) => {
+      for (let k = i; k >= 0 && ev[k].t0 >= ev[i].t0 - 80; k--) if (ev[k].name === 'LB' && ev[k].dir === 'ab' && ev[k].t0 === ev[i].t0) return ev[k].ok || ev[k].met != null;
+      for (let k = i + 1; k < ev.length && k < i + 8; k++) if (ev[k].name === 'LB' && ev[k].dir === 'ab' && ev[k].t0 === ev[i].t0) return ev[k].ok || ev[k].met != null;
+      return true;
+    };
     for (let i = ev.length - 1; i >= 0; i--) {
       const e = ev[i]; if (e.t1 < t0 - 500) break;
       if (e.t0 > t1) continue;
       const anti = e.dir === 'ab';   // for the AP, 'ab' is V to A
       ctx.lineWidth = 1.6; ctx.setLineDash([]);
-      if (e.name === 'FP' || e.name === 'SP' || e.name === 'SP2' || e.name === 'LCP') {
+      if (e.name === 'FP' || e.name === 'SP' || e.name === 'SP2' || e.name === 'LCP' || e.name === 'UCP') {
         ctx.strokeStyle = colors['--his'];
         if (DASH[e.name]) ctx.setLineDash(DASH[e.name]);
-        const top = e.name === 'LCP' ? yLCP : yAV0, bot = e.name === 'LCP' || !S.sim.p.lcp ? yAV1 : yLCP;
+        const top = e.name === 'LCP' ? yLCP : S.sim.p.ucp && e.name === 'FP' ? yNU : yAV0;
+        const bot = e.name === 'UCP' ? yNU : e.name === 'LCP' || !S.sim.p.lcp ? yAV1 : yLCP;
         wave(e, anti ? top : bot, anti ? bot : top);
-      } else if (e.name === 'AP') {
+      } else if (e.name === 'AP' || e.name === 'NF') {
         ctx.strokeStyle = colors['--danger'];
-        wave(e, anti ? yV0 : yA1, anti ? yA1 : yV0);
+        const up = e.name === 'NF' ? yNU : yA1;
+        wave(e, anti ? yV0 : up, anti ? up : yV0);
         const vEnd = S.sim.links[e.link].a;
         if (e.ok && anti && pacedAt(vEnd, e.t0)) {
           const s = lastVStim(e.t0);
           if (s) { ctx.setLineDash([]); ctx.lineWidth = 1; line(X(s.t), yV1, X(e.t0), yV0); }
         }
-      } else if (e.name === 'LB' || e.name === 'RB') {
+      } else if (e.name === 'LB' || e.name === 'RB' || (e.name === 'LAF' && !anti && hisBy.has(e.link + '@' + e.t1))) {
         ctx.strokeStyle = colors['--rva']; ctx.lineWidth = 1;
         if (e.met != null) {
           const mate = [ev[i - 1], ev[i + 1]].find((x) => x && x.link === e.link && x.t1 === e.t1 && x.met != null);
           if (mate && !hisUp.has((anti ? e : mate).t0)) wave(e, anti ? yH : yV0, anti ? yV0 : yH);
-        } else if (e.ok && anti && e.name === 'LB') line(X(e.t0), yH, X(e.t1), yV0);
+        } else if (e.ok && anti && (e.name === 'LB' || !leftOk(i))) line(X(e.t0), yH, X(e.t1), yV0);
         else if (e.ok && !anti) {
           const xb = X(e.t1);
           line(X(e.t0), yV0, X(e.t0), yV1);
@@ -2602,7 +2858,9 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     if (!p || p.kind !== 'burst' || obj !== S.P.burst || key !== 'cl') return;
     if (S.sim.setProtocolCL(obj.cl)) setStatus('Pacing ' + protoTitle(p), true);
   }
+  const pvcStep = () => 'Shorten / ' + (isPac(CH_SITE[S.stimSites[S.P.hisPVC.site]]) ? 'PAC' : 'PVC');
   function liveSite() {
+    const lab = document.querySelector('label[for=p_hisPVC_dec]'); if (lab) lab.textContent = pvcStep();
     const sim = S.sim; if (!sim) return;
     const p = sim.protocol, t = sim.pvc;
     const P = t ? S.P.hisPVC : p ? S.P[p.kind] : null;
@@ -2610,7 +2868,6 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     const ch = S.stimSites[P.site];
     if (!ch) { setStatus('Site ' + P.site + ' has no channel: still pacing from ' + SITE_SHORT[(t || p).site], true); return; }
     const site = CH_SITE[ch];
-    if (t && SITES[site].chamber !== 'V') { setStatus('His-sync PVC needs a ventricular site: still pacing from ' + SITE_SHORT[t.site], true); return; }
     sim.setPacingSite(site);
     setStatus(t ? pvcTitle(t, 'next S2') : 'Pacing ' + protoTitle(p), true);
   }
@@ -2625,7 +2882,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
   }
   function setPvcToTcl() {
     const L = Me.live(S.sim, S.sim.t);
-    const cl = L.acl || L.vcl;
+    const cl = L.tcl;
     if (cl) S.P.hisPVC.s2 = Math.round(cl);
   }
   function renderParams() { buildParams(S.mode); alignOutput(); }
@@ -2667,7 +2924,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
       add(numField('Shorten / run', P, 'dec', 5, 'ms', 0, 100)); output();
     }
     if (S.mode === 'hisPVC') {
-      add(numField('S2 CL', P, 's2', 10, 'ms', 150, 1200)); add(numField('Shorten / PVC', P, 'dec', 5, 'ms', 0, 50)); output();
+      add(numField('S2 CL', P, 's2', 10, 'ms', 150, 1200)); add(numField(pvcStep(), P, 'dec', 5, 'ms', 0, 50)); output();
     }
     S.mode = keep;
   }
@@ -2684,7 +2941,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     b.textContent = on ? 'Stop' : 'Pace';
     b.classList.toggle('primary', !on); b.classList.toggle('stop', on);
   }
-  const PVC_EVERY = 8;   // sensed beats from one His-sync PVC to the next
+  const PVC_EVERY = 8;   // sensed beats from one His-sync PVC (or PAC) to the next
   function pacingActive() { return !!(S.sim && (S.sim.protocol || S.sim.hisArm || S.sim.pvc)); }
   function stopPacing() {
     S.sim.hisArm = null;
@@ -2698,7 +2955,6 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     if (!ch) { setStatus('Site ' + P.site + ' has no channel (right-click a channel name)', false); return; }
     const site = CH_SITE[ch];
     if (S.mode === 'hisPVC') {
-      if (SITES[site].chamber !== 'V') { setStatus('His-sync PVC needs a ventricular site (Site ' + P.site + ' is ' + ch + ')', false); return; }
       S.sim.startHisSyncTrain({ site: site, s2: P.s2, dec: P.dec, every: PVC_EVERY, ma: P.ma, width: P.width }); return;
     }
     const o = { site: site, output: 'low' };
