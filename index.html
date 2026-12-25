@@ -229,10 +229,10 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
 .gtext h5 { margin: 14px 0 2px; font-size: 17px; font-weight: 700; color: var(--fg); }
 .gtext section > h5:first-child { margin-top: 36px; }  /* the second subtitle of a group (Maneuvers) */
 .gtext p { margin: 0 0 4px; max-width: 84ch; }
-.gtext ul, .gtext ol { margin: 0; padding-left: 18px; max-width: 84ch; }
-.gtext ol { margin-bottom: 14px; }  /* Confirm the diagnosis, above the other key points */
-.gtext ol li { font-weight: 600; }
-.gtext li { margin: 0 0 4px; }
+.gtext ol { margin: 0; padding-left: 20px; max-width: 84ch; }  /* Diagnosis */
+.gtext li { margin: 0 0 8px; }
+.gtext li p { margin: 0; }
+.gtext li::marker { font-weight: 600; }
 .gtext a, .gtext .nb { white-space: nowrap; }
 .gtext a { color: inherit; font-size: inherit; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 2px; }
 .gtext a:hover { text-decoration-color: currentColor; }
@@ -1737,10 +1737,9 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
   const TEXT = {
     normal: {
       circuit: 'No circuit: one decremental AV node pathway, no accessory pathway.',
-      key: [
-        (f) => `Atrial S2: AH ${f.aS2.x500} → ${f.aS2.shortest.x} ms without a jump, then AV node block at S2 ${f.aS2.block}.`,
-        'Ventricular pacing: earliest A at the His, and the S-A prolongs with faster pacing. This is AV node conduction.',
-        (f) => `Para-Hisian pacing: S-A ${f.ph.his.sa} → ${f.ph.v.sa} ms when His capture is lost.`
+      dx: [
+        (f) => ['Atrial S2: the AH prolongs without a jump', `AH ${f.aS2.x500} → ${f.aS2.shortest.x} ms, AV node block at S2 ${f.aS2.block}`],
+        (f) => ['Ventricular and para-Hisian pacing: AV node conduction', `Earliest A at the His, S-A prolongs with faster pacing; S-A ${f.ph.his.sa} → ${f.ph.v.sa} ms when His capture is lost`]
       ],
       ph: 'QRS narrow with the His, wide without.',
       diff: BASE_LONG
@@ -1748,25 +1747,20 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
 
     dualAVN: {
       circuit: 'Fast and slow AV node pathways, but the echo always finds the slow pathway refractory.',
-      key: [
-        (f) => `Atrial S2 ${f.aS2.jump.s2}: AH jump (${f.aS2.jump.from} → ${f.aS2.jump.to} ms).`,
-        (f) => `Atrial S2 ${echoSpan(f)}: one echo, never more.`,
-        'An AH jump shows dual pathways, not AVNRT.'
+      dx: [
+        (f) => ['Atrial S2: AH jump', `At ${f.aS2.jump.s2}: ${f.aS2.jump.from} → ${f.aS2.jump.to} ms`],
+        (f) => ['One echo, never a tachycardia', `Atrial S2 ${echoSpan(f)}`]
       ],
       vs2: 'The slow pathway shows only with atrial pacing.',
-      as2: 'A single echo, never more.',
+      as2: 'A single echo, never more: dual pathways, not AVNRT.',
       diff: BASE_LONG
     },
 
     avnrt: {
       circuit: 'Down the slow pathway, up the fast pathway.',
       dx: [
-        (f) => `Atrial S2 ${f.aS2.jump.s2}: AH jump (${f.aS2.jump.from} → ${f.aS2.jump.to} ms). Shorter S2: one echo at 370, two at 360–350, then induction at ${f.aS2.induces[0]}.`,
-        (f) => `Septal VA ${f.t.va} ms: < 70 ms rules out ORT. Atrial overdrive ${f.aod.seq}: not junctional tachycardia.`
-      ],
-      key: [
-        'Earliest A at the His; pseudo S in II, III and aVF, pseudo r′ in V1.',
-        (f) => `Ventricle not in the circuit: PPI − TCL ${f.vop.RVA.ppi} ms, and a His-refractory PVC does not change the next A.`
+        (f) => ['Atrial S2: AH jump, echo beats, then induction', `Jump at ${f.aS2.jump.s2} (${f.aS2.jump.from} → ${f.aS2.jump.to} ms), one echo at 370, two at 360–350, induction at ${f.aS2.induces[0]}`],
+        (f) => [`Tachycardia: septal VA < 70 ms (not ORT), atrial overdrive ${f.aod.seq} (not junctional tachycardia)`, `Septal VA ${f.t.va} ms`]
       ],
       rp: 'RP ≤ 90 ms favours AVNRT ([[Letsas 2010]]).',
       first: 'Concentric.',
@@ -1781,12 +1775,8 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     avnrt21: {
       circuit: 'Typical AVNRT with 2:1 block in the lower common pathway, above the His.',
       dx: [
-        (f) => `Atrial S2 ${f.aS2.jump.s2}: AH jump (${f.aS2.jump.from} → ${f.aS2.jump.to} ms) and induction together.`,
-        'Two A per V and the tachycardia goes on: not ORT.'
-      ],
-      key: [
-        'Blocked beat: A without H, so the block is above the His.',
-        (f) => `Ventricular overdrive: ${f.vop.RVA.response}, but pseudo (A-H-A), not AT.`
+        (f) => ['Atrial S2: AH jump and induction together', `At ${f.aS2.jump.s2}: ${f.aS2.jump.from} → ${f.aS2.jump.to} ms`],
+        ['Tachycardia: two A per V, and it goes on (not ORT)', '']
       ],
       rate: 'Two P waves per QRS.',
       p: 'One P wave in the QRS, one halfway between two QRS.',
@@ -1803,12 +1793,8 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     avnrtFS: {
       circuit: 'Down the fast pathway, up the slow pathway to the CS os.',
       dx: [
-        (f) => `Ventricular S2 ${f.vS2.jump.s2}: VA jump (${f.vS2.jump.from} → ${f.vS2.jump.to} ms), the earliest A moves from the His to ${f.vS2.jump.site}, and induction. An atrial S2 shows no jump.`,
-        (f) => `Not PJRT: PPI − TCL ${f.vop.RVA.ppi} ms, and a His-refractory PVC does not change the next A.`
-      ],
-      key: [
-        (f) => `Long RP (${f.t.rp} ms), P wave negative in II, III and aVF, earliest A at CS 9-10: like PJRT and AT.`,
-        (f) => `Not AT: the ${f.vop.RVA.response} is pseudo, because the S-A (${f.vop.RVA.sa} ms) is longer than the pacing CL (${f.t.cl} ms).`
+        (f) => ['Ventricular S2: VA jump and induction; an atrial S2 shows no jump', `At ${f.vS2.jump.s2}: ${f.vS2.jump.from} → ${f.vS2.jump.to} ms, the earliest A moves from the His to ${f.vS2.jump.site}`],
+        (f) => ['Tachycardia: PPI − TCL long, and a His-refractory PVC does not change the next A (not PJRT)', `PPI − TCL ${f.vop.RVA.ppi} ms`]
       ],
       rp: LONG_RP,
       vs1: 'With faster pacing the slow pathway takes over.',
@@ -1826,11 +1812,8 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     avnrtSS: {
       circuit: 'Down one slow pathway, up another to the CS os.',
       dx: [
-        (f) => `Atrial S2 ${f.aS2.jump.s2}: AH jump (${f.aS2.jump.from} → ${f.aS2.jump.to} ms) and induction together.`,
-        (f, F) => `Not posteroseptal ORT: PPI − TCL ${f.vop.RVA.ppi} ms (there ${F.ortPS.vop.RVA.ppi} ms), and a His-refractory PVC does not change the next A.`
-      ],
-      key: [
-        (f) => `Earliest A at CS 9-10, septal VA ${f.t.va} ms: looks like posteroseptal ORT.`
+        (f) => ['Atrial S2: AH jump and induction together', `At ${f.aS2.jump.s2}: ${f.aS2.jump.from} → ${f.aS2.jump.to} ms`],
+        (f, F) => ['Tachycardia: PPI − TCL long, and a His-refractory PVC does not change the next A (not posteroseptal ORT)', `PPI − TCL ${f.vop.RVA.ppi} ms, in posteroseptal ORT ${F.ortPS.vop.RVA.ppi} ms`]
       ],
       p: 'In the ST segment, clear of the QRS.',
       rp: RP100 + ' Misleading here.',
@@ -1849,11 +1832,8 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     ortLL: {
       circuit: 'Down the AV node, up a concealed left lateral pathway to CS 1-2.',
       dx: [
-        (f) => `Ventricular pacing: earliest A at ${f.vS1.RVA.first}, S-A almost constant (${f.vS2.x500} ms at S2 500, ${f.vS2.shortest.x} ms at S2 ${f.vS2.shortest.s2}).`,
-        (f) => `Tachycardia: the same earliest A, septal VA ${f.t.va} ms, PPI − TCL ${f.vop.RVA.ppi} ms. The ventricle is in the circuit.`
-      ],
-      key: [
-        'A PVC from the RVA advances the A only in a narrow window. No advance does not rule out a left lateral pathway.'
+        (f) => [`Ventricular pacing: earliest A at ${f.vS1.RVA.first}, S-A almost constant`, `${f.vS2.x500} ms at S2 500, ${f.vS2.shortest.x} ms at S2 ${f.vS2.shortest.s2}`],
+        (f) => ['Tachycardia: same earliest A, PPI − TCL short', `Septal VA ${f.t.va} ms, PPI − TCL ${f.vop.RVA.ppi} ms`]
       ],
       p: 'V1 positive: activated from the left.',
       rp: RP100,
@@ -1871,12 +1851,8 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     ortLLm: {
       circuit: 'Down the AV node, up a left lateral pathway that also pre-excites the ventricle in sinus rhythm.',
       dx: [
-        (f) => `Sinus rhythm: PR ${f.sinus.pr} ms, HV ${f.sinus.hv} ms, delta wave negative in I and aVL, positive in V1: left lateral.`,
-        (f) => `Ventricular pacing: earliest A at ${f.vS1.RVA.first}, the same as in the tachycardia.`
-      ],
-      key: [
-        'The delta wave grows as the atrial S2 shortens: the AV node slows down, the pathway does not.',
-        (f) => `Atrial S2 ${f.preexcitation.s2.block}: the pathway blocks, the QRS turns normal and the tachycardia starts.`
+        (f) => ['Sinus rhythm: delta wave negative in I and aVL, positive in V1', `PR ${f.sinus.pr} ms, HV ${f.sinus.hv} ms`],
+        (f) => [`Ventricular pacing: earliest A at ${f.vS1.RVA.first}, the same as in the tachycardia`, `S-A ${f.vS1.RVA.sa} ms`]
       ],
       sinus: 'Delta wave negative in I, aVL and V5–V6, positive in II, III, aVF and V1–V4.',
       base: PRE_BASE,
@@ -1899,18 +1875,14 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     ortPS: {
       circuit: 'Down the AV node, up a concealed posteroseptal pathway to the CS os.',
       dx: [
-        'A His-refractory PVC advances the A: there is a pathway.',
-        (f) => `Ventricular pacing: earliest A at CS 9-10, S-A shorter from the base (${f.vS1.RVB.sa} ms) than from the apex (${f.vS1.RVA.sa} ms). The AV node gives the opposite.`
-      ],
-      key: [
-        (f) => `Earliest A at CS 9-10, His ${f.t.order.find((x) => x[0] === 'His')[1]} ms later: easily mistaken for AVNRT.`,
-        (f) => `Ventricle in the circuit: septal VA ${f.t.va} ms, PPI − TCL ${f.vop.RVA.ppi} ms.`
+        (f) => ['Tachycardia: a His-refractory PVC advances the A, PPI − TCL short', `Septal VA ${f.t.va} ms, PPI − TCL ${f.vop.RVA.ppi} ms`],
+        (f) => [`Ventricular pacing: earliest A at ${f.vS1.RVA.first}, S-A shorter from the base`, `${f.vS1.RVB.sa} ms from the base, ${f.vS1.RVA.sa} ms from the apex`]
       ],
       rp: RP100,
       vs2: 'With a short S2 the A comes before the retrograde H, so not over the His.',
       as2: NO_JUMP,
       av: ONE_TO_ONE,
-      first: 'Nearly concentric.',
+      first: 'Nearly concentric: easily mistaken for AVNRT.',
       va: '> 70 ms: not typical AVNRT, slow–slow still possible.',
       vop: BELOW,
       aod: LINKED,
@@ -1922,19 +1894,15 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     ortRFW: {
       circuit: 'Down the AV node, up a concealed right free wall pathway to the lateral right atrium (no catheter there).',
       dx: [
-        (f) => `Ventricular pacing: earliest A at HRA, S-A almost constant (${f.vS2.x500} → ${f.vS2.shortest.x} ms). A pathway.`,
-        (f) => `PPI − TCL ${f.vop.RVA.ppi} ms, and a His-refractory PVC advances the A.`
-      ],
-      key: [
-        'Earliest A at HRA, then His, then CS proximal to distal: easily mistaken for sinus or atrial tachycardia.',
-        'The true earliest A is at the lateral tricuspid annulus: map there.'
+        (f) => [`Ventricular pacing: earliest A at ${f.vS1.RVA.first}, S-A almost constant`, `${f.vS2.x500} ms at S2 500, ${f.vS2.shortest.x} ms at S2 ${f.vS2.shortest.s2}`],
+        (f) => ['Tachycardia: a His-refractory PVC advances the A, PPI − TCL short', `Septal VA ${f.t.va} ms, PPI − TCL ${f.vop.RVA.ppi} ms`]
       ],
       p: 'V1 negative: activated from the right free wall. The sinus P wave is positive in V1.',
       rp: RP100,
       vs2: 'With a short S2 the A comes before the retrograde H, so not over the His.',
       as2: NO_JUMP,
       av: ONE_TO_ONE,
-      first: 'Right to left.',
+      first: 'Right to left: easily mistaken for sinus or atrial tachycardia. The true earliest A is at the lateral tricuspid annulus: map there.',
       va: '> 70 ms.',
       vop: BELOW,
       aod: LINKED,
@@ -1946,20 +1914,15 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     pjrt: {
       circuit: 'Down the AV node, up a concealed posteroseptal pathway that is slow and decremental.',
       dx: [
-        'A His-refractory PVC advances the A, an earlier one terminates without an A: a pathway, not AT.',
-        (f) => `Ventricular pacing: earliest A at ${f.vS1.RVA.first}, S-A shorter from the base (${f.vS1.RVB.sa} ms) than from the apex (${f.vS1.RVA.sa} ms).`
-      ],
-      key: [
-        (f) => `Incessant: starts by itself about ${f.self.after} s after the case opens, without an AH jump, and returns ${span(f.self.back)} s after Cardioversion.`,
-        (f) => `Long RP (${f.t.rp} ms), P wave negative in II, III and aVF, earliest A at CS 9-10: like fast–slow AVNRT and AT.`,
-        (f) => { const x = f.ppiByCl, a = x[0], b = x[x.length - 1]; return `Decremental pathway: PPI − TCL grows from ${a[1]} ms (CL ${a[0]}) to ${b[1]} ms (CL ${b[0]}).`; }
+        ['Tachycardia: a His-refractory PVC advances the A, an earlier one terminates without an A (not AT)', ''],
+        (f) => [`Ventricular pacing: earliest A at ${f.vS1.RVA.first}, S-A shorter from the base`, `${f.vS1.RVB.sa} ms from the base, ${f.vS1.RVA.sa} ms from the apex`]
       ],
       rp: LONG_RP,
       vs1: (f) => `Pace within ${f.self.after - 1} s after the case opens.`,
       vs2: 'Unusual for a pathway.',
       as1: { lead: 'Induces already at CL 600' },
       as2: { lead: 'The S1 drive already induces', text: 'No AH jump.' },
-      av: ONE_TO_ONE,
+      av: (f) => `Incessant: starts by itself about ${f.self.after} s after the case opens and returns ${span(f.self.back)} s after Cardioversion. ${ONE_TO_ONE}`,
       first: 'Near the CS os (88% posteroseptal in [[Aguinaga 1998]]).',
       va: 'Long: the pathway is slow.',
       vop: 'PPI − TCL grows with faster pacing and passes 115 ms: not reliable with a decremental pathway. 125 ms did better ([[Ho 2013]]).',
@@ -1972,12 +1935,8 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     jt: {
       circuit: 'No circuit: a focus in the His bundle, and the atrium is activated over the fast pathway.',
       dx: [
-        (f) => `Atrial overdrive: ${f.aod.seq}, in AVNRT A-H-A.`,
-        (f) => `Starts by itself about ${f.self.after} s after the case opens, warms up, and pacing never stops it.`
-      ],
-      key: [
-        (f) => `Looks like typical AVNRT: earliest A at the His, septal VA ${f.t.va} ms.`,
-        'Ventricular overdrive does not tell them apart: same response as AVNRT.'
+        (f) => [`Atrial overdrive: ${f.aod.seq}`, 'AVNRT: A-H-A'],
+        (f) => ['Starts by itself, warms up, and pacing never stops it', `About ${f.self.after} s after the case opens`]
       ],
       rate: 'Slightly irregular, slower at the start (warm-up).',
       rp: 'As in typical AVNRT.',
@@ -1997,11 +1956,8 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     at: {
       circuit: 'No circuit: a focus near the CS os, and the ventricle follows.',
       dx: [
-        (f) => `Ventricular overdrive: ${f.vop.RVA.response}, two A before the next H.`,
-        'A not linked to V: no PVC moves it, and the VA varies after atrial overdrive.'
-      ],
-      key: [
-        (f) => `Long RP (${f.t.rp} ms), P wave negative in II, III and aVF, earliest A at CS 9-10: like PJRT and fast–slow AVNRT.`
+        (f) => [`Ventricular overdrive: ${f.vop.RVA.response}`, 'Two A before the next H'],
+        ['The A is not linked to the V', 'No PVC moves it, and the VA varies after atrial overdrive']
       ],
       p: 'Typical of the CS os ([[Kistler 2005]]).',
       rp: LONG_RP,
@@ -2021,48 +1977,39 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     antiLL: {
       circuit: 'Down a left lateral pathway, up the AV node.',
       dx: [
-        (f) => `1:1, the H follows the V (VH ${f.t.vh} ms) and the earliest A is at the His: up the AV node.`,
-        (f) => `A late PAC from ${f.pac.site} brings the next V and A forward: the pathway is in the circuit, not VT.`
-      ],
-      key: [
-        (f) => `Fully pre-excited (${f.t.qrs.width} ms), positive in V1–V4: the QRS alone does not tell it from VT.`,
-        (f) => `Ventricle in the circuit: PPI − TCL ${f.vop.RVA.ppi} ms.`,
-        'Look for a second pathway: 33% of these patients have more than one ([[Atié 1990]]).'
+        (f) => ['Tachycardia: 1:1, the H follows the V, earliest A at the His', `VH ${f.t.vh} ms`],
+        (f) => [`Late PAC from ${f.pac.site}: the next V and A come early (not VT)`, `PPI − TCL ${f.vop.RVA.ppi} ms: the ventricle is in the circuit`]
       ],
       sinus: 'Delta wave negative in I, aVL and V5–V6, positive in II, III, aVF and V1–V4.',
       base: PRE_BASE,
       as1: { lead: 'Delta wave grows, then the AV node blocks and the tachycardia starts' },
       as2: { lead: 'Delta wave grows, then the AV node blocks and the tachycardia starts', text: 'The beat goes down the pathway alone and back up the AV node. With a manifest pathway and ORT it is the pathway that blocks.' },
-      rate: 'The delta wave of sinus rhythm, fully developed.',
+      rate: 'The delta wave of sinus rhythm, fully developed. Positive in V1–V4: the QRS alone does not tell it from VT.',
       av: 'VA dissociation would rule it out.',
       first: 'Concentric: up the AV node.',
       ah: 'The His is activated from below.',
       vop: 'Short PPI: the ventricle is in the circuit.',
       pvc: (f) => `From ${f.pac.site}: the pathway is in the circuit. An earlier PAC blocks in it and stops the tachycardia.`,
       aod: NEARLY,
-      ph: 'The pathway conducts only downwards.',
+      ph: 'The pathway conducts only downwards. Look for a second one: 33% of these patients have more than one ([[Atié 1990]]).',
       diff: BASE_LONG
     },
 
     atrioF: {
       circuit: 'Down a decremental pathway from the lateral right atrium to the right bundle branch, up the AV node.',
       dx: [
-        (f) => `Normal QRS in sinus rhythm. As the atrial S2 shortens, the HV shortens (${f.wide.hv[0][1]} → ${f.wide.hv[1][1]} ms) and the QRS turns LBBB.`,
-        (f) => `A late PAC from the ${f.pac.site} brings the next V forward: the pathway starts in the atrium.`
-      ],
-      key: [
-        (f) => `Tachycardia: LBBB pattern with a very short VH (${f.t.vh} ms), because the pathway ends in the right bundle branch ([[Gandhavadi 2013]]).`,
-        (f) => `AV ${f.t.tcl - f.t.va} ms at the His: ≥ 150 ms points to a decremental pathway ([[Sternick 2009]]).`,
-        'Ablate at the lateral tricuspid annulus, at the pathway potential ([[McClelland 1994]]).'
+        (f) => ['Atrial S2: the HV shortens and the QRS turns LBBB', `HV ${f.wide.hv[0][1]} → ${f.wide.hv[1][1]} ms; normal QRS in sinus rhythm`],
+        (f) => [`Late PAC from the ${f.pac.site}: the next V comes early`, 'The pathway starts in the atrium']
       ],
       as1: { lead: 'LBBB grows as the HV shortens, then induction' },
       as2: { lead: 'LBBB grows as the HV shortens, then induction', text: 'Starts when the AV node blocks: down the pathway alone.' },
       rate: 'Negative in II, III and aVF.',
       av: 'VA dissociation would rule it out.',
       first: 'Concentric: up the AV node.',
-      ah: 'The His is activated from below, over the right bundle branch.',
+      ah: 'The His is activated from below, over the right bundle branch ([[Gandhavadi 2013]]).',
+      va: (f) => `AV ${f.t.tcl - f.t.va} ms at the His: ≥ 150 ms points to a decremental pathway ([[Sternick 2009]]).`,
       vop: (f) => `Much longer from the base (${f.vop.RVB.ppi} ms): the pathway ends near the apex.`,
-      pvc: (f) => `From the ${f.pac.site}, too late to enter the AV node: the pathway starts in the atrium ([[McClelland 1994]]).`,
+      pvc: (f) => `From the ${f.pac.site}, too late to enter the AV node: the pathway starts in the atrium. Ablate at the lateral tricuspid annulus, at the pathway potential ([[McClelland 1994]]).`,
       aod: NEARLY,
       ph: 'The pathway conducts only downwards.',
       diff: BASE_LONG
@@ -2071,19 +2018,15 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     nodoF: {
       circuit: 'Down a pathway from the AV node to the right bundle branch, up the AV node. The atrium is not in the circuit.',
       dx: [
-        (f) => `Every V is followed by an H (VH ${f.t.vh} ms); QRS and VH are those of the atriofascicular pathway.`,
-        'VA dissociation rules out an atriofascicular pathway and antidromic AVRT ([[Hoffmayer 2015]]).'
-      ],
-      key: [
-        'Wide QRS with VA dissociation: easily mistaken for VT.',
-        'Often only a bystander: in the circuit in 3 of 8 patients ([[Nazer 2019]]).'
+        (f) => ['Tachycardia: LBBB pattern, an H follows every V', `VH ${f.t.vh} ms, as with the atriofascicular pathway`],
+        ['VA dissociation', 'Rules out an atriofascicular pathway and antidromic AVRT ([[Hoffmayer 2015]])']
       ],
       as1: { lead: 'Decremental, then LBBB and induction' },
       as2: { lead: 'Decremental, then LBBB and induction', text: 'LBBB appears at once when the AV node blocks, without growing before.' },
-      rate: 'Negative in II, III and aVF.',
+      rate: 'Negative in II, III and aVF. With VA dissociation easily mistaken for VT.',
       av: 'The atrium is not needed.',
       ah: 'The His is activated from below, over the right bundle branch.',
-      vop: (f) => `Much longer from the base (${f.vop.RVB.ppi} ms): the pathway ends near the apex.`,
+      vop: (f) => `Much longer from the base (${f.vop.RVB.ppi} ms): the pathway ends near the apex. Often only a bystander: in the circuit in 3 of 8 patients ([[Nazer 2019]]).`,
       pvc: (f) => `From the ${f.pac.site}: the pathway does not start in the atrium ([[Grogin 1994]]).`,
       aod: 'The paced A does not reach the circuit.',
       ph: 'The pathway conducts only downwards.',
@@ -2093,25 +2036,20 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     avnrtBy: {
       circuit: 'Typical AVNRT. A left lateral pathway pre-excites the ventricle, but is not in the circuit.',
       dx: [
-        (f) => `An RVA burst at CL 330–300 starts the same tachycardia with a narrow QRS. Same TCL (${f.narrow.tcl} ms) with and without the pathway: it is a bystander.`,
-        (f) => `A late PAC from ${f.pac.site} brings the next V forward, but not the A: the pathway is not in the circuit.`
-      ],
-      key: [
-        'Same QRS as in antidromic AVRT, and 1:1 as well.',
-        (f, F) => `VH ${f.t.vh} ms, in antidromic AVRT ${F.antiLL.t.vh} ms: the H comes down the slow pathway, not up from the ventricle.`,
-        'Ablation of the pathway leaves the AVNRT ([[Glikson 1999]]).'
+        (f) => ['RVA burst: the same tachycardia with a narrow QRS', `CL 330–300; TCL ${f.narrow.tcl} ms with and without the pathway`],
+        (f) => [`Late PAC from ${f.pac.site}: the next V comes early, the A on time`, 'The pathway is not in the circuit']
       ],
       sinus: 'Delta wave negative in I, aVL and V6, positive in II, III, aVF and V1–V4.',
       base: PRE_BASE,
       as1: { lead: 'Delta wave grows; AH jump, then induction' },
       as2: { lead: 'Delta wave grows; AH jump, then induction', text: 'The pathway goes on conducting: the tachycardia starts pre-excited.' },
-      rate: 'The pathway was essential in only 6 of 13 pre-excited tachycardias ([[Ward 1984]]).',
+      rate: 'As in antidromic AVRT. The pathway was essential in only 6 of 13 pre-excited tachycardias ([[Ward 1984]]).',
       av: 'Also when the QRS is narrow.',
       first: 'Concentric.',
       va: (f) => `With a narrow QRS ${f.narrow.va} ms, as in typical AVNRT.`,
-      ah: (f) => `AH ${f.t.ah} ms: the slow pathway. The V has already started over the accessory pathway.`,
+      ah: (f, F) => `AH ${f.t.ah} ms: the slow pathway. The V has already started over the accessory pathway. VH in antidromic AVRT: ${F.antiLL.t.vh} ms.`,
       vop: 'The limits for AVNRT (> 115 and > 85 ms) hold for a narrow QRS: here the V comes early over the pathway.',
-      pvc: (f) => `From ${f.pac.site}: the pathway is a bystander. An earlier PAC blocks in it: the QRS turns narrow and the tachycardia goes on.`,
+      pvc: (f) => `From ${f.pac.site}: the pathway is a bystander. An earlier PAC blocks in it: the QRS turns narrow and the tachycardia goes on. Ablation of the pathway leaves the AVNRT ([[Glikson 1999]]).`,
       aod: 'Longer than in the tachycardia, but the same each time.',
       ph: 'The pathway conducts only downwards.',
       diff: BASE_LONG
@@ -2120,11 +2058,8 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     atRB: {
       circuit: 'No circuit: a focus near the CS os. At its rate the right bundle branch does not recover in time.',
       dx: [
-        (f) => `RBBB in the tachycardia only, with an H before every V and the HV of sinus rhythm (${f.t.hv} ms): not VT.`,
-        (f) => `Ventricular overdrive: ${f.vop.RVA.response}, as in AT with a narrow QRS.`
-      ],
-      key: [
-        (f) => `Atrial pacing at CL ${f.wide.bbb.s1} and shorter gives the same RBBB: it comes with the rate.`
+        (f) => ['RBBB in the tachycardia only, an H before every V, normal HV (not VT)', `HV ${f.t.hv} ms`],
+        (f) => [`Ventricular overdrive: ${f.vop.RVA.response}`, 'As in AT with a narrow QRS']
       ],
       as1: { lead: 'Decremental, no jump; RBBB, then induction', text: (f) => `RBBB from CL ${f.wide.bbb.s1}. Only a fast burst starts the focus.` },
       as2: { lead: 'Decremental, no jump; RBBB', text: (f) => `RBBB from S2 ${f.wide.bbb.s2}.` },
@@ -2145,22 +2080,17 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     ortLB: {
       circuit: 'Down the AV node, up a concealed left lateral pathway. At first the left bundle branch, on the side of the pathway, is blocked.',
       dx: [
-        (f) => `Coumel sign: with LBBB the VA is ${f.bbb.va - f.t.va} ms longer (${f.bbb.va} → ${f.t.va} ms) and the tachycardia slower (TCL ${f.bbb.tcl} → ${f.t.tcl} ms).`,
-        'So the left ventricle is in the circuit: ORT over a left free wall pathway. RBBB would change nothing ([[Kerr 1982]]).'
-      ],
-      key: [
-        'VA ≥ 40 ms longer with the block: free wall pathway. Less: septal ([[Yang 2000]]).',
-        (f) => `The LBBB goes away by itself after about ${f.bbb.lasts} s, or at once with an early PVC from the RVA.`,
-        'Compare the VA, not the TCL alone: a shorter AH can hide the change ([[Kerr 1982]]).'
+        (f) => ['Coumel sign: with LBBB the VA is longer and the tachycardia slower', `VA ${f.bbb.va} ms with LBBB, ${f.t.va} ms when narrow; TCL ${f.bbb.tcl} and ${f.t.tcl} ms`],
+        (f) => ['VA at least 40 ms longer: left free wall pathway', `Here ${f.bbb.va - f.t.va} ms. Less: septal ([[Yang 2000]])`]
       ],
       p: 'V1 positive: activated from the left.',
-      rate: { lead: (f) => `LBBB (${f.bbb.qrs.width} ms), then narrow` },
+      rate: { lead: (f) => `LBBB (${f.bbb.qrs.width} ms), then narrow`, text: (f) => `The LBBB goes away by itself after about ${f.bbb.lasts} s, or at once with an early PVC from the RVA.` },
       rp: { lead: (f) => `${f.bbb.rp} ms with LBBB, ${f.t.rp} ms when narrow`, text: RP100 },
       as1: 'Mostly narrow from the start: use the S2 to see the LBBB.',
       as2: 'Starts when the S2 blocks at the atrial end of the pathway, and always with LBBB.',
       av: ONE_TO_ONE,
       first: 'Eccentric: lateral to septal, HRA last. The same with and without LBBB.',
-      va: { lead: (f) => `${f.bbb.va} ms with LBBB, ${f.t.va} ms when narrow`, text: 'The way from the right to the left ventricle is added.' },
+      va: { lead: (f) => `${f.bbb.va} ms with LBBB, ${f.t.va} ms when narrow`, text: 'The way from the right to the left ventricle is added; RBBB would change nothing. Compare the VA, not the TCL alone: a shorter AH can hide the change ([[Kerr 1982]]).' },
       ah: { lead: (f) => `AH ${f.bbb.ah} and HV ${f.bbb.hv} ms with LBBB, AH ${f.t.ah} and HV ${f.t.hv} ms when narrow` },
       vop: BELOW,
       aod: LINKED,
@@ -2181,7 +2111,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
   function caseGuide(kind, F) {
     const f = F[kind], T = TEXT[kind];
     const g = {
-      kind: kind, title: NAMES[kind], circuit: T.circuit, dx: (T.dx || []).map((x) => make(x, f, F)), key: T.key.map((x) => make(x, f, F)),
+      kind: kind, title: NAMES[kind], circuit: T.circuit, dx: T.dx.map((x) => { const d = make(x, f, F); return { lead: d[0], text: d[1] }; }),
       sections: SECTIONS.map((s) => (s.tachy && !f.t
         ? { id: s.id, group: s.group, title: s.title, rows: [], none: NO_TACHY }
         : { id: s.id, group: s.group, title: s.title, rows: s.rows(f).map((r) => rowOf(kind, r[0], r[1], F)) }))
@@ -3356,19 +3286,19 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
   const rich = (s) => esc(s).replace(/CS \d+-\d+|\d+–\d+|\b[SVAH](?:-[VAH])+\b/g, '<span class="nb">$&</span>').replace(/(\d) ms\b/g, '$1\u00a0ms').replace(/(&gt;|&lt;|≤|≥) (?=\d)/g, '$1\u00a0').replace(/\[\[(.+?)\]\]/g, (m, id) => '<a href="https://doi.org/' + Gd.REFS[id] + '" target="_blank" rel="noopener noreferrer">' + id + '</a>');
   const para = (cls, s) => (s ? '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + rich(s) + '</p>' : '');
 
-  const items = (tag, xs) => '<' + tag + '>' + xs.map((x) => '<li>' + rich(x) + '</li>').join('') + '</' + tag + '>';
-  const keyPoints = (g) => (g.dx.length ? '<h5>Confirm the diagnosis</h5>' + items('ol', g.dx) : '') + items('ul', g.key);
+  const diagnosis = (g) => '<ol>' + g.dx.map((x) => '<li>' + para('lead', x.lead) + para('sub', x.text) + '</li>').join('') + '</ol>';
+  const opening = (html) => [{ id: 'dx', group: 'Diagnosis', title: '', html: html }];
 
   function guideSections(g) {
     const row = (r) => '<div class="grow"><div>' + esc(r.label) + '</div><div>' + para('lead', r.lead) + para('', r.text) + '</div></div>';
-    return [{ id: 'key', group: 'Key points', title: '', html: keyPoints(g) }].concat(
+    return opening(diagnosis(g)).concat(
       g.sections.map((s) => ({ id: s.id, group: s.group, title: s.title, html: s.none ? para('sub', s.none) : s.rows.map(row).join('') })));
   }
   function compareSections(c) {
     const cols = (f) => '<div class="gcols">' + f.map((x) => '<div>' + x + '</div>').join('') + '</div>';
     const cell = (x) => (x.none ? para('sub', x.none) : para('sub', x.during) + para('lead', x.lead) + para('', x.text));
     const row = (r) => '<div class="crow' + (r.same ? ' same' : '') + '">' + (r.label ? '<div class="clabel">' + esc(r.label) + '</div>' : '') + cols(r.cells.map(cell)) + '</div>';
-    return [{ id: 'key', group: 'Key points', title: '', html: cols(c.cases.map((g) => keyPoints(g))) }].concat(
+    return opening(cols(c.cases.map(diagnosis))).concat(
       c.sections.map((s) => ({ id: s.id, group: s.group, title: s.title, html: s.rows.map(row).join('') })));
   }
   function compareHeads() {
