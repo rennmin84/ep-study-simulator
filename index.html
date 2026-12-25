@@ -238,6 +238,18 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
 .gtext .lead { font-weight: 600; }
 .grow:first-of-type { border-top: 0; }
 .grow { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 18px; padding: 9px 0 7px; border-top: 1px solid var(--line); }
+.gtext.cmp { padding-top: 0; }
+.gcols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.ghalf { width: calc(50% - 12px); }  /* only one case chosen: everything stays under its list */
+.ghalf.right { margin-left: auto; }
+.ghalf .gcols { grid-template-columns: minmax(0, 1fr); }
+.gcols > div { min-width: 0; overflow-wrap: break-word; }
+.gheads { position: sticky; top: 0; z-index: 1; margin: 0 -24px 14px; padding: 12px 24px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.gheads select { width: 100%; font-size: 14px; font-weight: 600; color: var(--fg); }
+.crow { padding: 9px 0 7px; border-top: 1px solid var(--line); }
+.crow:first-of-type { border-top: 0; }
+.crow.same > * { opacity: 0.25; }  /* the same result on both sides steps back */
+.clabel { margin-bottom: 2px; font-size: 12px; color: var(--muted); }
 
 @media (max-height: 780px) {  /* low window: the Case card must not need a scroll bar */
   .panel .card:first-child { gap: 6px; padding-top: 8px; }
@@ -325,7 +337,11 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
     <div class="gbox">
       <div class="ghead">
         <h2 id="guideTitle">Learning guide</h2>
-        <div class="gpick">
+        <div class="seg" role="group" aria-label="View of the guide">
+          <button id="guideOne" aria-pressed="true">One case</button>
+          <button id="guideCmp" aria-pressed="false" title="Compare two cases side by side">Compare</button>
+        </div>
+        <div class="gpick" id="guidePick">
           <label>Case <select class="tsel" id="guideCase"></select></label>
         </div>
         <span class="spacer"></span>
@@ -1471,12 +1487,12 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
 
 </script>
 <script>
-/* Learning guide: what to look for in each case.
+/* Learning guide: what to look for in each case (Dec 23, 2026).
  *
  * Text only. Every number about the simulator comes from the facts F (scripts/facts.js measures them on the model and
  * build.js inlines them as EPS_FACTS), so the guide follows the model and cannot drift from it. The bold line of a row
  * (LEAD) is worded by one function for all cases; the sentence under it is written per case (TEXT) and left out when
- * there is nothing to add. As short as possible. [[Knight 2000]] is a link to the paper (REFS).
+ * there is nothing to add. As short as possible (Dec 23, 2026). [[Knight 2000]] is a link to the paper (REFS).
  */
 (function (root) {
   'use strict';
@@ -1548,7 +1564,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
   const PVC_LEFT = PVC_YES + ' Only in a narrow window, so no effect does not rule out a left lateral pathway.';
   const SAME = 'S-A and sequence unchanged without the His.';
 
-  const LEAD_IDS = ['II', 'III', 'aVF', 'V1'];   // the only leads the guide discusses for the P wave
+  const LEAD_IDS = ['II', 'III', 'aVF', 'V1'];   // the only leads the guide discusses for the P wave (Dec 23, 2026)
   function pText(p) {
     const has = (s) => LEAD_IDS.filter((id) => p[id] === s), out = [];
     for (const [s, word] of [['−', 'negative'], ['+', 'positive'], ['0', 'flat']]) if (has(s).length) out.push(word + ' in ' + list(has(s)));
@@ -1883,10 +1899,27 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     g.refs = refsIn(JSON.stringify(g));
     return g;
   }
+  const result = (id, lead) => (id === 'ph' || id === 'diff' ? lead.split(':')[0] : lead);
+  function compareGuide(kinds, F) {
+    const cases = kinds.map((k) => caseGuide(k, F));
+    const cell = (g, s, id, first) => {
+      if (g.sections.find((x) => x.id === s.id).none) return { none: first ? NO_TACHY : '—' };
+      const from = g.sections.find((x) => x.rows.some((r) => r.id === id)), r = from.rows.find((x) => x.id === id);
+      return { lead: r.lead, text: r.text, during: from.group === s.group ? '' : from.group };
+    };
+    return { cases: cases, sections: SECTIONS.map((s) => {
+      const empty = cases.every((g) => g.sections.find((x) => x.id === s.id).none);
+      const rows = empty ? [['none', '']] : s.rows({ ph: {} });
+      return { id: s.id, group: s.group, title: s.title, rows: rows.map(([id, label], i) => {
+        const cells = cases.map((g) => cell(g, s, id, !i)), a = cells[0], b = cells[1], both = !!b && !a.none && !b.none;
+        return { id: id, label: label, cells: cells, same: both ? result(id, a.lead) === result(id, b.lead) : null };
+      }) };
+    }) };
+  }
   function refsIn(s) { const o = []; s.replace(/\[\[(.+?)\]\]/g, (m, id) => { if (o.indexOf(id) < 0) o.push(id); return m; }); return o.sort(); }
 
   const api = {
-    ORDER: ORDER, NAMES: NAMES, MENU: CASE_MENU, REFS: REFS, SECTIONS: SECTIONS, NO_TACHY: NO_TACHY, caseGuide: caseGuide
+    ORDER: ORDER, NAMES: NAMES, MENU: CASE_MENU, REFS: REFS, SECTIONS: SECTIONS, NO_TACHY: NO_TACHY, caseGuide: caseGuide, compareGuide: compareGuide
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.EPSGuide = api;
 })(this);
@@ -3019,6 +3052,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
 
   const Gd = window.EPSGuide, FACTS = window.EPS_FACTS;
   let guideKind = null;   // the case shown in the guide
+  let guideCmp = false, cmpKinds = [null, null];   // Compare: left and right column, null = no case chosen yet
   const guideOpen = () => !$('guideDlg').hidden;
   const secret = () => S.hidden && !S.revealed;
   const rich = (s) => esc(s).replace(/CS \d+-\d+|\d+–\d+|\b[SVAH](?:-[VAH])+\b/g, '<span class="nb">$&</span>').replace(/(\d) ms\b/g, '$1\u00a0ms').replace(/(&gt;|&lt;|≤|≥) (?=\d)/g, '$1\u00a0').replace(/\[\[(.+?)\]\]/g, (m, id) => '<a href="https://doi.org/' + Gd.REFS[id] + '" target="_blank" rel="noopener noreferrer">' + id + '</a>');
@@ -3029,35 +3063,53 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     return [{ id: 'key', group: 'Key points', title: '', html: '<ul>' + g.key.map((x) => '<li>' + rich(x) + '</li>').join('') + '</ul>' }].concat(
       g.sections.map((s) => ({ id: s.id, group: s.group, title: s.title, html: s.none ? para('sub', s.none) : s.rows.map(row).join('') })));
   }
-  function renderGuide() {
-    const kind = guideKind, text = $('guideText'), nav = $('guideNav');
-    $('guideCase').value = kind || '';
+  function compareSections(c) {
+    const cols = (f) => '<div class="gcols">' + f.map((x) => '<div>' + x + '</div>').join('') + '</div>';
+    const cell = (x) => (x.none ? para('sub', x.none) : para('sub', x.during) + para('lead', x.lead) + para('', x.text));
+    const row = (r) => '<div class="crow' + (r.same ? ' same' : '') + '">' + (r.label ? '<div class="clabel">' + esc(r.label) + '</div>' : '') + cols(r.cells.map(cell)) + '</div>';
+    return [{ id: 'key', group: 'Key points', title: '', html: cols(c.cases.map((g) => '<ul>' + g.key.map((x) => '<li>' + rich(x) + '</li>').join('') + '</ul>')) }].concat(
+      c.sections.map((s) => ({ id: s.id, group: s.group, title: s.title, html: s.rows.map(row).join('') })));
+  }
+  function compareHeads() {
+    return '<div class="gcols gheads">' + cmpKinds.map((kind, i) => '<div><select class="tsel" data-col="' + i + '" aria-label="Case ' + (i + 1) + '">' +
+      '<option value="" disabled' + (kind ? '' : ' selected') + '>Choose a case</option>' +
+      Gd.ORDER.map((k) => '<option value="' + k + '"' + (k === kind ? ' selected' : cmpKinds.includes(k) ? ' disabled' : '') + '>' + esc(Gd.NAMES[k]) + '</option>').join('') + '</select></div>').join('') + '</div>';
+  }
+  const headsHeight = () => { const h = $('guideText').querySelector('.gheads'); return h ? h.offsetHeight : 0; };
+  function renderGuide(keepPlace) {
+    const kind = guideCmp ? cmpKinds.some(Boolean) : guideKind, text = $('guideText'), nav = $('guideNav'), place = keepPlace ? text.scrollTop : 0;
+    $('guideCase').value = guideKind || '';
+    $('guidePick').style.visibility = guideCmp ? 'hidden' : '';   // it keeps its place, so the header does not change size
+    $('guideOne').setAttribute('aria-pressed', String(!guideCmp)); $('guideCmp').setAttribute('aria-pressed', String(guideCmp));
+    text.classList.toggle('cmp', guideCmp);
     nav.hidden = !kind; nav.innerHTML = '';
+    const heads = guideCmp ? compareHeads() : '';
     if (kind) {
-      const g = Gd.caseGuide(kind, FACTS), secs = guideSections(g);
-      text.innerHTML = '<h3>' + esc(g.title) + '</h3>' + para('', g.circuit) + secs.map((s, i) => '<section data-sec="' + s.id + '">' + (i && secs[i - 1].group === s.group ? '' : '<h4>' + s.group + '</h4>') + (s.title ? '<h5>' + s.title + '</h5>' : '') + s.html + '</section>').join('');
+      const g = guideCmp ? Gd.compareGuide(cmpKinds.filter(Boolean), FACTS) : Gd.caseGuide(guideKind, FACTS), secs = guideCmp ? compareSections(g) : guideSections(g);
+      text.innerHTML = (guideCmp ? heads + '<div class="' + (cmpKinds.every(Boolean) ? '' : cmpKinds[0] ? 'ghalf' : 'ghalf right') + '"><div class="gcols">' + g.cases.map((x) => '<div>' + para('', x.circuit) + '</div>').join('') + '</div>'
+        : '<h3>' + esc(g.title) + '</h3>' + para('', g.circuit)) + secs.map((s, i) => '<section data-sec="' + s.id + '">' + (i && secs[i - 1].group === s.group ? '' : '<h4>' + s.group + '</h4>') + (s.title ? '<h5>' + s.title + '</h5>' : '') + s.html + '</section>').join('') + (guideCmp ? '</div>' : '');
       let group = '';
       for (const s of secs) {
         if (s.title && s.group !== group) { const d = document.createElement('div'); d.textContent = s.group; nav.appendChild(d); }
         group = s.group;
         const b = document.createElement('button'); b.textContent = s.title || s.group; b.dataset.to = s.id; b.className = s.title ? 'in' : '';
-        b.addEventListener('click', () => { const x = text.querySelector('[data-sec="' + s.id + '"]'); text.scrollTop += x.getBoundingClientRect().top - text.getBoundingClientRect().top - 12; text.focus(); });
+        b.addEventListener('click', () => { const x = text.querySelector('[data-sec="' + s.id + '"]'); text.scrollTop += x.getBoundingClientRect().top - text.getBoundingClientRect().top - 12 - headsHeight(); text.focus(); });
         nav.appendChild(b);
       }
-    } else text.innerHTML = para('sub', 'Choose a case.');
-    text.scrollTop = text.scrollLeft = 0;
+    } else text.innerHTML = heads || para('sub', 'Choose a case.');
+    text.scrollTop = place; text.scrollLeft = 0;
     markSection();
     text.focus();
   }
   function markSection() {
-    const text = $('guideText'), secs = Array.from(text.querySelectorAll('[data-sec]')), top = text.getBoundingClientRect().top + 60;
+    const text = $('guideText'), secs = Array.from(text.querySelectorAll('[data-sec]')), top = text.getBoundingClientRect().top + 60 + headsHeight();
     if (!secs.length) return;
     const end = text.scrollTop > 0 && text.scrollTop + text.clientHeight >= text.scrollHeight - 2;
     const cur = end ? secs[secs.length - 1] : secs.filter((s) => s.getBoundingClientRect().top <= top).pop() || secs[0];
     for (const b of $('guideNav').querySelectorAll('button')) b.setAttribute('aria-current', String(b.dataset.to === cur.dataset.sec));
   }
   function openGuide() {
-    guideKind = secret() ? null : S.kind;
+    guideKind = secret() ? null : S.kind; guideCmp = false;
     guideModal(true);
     renderGuide();
   }
@@ -3066,6 +3118,13 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
   const option = (value, label) => '<option value="' + value + '">' + esc(label) + '</option>';
   $('guideCase').innerHTML = '<option value="" disabled>Choose a case</option>' + Gd.ORDER.map((k) => option(k, Gd.NAMES[k])).join('');
   $('guideCase').addEventListener('change', (e) => { guideKind = e.target.value; renderGuide(); });
+  $('guideCmp').addEventListener('click', () => {
+    if (guideCmp) return;
+    if (guideKind && !cmpKinds.includes(guideKind)) cmpKinds[0] = guideKind;
+    guideCmp = true; renderGuide();
+  });
+  $('guideOne').addEventListener('click', () => { if (guideCmp) { guideCmp = false; renderGuide(); } });
+  $('guideText').addEventListener('change', (e) => { if (e.target.dataset.col) { cmpKinds[+e.target.dataset.col] = e.target.value; renderGuide(true); } });
   $('guideText').addEventListener('scroll', markSection);
   $('btnGuide').addEventListener('click', openGuide);
   $('guideClose').addEventListener('click', closeGuide);
