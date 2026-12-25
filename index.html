@@ -229,7 +229,7 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
 .gtext h5 { margin: 14px 0 2px; font-size: 17px; font-weight: 700; color: var(--fg); }
 .gtext section > h5:first-child { margin-top: 36px; }  /* the second subtitle of a group (Maneuvers) */
 .gtext p { margin: 0 0 4px; max-width: 84ch; }
-.gtext ol { margin: 0; padding-left: 20px; max-width: 84ch; }  /* Key diagnosis */
+.gtext ol { margin: 0; padding-left: 20px; max-width: 84ch; }  /* Diagnostic criteria */
 .gtext li { margin: 0 0 8px; }
 .gtext li p { margin: 0; }
 .gtext li::marker { font-weight: 600; }
@@ -3305,7 +3305,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
 
   const circuit = (x) => '<p><span class="sub">' + esc(x.label) + ':</span> ' + rich(x.text) + '</p>';
   const diagnosis = (g) => '<ol>' + g.dx.map((x) => '<li>' + para('lead', x.lead) + para('sub', x.text) + '</li>').join('') + '</ol>';
-  const opening = (html) => [{ id: 'dx', group: 'Key diagnosis', title: '', html: html }];
+  const opening = (html) => [{ id: 'dx', group: 'Diagnostic criteria', title: '', html: html }];
 
   function guideSections(g) {
     const row = (r) => '<div class="grow"><div>' + esc(r.label) + '</div><div>' + para('lead', r.lead) + para('', r.text) + '</div></div>';
