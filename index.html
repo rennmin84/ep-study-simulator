@@ -218,6 +218,7 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
 .gnav { flex: none; width: 200px; padding: 14px 0; border-right: 1px solid var(--line); overflow: auto; display: flex; flex-direction: column; }
 .gnav button { background: none; border: 0; border-left: 2px solid transparent; text-align: left; padding: 6px 12px; color: var(--muted); }
 .gnav div { padding: 10px 14px 4px; color: var(--fg); font-weight: 600; }
+.gnav button:not(.in) { margin-top: 4px; color: var(--fg); font-weight: 600; }
 .gnav button.in { padding-left: 26px; }
 .gnav button:hover { color: var(--fg); }
 .gnav button[aria-current="true"] { color: var(--fg); border-left-color: var(--accent); }
@@ -225,25 +226,18 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
 .gtext:focus { outline: none; }  /* it takes the focus only so that the arrow keys scroll it */
 .gtext h3 { display: block; margin: 0 0 4px; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: 0; text-transform: none; color: var(--fg); }
 .gtext h4 { margin: 26px 0 8px; padding: 6px 12px; font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--accent); background: var(--panel-2); border-left: 4px solid var(--accent); }
-.gtext h5 { margin: 14px 0 2px; font-size: 15px; font-weight: 700; color: var(--fg); }
+.gtext h5 { margin: 14px 0 2px; font-size: 17px; font-weight: 700; color: var(--fg); }
+.gtext section > h5:first-child { margin-top: 36px; }  /* the second subtitle of a group (Maneuvers) */
 .gtext p { margin: 0 0 4px; max-width: 84ch; }
 .gtext ul { margin: 0; padding-left: 18px; max-width: 84ch; }
 .gtext li { margin: 0 0 4px; }
 .gtext a, .gtext .nb { white-space: nowrap; }
-.gtext a, .gtext .linkbtn { color: inherit; font-size: inherit; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 2px; }
-.gtext a:hover, .gtext .linkbtn:hover { text-decoration-color: currentColor; }
-.gtext .linkbtn { text-align: left; line-height: inherit; }
+.gtext a { color: inherit; font-size: inherit; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+.gtext a:hover { text-decoration-color: currentColor; }
 .gtext .sub { color: var(--muted); }
 .gtext .lead { font-weight: 600; }
 .grow:first-of-type { border-top: 0; }
 .grow { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 18px; padding: 9px 0 7px; border-top: 1px solid var(--line); }
-.gtable { width: 100%; margin-top: 14px; border-collapse: separate; border-spacing: 0; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; }
-.gtable th, .gtable td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--line); font-weight: 400; }
-.gtable thead th { position: sticky; top: 0; z-index: 2; background: var(--panel); color: var(--muted); font-size: 12px; vertical-align: bottom; }
-.gtable tbody th { position: sticky; left: 0; z-index: 1; background: var(--panel); white-space: nowrap; }
-.gtable .mark { color: var(--accent); font-weight: 600; }
-.gtable .cur > * { background: var(--panel-2); }
-.gtable .cur > th { box-shadow: inset 2px 0 0 var(--accent); }
 
 @media (max-height: 780px) {  /* low window: the Case card must not need a scroll bar */
   .panel .card:first-child { gap: 6px; padding-top: 8px; }
@@ -332,8 +326,7 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
       <div class="ghead">
         <h2 id="guideTitle">Learning guide</h2>
         <div class="gpick">
-          <label>By case <select class="tsel" id="guideCase"></select></label>
-          <label>By topic <select class="tsel" id="guideTopic"></select></label>
+          <label>Case <select class="tsel" id="guideCase"></select></label>
         </div>
         <span class="spacer"></span>
         <span class="fine">Simulation paused</span>
@@ -360,7 +353,7 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
       <!-- one button, three steps: Unknown case (draws one), Reveal, Next unknown case -->
       <button class="btn" id="btnBlind"></button>
       <div class="casebtns">
-        <button class="btn" id="btnGuide" title="What to look for in each case, and tables that compare all cases"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 3C5.5 2 3.5 1.8 1 2v9c2.5-.2 4.5 0 6 1 1.5-1 3.5-1.2 6-1V2c-2.5-.2-4.5 0-6 1zM7 3v9"/></svg>Learning guide</button>
+        <button class="btn" id="btnGuide" title="What to look for in each case"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 3C5.5 2 3.5 1.8 1 2v9c2.5-.2 4.5 0 6 1 1.5-1 3.5-1.2 6-1V2c-2.5-.2-4.5 0-6 1zM7 3v9"/></svg>Learning guide</button>
         <button class="btn danger" id="btnShock"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8 1L3 8h3.5L6 13l5-7H7.5z"/></svg>Cardioversion</button>
       </div>
     </div>
@@ -1478,7 +1471,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
 
 </script>
 <script>
-/* Learning guide: what to look for in each case, and tables that compare all cases.
+/* Learning guide: what to look for in each case.
  *
  * Text only. Every number about the simulator comes from the facts F (scripts/facts.js measures them on the model and
  * build.js inlines them as EPS_FACTS), so the guide follows the model and cannot drift from it. The bold line of a row
@@ -1519,27 +1512,21 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     'Fan 2011': '10.1016/j.hrthm.2011.01.011',
     'Haghjoo 2012': '10.1093/europace/eus109',
     'Heidbüchel 2004': '10.1016/j.eupc.2004.03.004',
-    'Hirao 1996': '10.1161/01.cir.94.5.1027',
     'Ho 2013': '10.1161/CIRCEP.113.000187',
     'Kistler 2005': '10.1016/j.jacc.2005.01.042',
     'Knight 1999': '10.1016/s0735-1097(98)00614-7',
     'Knight 2000': '10.1016/s0735-1097(00)00770-1',
-    'Korkmaz 2021': '10.19102/icrm.2021.120108',
     'Letsas 2010': '10.2143/AC.65.2.2047050',
     'Maruyama 2007': '10.1111/j.1540-8167.2007.00928.x',
     'Martínez-Alday 1994': '10.1161/01.cir.89.3.1060',
     'Michaud 2001': '10.1016/s0735-1097(01)01480-2',
     'Owada 2005': '10.1111/j.1540-8159.2005.00151.x',
-    'Segal 2009': '10.1016/j.hrthm.2008.12.033',
   };
 
   const NO_TACHY = 'No tachycardia.';
-  const bpm = (cl) => Math.round(60000 / cl) + ' bpm';
   const at = (ch) => (ch === 'His' ? 'the His' : ch);
-  const sgn = (x) => (x > 0 ? '+' + x : x < 0 ? '−' + -x : '±0');
   const num = (x) => (x == null ? '—' : x < 0 ? '−' + -x : String(x));
   const span = (r) => (r[0] === r[1] ? num(r[0]) : r[0] < 0 || r[1] < 0 ? num(r[0]) + ' to ' + num(r[1]) : r[0] + '–' + r[1]);   // a dash next to a minus sign is hard to read
-  const vsHis = (h) => (h === 0 ? 'on the His' : Math.abs(h) + ' ms ' + (h > 0 ? 'after' : 'before') + ' the His');
   const list = (xs) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]);
   const twoToOne = (f) => f.t.vcl > 1.5 * f.t.tcl;
   const nodal = (f) => f.ph.d > 40;
@@ -1569,6 +1556,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     const s = out.join('; '); return s[0].toUpperCase() + s.slice(1);
   }
   const grows = (x) => x.shortest.x - x.x500;   // from S2 500 to the shortest S2 that conducts
+  const isEarly = (x) => !!x.late && x.late.h >= 0;   // a PVC on or after the His brings the A forward
   const dRV = (f) => f.vS1.RVB.sa - f.vS1.RVA.sa;
   const LEAD = {
     sinus: (f) => (f.sinus.lead ? `Pre-excited: PR ${f.sinus.pr} ms, QRS ${f.sinus.qrs} ms` : 'Normal'),
@@ -1600,34 +1588,36 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     pvc: (f) => (isEarly(f.pvc.RVA) ? 'Pathway present' : 'No evidence of a pathway')
   };
 
-  const SINUS = 'During sinus rhythm', TACHY = 'During tachycardia', MANEUVERS = 'Maneuvers';
+  const EP_ROWS = ['vs1', 'vs2', 'as1', 'as2'];
+  const upNode = (f) => f.vS1.RVA.first === 'His' && !(f.vS1.then && f.vS1.then.how === 'jump') && !f.vS2.jump;
+  const likeNormal = (id, f, F) => EP_ROWS.indexOf(id) >= 0 && LEAD[id](f) === LEAD[id](F.normal) && (id[0] === 'a' || upNode(f));
+
+  const SINUS = 'During sinus rhythm', TACHY = 'During tachycardia';
+  const PH = ['ph', 'Para-Hisian pacing'];
   const SECTIONS = [
-    { id: 'sinus', group: SINUS, title: 'ECG and EGM', rows: [['sinus', 'ECG'], ['base', 'EGM']] },
-    { id: 'pacing', group: SINUS, title: 'EP study', rows: [['vs1', 'V pace'], ['vs2', 'V extrastimulus'], ['as1', 'A pace'], ['as2', 'A extrastimulus']] },
+    { id: 'sinus', group: SINUS, title: 'ECG and EGM', rows: () => [['sinus', 'ECG'], ['base', 'EGM']] },
+    { id: 'sinusMan', group: SINUS, title: 'Maneuvers', rows: (f) => (f.ph.tachy ? [] : [PH]).concat([['diff', 'Differential RV pacing']]) },
+    { id: 'ep', group: 'EP study', title: '', rows: () => [['vs1', 'V pace'], ['vs2', 'V extrastimulus'], ['as1', 'A pace'], ['as2', 'A extrastimulus']] },
     { id: 'tachy', group: TACHY, title: 'ECG and EGM', tachy: true,
-      rows: [['rate', 'QRS'], ['p', 'P wave'], ['rp', 'RP'], ['av', 'A and V'], ['first', 'Earliest A'], ['va', 'Septal VA'], ['ah', 'AH and HV']] },
-    { id: 'maneuvers', group: MANEUVERS, title: '', rows: [['ph', 'Para-Hisian pacing'], ['diff', 'Differential RV pacing'], ['vop', 'Ventricular overdrive'], ['pvc', 'His-sync PVC'], ['aod', 'Atrial overdrive']] }
+      rows: () => [['rate', 'QRS'], ['p', 'P wave'], ['rp', 'RP'], ['av', 'A and V'], ['first', 'Earliest A'], ['va', 'Septal VA'], ['ah', 'AH and HV']] },
+    { id: 'tachyMan', group: TACHY, title: 'Maneuvers', tachy: true,
+      rows: (f) => (f.ph.tachy ? [PH] : []).concat([['vop', 'Ventricular overdrive'], ['pvc', 'His-sync PVC'], ['aod', 'Atrial overdrive']]) }
   ];
-  const TACHY_ONLY = ['vop', 'pvc', 'aod'];
-  const during = (id, f) => (id === 'ph' || id === 'diff' ? (id === 'ph' && f.ph.tachy ? 'in tachycardia' : 'in sinus rhythm') : TACHY_ONLY.indexOf(id) >= 0 && f.t ? 'in tachycardia' : '');
 
   const TEXT = {
     normal: {
       circuit: 'No circuit: one decremental AV node pathway, no accessory pathway.',
-      clue: 'AH and VA prolong smoothly, no jump. Not inducible.',
       key: [
         (f) => `Atrial S2: AH ${f.aS2.x500} → ${f.aS2.shortest.x} ms without a jump, then AV node block at S2 ${f.aS2.block}.`,
         'Ventricular pacing: earliest A at the His, and the S-A prolongs with faster pacing. This is AV node conduction.',
         (f) => `Para-Hisian pacing: S-A ${f.ph.his.sa} → ${f.ph.v.sa} ms when His capture is lost.`
       ],
-      as2: 'A jump is ≥ 50 ms more AH for a 10 ms shorter S2.',
       ph: 'QRS narrow with the His, wide without.',
       diff: BASE_LONG
     },
 
     dualAVN: {
       circuit: 'Fast and slow AV node pathways, but the echo always finds the slow pathway refractory.',
-      clue: 'AH jump and a single echo, never a tachycardia.',
       key: [
         (f) => `Atrial S2 ${f.aS2.jump.s2}: AH jump (${f.aS2.jump.from} → ${f.aS2.jump.to} ms).`,
         (f) => `Atrial S2 ${echoSpan(f)}: one echo, never more.`,
@@ -1640,7 +1630,6 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
 
     avnrt: {
       circuit: 'Down the slow pathway, up the fast pathway.',
-      clue: 'AH jump, then septal VA < 70 ms: the P wave sits at the end of the QRS.',
       key: [
         (f) => `Atrial S2: AH jump at ${f.aS2.jump.s2} (${f.aS2.jump.from} → ${f.aS2.jump.to} ms), one echo at 370, two at 360–350, tachycardia at ${f.aS2.induces[0]}.`,
         (f) => `Septal VA ${f.t.va} ms, earliest A at the His; pseudo S in II, III and aVF, pseudo r′ in V1.`,
@@ -1658,7 +1647,6 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
 
     avnrt21: {
       circuit: 'Typical AVNRT with 2:1 block in the lower common pathway, above the His.',
-      clue: 'Two A per V; the extra P wave sits halfway between two QRS.',
       key: [
         'Two A per V and the tachycardia goes on: not ORT.',
         'Blocked beat: A without H, so the block is above the His.',
@@ -1678,7 +1666,6 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
 
     avnrtFS: {
       circuit: 'Down the fast pathway, up the slow pathway to the CS os.',
-      clue: 'Long RP like PJRT and AT, but PPI − TCL > 115 ms and a pseudo V-A-A-V.',
       key: [
         (f) => `Long RP (${f.t.rp} ms), P wave negative in II, III and aVF, earliest A at CS 9-10: like PJRT and AT.`,
         (f) => `Not PJRT: PPI − TCL ${f.vop.RVA.ppi} ms, and a His-refractory PVC does not change the next A.`,
@@ -1700,7 +1687,6 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
 
     avnrtSS: {
       circuit: 'Down one slow pathway, up another to the CS os.',
-      clue: 'AH jump, but earliest A at CS 9-10 like a posteroseptal pathway. PPI − TCL > 115 ms separates them.',
       key: [
         (f) => `Atrial S2 ${f.aS2.jump.s2}: AH jump (${f.aS2.jump.from} → ${f.aS2.jump.to} ms) and tachycardia together.`,
         (f) => `Earliest A at CS 9-10, septal VA ${f.t.va} ms: looks like posteroseptal ORT.`,
@@ -1722,7 +1708,6 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
 
     ortLL: {
       circuit: 'Down the AV node, up a concealed left lateral pathway to CS 1-2.',
-      clue: 'Eccentric: earliest A at CS 1-2, in tachycardia and with ventricular pacing.',
       key: [
         'Earliest A at CS 1-2, in tachycardia and with ventricular pacing.',
         (f) => `S-A almost constant: ${f.vS2.x500} ms at S2 500, ${f.vS2.shortest.x} ms at S2 ${f.vS2.shortest.s2}. A pathway, not the AV node.`,
@@ -1744,7 +1729,6 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
 
     ortLLm: {
       circuit: 'Down the AV node, up a left lateral pathway that also pre-excites the ventricle in sinus rhythm.',
-      clue: 'Short PR and delta wave, gone when the tachycardia starts.',
       key: [
         (f) => `Sinus rhythm: PR ${f.sinus.pr} ms, HV ${f.sinus.hv} ms, delta wave negative in I and aVL, positive in V1: left lateral.`,
         'The delta wave grows as the atrial S2 shortens: the AV node slows down, the pathway does not.',
@@ -1770,7 +1754,6 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
 
     ortPS: {
       circuit: 'Down the AV node, up a concealed posteroseptal pathway to the CS os.',
-      clue: 'Looks nodal (CS 9-10, then His), but a His-refractory PVC advances the A.',
       key: [
         (f) => `Earliest A at CS 9-10, His ${f.t.order.find((x) => x[0] === 'His')[1]} ms later: easily mistaken for AVNRT.`,
         (f) => `Ventricle in the circuit: septal VA ${f.t.va} ms, PPI − TCL ${f.vop.RVA.ppi} ms.`,
@@ -1792,7 +1775,6 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
 
     ortRFW: {
       circuit: 'Down the AV node, up a concealed right free wall pathway to the lateral right atrium (no catheter there).',
-      clue: 'HRA first, also with ventricular pacing. P wave negative in V1.',
       key: [
         'Earliest A at HRA, then His, then CS proximal to distal: easily mistaken for sinus or atrial tachycardia.',
         (f) => `Ventricular pacing: HRA first too, S-A almost constant (${f.vS2.x500} → ${f.vS2.shortest.x} ms). A pathway.`,
@@ -1815,7 +1797,6 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
 
     pjrt: {
       circuit: 'Down the AV node, up a concealed posteroseptal pathway that is slow and decremental.',
-      clue: 'Incessant, long RP. A His-refractory PVC advances the A.',
       key: [
         (f) => `Incessant: starts by itself about ${f.self.after} s after the case opens, without an AH jump, and returns ${span(f.self.back)} s after Cardioversion.`,
         (f) => `Long RP (${f.t.rp} ms), P wave negative in II, III and aVF, earliest A at CS 9-10: like fast–slow AVNRT and AT.`,
@@ -1839,7 +1820,6 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
 
     jt: {
       circuit: 'No circuit: a focus in the His bundle, and the atrium is activated over the fast pathway.',
-      clue: 'Like typical AVNRT, but no AH jump at the start, pacing never stops it, and atrial overdrive gives A-H-H-A.',
       key: [
         (f) => `Looks like typical AVNRT: earliest A at the His, septal VA ${f.t.va} ms.`,
         (f) => `Starts by itself about ${f.self.after} s after the case opens, warms up, and pacing never stops it.`,
@@ -1863,7 +1843,6 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
 
     at: {
       circuit: 'No circuit: a focus near the CS os, and the ventricle follows.',
-      clue: 'V-A-A-V after ventricular overdrive, no PVC moves the A, pacing never stops it.',
       key: [
         (f) => `Long RP (${f.t.rp} ms), P wave negative in II, III and aVF, earliest A at CS 9-10: like PJRT and fast–slow AVNRT.`,
         (f) => `Ventricular overdrive: ${f.vop.RVA.response}, two A before the next H.`,
@@ -1889,8 +1868,9 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
   function make(x, f, F) { return typeof x === 'function' ? x(f, F) : x; }
   function rowOf(kind, id, label, F) {
     const f = F[kind], t = TEXT[kind][id], own = t && typeof t === 'object' ? t : { text: t };
-    if (!f.t && TACHY_ONLY.indexOf(id) >= 0) return { id: id, label: label, during: '', lead: '', text: NO_TACHY, none: true };
-    return { id: id, label: label, during: during(id, f), lead: make(own.lead || LEAD[id], f, F), text: make(own.text, f, F) || '' };
+    let lead = make(own.lead || LEAD[id], f, F);
+    if (!own.lead && likeNormal(id, f, F)) lead = 'Normal: ' + lead[0].toLowerCase() + lead.slice(1);
+    return { id: id, label: label, lead: lead, text: make(own.text, f, F) || '' };
   }
   function caseGuide(kind, F) {
     const f = F[kind], T = TEXT[kind];
@@ -1898,86 +1878,15 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
       kind: kind, title: NAMES[kind], circuit: T.circuit, key: T.key.map((x) => make(x, f, F)),
       sections: SECTIONS.map((s) => (s.tachy && !f.t
         ? { id: s.id, group: s.group, title: s.title, rows: [], none: NO_TACHY }
-        : { id: s.id, group: s.group, title: s.title, rows: s.rows.map((r) => rowOf(kind, r[0], r[1], F)) }))
+        : { id: s.id, group: s.group, title: s.title, rows: s.rows(f).map((r) => rowOf(kind, r[0], r[1], F)) }))
     };
     g.refs = refsIn(JSON.stringify(g));
     return g;
   }
   function refsIn(s) { const o = []; s.replace(/\[\[(.+?)\]\]/g, (m, id) => { if (o.indexOf(id) < 0) o.push(id); return m; }); return o.sort(); }
 
-  const v = (f, w) => f.vop[w], dCppi = (f) => v(f, 'RVB').cppi - v(f, 'RVA').cppi, dSa = (f) => v(f, 'RVB').sa - v(f, 'RVA').sa;
-  const INDUCES = 'Induces at';
-  const TOPICS = [
-    { id: 'overview', title: 'Overview', read: [],
-      cols: [['Circuit', (f, k) => TEXT[k].circuit], ['What gives it away', (f, k) => TEXT[k].clue]], text: true },
-    { id: 'sinus', group: SINUS, title: 'ECG and EGM in sinus rhythm', read: ['A concealed pathway and a second AV node pathway leave no trace.'], mark: 'Amber: pre-excitation.',
-      cols: [['PR', (f) => f.sinus.pr, (f) => f.sinus.lead > 0], ['QRS', (f) => f.sinus.qrs, (f) => f.sinus.lead > 0], ['Delta wave', (f) => (f.sinus.lead ? 'Yes' : 'No'), (f) => f.sinus.lead > 0], ['AH', (f) => f.sinus.ah], ['HV', (f) => f.sinus.hv, (f) => f.sinus.hv < 35]] },
-    { id: 'vs1', group: SINUS, title: 'V pace', read: ['AV node: S-A prolongs with faster pacing. Pathway: almost constant.'], mark: 'Amber: S-A grows by less than 20 ms.',
-      cols: [['S-A at CL 600', (f) => f.vS1.RVA.sa], ['Earliest A', (f) => f.vS1.RVA.first], ['S-A at the shortest 1:1 CL', (f) => `${f.vS1.last} at CL ${f.vS1.ok}`, (f) => f.vS1.last - f.vS1.first < 20],
-        ['10 ms shorter', (f) => next(f.vS1, 'VA')], [INDUCES, (f) => (f.vS1.induces ? 'CL ' + span(f.vS1.induces) : f.t ? 'None' : '—')]] },
-    { id: 'vs2', group: SINUS, title: 'V extrastimulus', read: ['Rising S-A: AV node. Flat: pathway. A jump with a new earliest A: another way up.'], mark: 'Amber: S-A grows by less than 20 ms.',
-      cols: [['S-A at S2 500', (f) => f.vS2.x500], ['At the shortest S2 with an A', (f) => `${f.vS2.shortest.x} at S2 ${f.vS2.shortest.s2}`], ['Change', (f) => sgn(f.vS2.shortest.x - f.vS2.x500), (f) => f.vS2.shortest.x - f.vS2.x500 < 20],
-        ['Jump', (f) => (f.vS2.jump ? `S2 ${f.vS2.jump.s2}: ${f.vS2.jump.from} → ${f.vS2.jump.to}` : 'No')], ['VA ERP', (f) => (f.vS2.block ? '600/' + f.vS2.block : 'No block')], ['V ERP', (f) => '600/' + f.vS2.erp],
-        [INDUCES, (f) => (f.vS2.induces ? 'S2 ' + span(f.vS2.induces) : f.t ? 'None' : '—')]] },
-    { id: 'as1', group: SINUS, title: 'A pace', read: ['What ends the smooth AH rise: AV Wenckebach, a jump to the slow pathway, or the tachycardia?'], mark: 'Amber: the tachycardia starts.',
-      cols: [['AH at CL 600', (f) => num(f.aS1.first)], ['AH at the last smooth CL', (f) => (f.preexcitation ? 'Pre-excited' : f.aS1.ok ? `${f.aS1.last} at CL ${f.aS1.ok}` : '—')],
-        ['10 ms shorter', (f) => (f.preexcitation ? `No delta wave at CL ${f.preexcitation.s1.block}, tachycardia starts` : f.aS1.ok ? next(f.aS1, 'AH') : 'Starts at CL 600'), (f) => !!f.preexcitation || !f.aS1.ok || (f.aS1.then && f.aS1.then.how === 'starts')],
-        [INDUCES, (f) => (f.aS1.induces ? 'CL ' + (f.aS1.ok ? span(f.aS1.induces) : '600 and shorter') : f.t && f.self ? 'Starts by itself' : f.t ? 'None' : '—')]] },
-    { id: 'as2', group: SINUS, title: 'A extrastimulus', read: ['Jump: ≥ 50 ms more AH for a 10 ms shorter S2 (fast to slow pathway). Induction without a jump: think of an accessory pathway.'], mark: 'Amber: AH jump.',
-      cols: [['AH at S2 500', (f) => (f.aS2.x500 == null ? '—' : f.aS2.x500)], ['Jump', (f) => (f.aS2.jump ? `S2 ${f.aS2.jump.s2}: ${f.aS2.jump.from} → ${f.aS2.jump.to}` : f.preexcitation ? `No; delta wave gone at S2 ${f.preexcitation.s2.block}` : 'No'), (f) => !!f.aS2.jump],
-        ['Echo beats', (f) => echoText(f.aS2.echo)], ['AVN ERP', (f) => (f.aS2.x500 == null ? '—' : f.aS2.block ? '600/' + f.aS2.block : 'Not before A ERP')],
-        [INDUCES, (f) => (f.aS2.x500 == null ? 'S1 drive' : f.aS2.induces ? 'S2 ' + span(f.aS2.induces) : f.t ? 'None' : '—')]] },
-    { id: 'ecg', group: TACHY, title: 'ECG in tachycardia', tachy: true,
-      read: ['RP ≤ 90 ms favours AVNRT ([[Letsas 2010]]), ≥ 100 ms an accessory pathway ([[Haghjoo 2012]]). RP longer than PR: fast–slow AVNRT, PJRT or AT.'],
-      mark: 'Amber: RP longer than PR. P wave: + positive, − negative, 0 flat, −/+ negative then positive.',
-      cols: [['Rate', (f) => bpm(f.t.vcl)], ['RP', (f) => (f.t.rp2 != null ? f.t.rp + ' and ' + f.t.rp2 : f.t.rp), (f) => f.t.rp2 == null && f.t.rp > f.t.pr], ['PR', (f) => f.t.pr]]
-        .concat(LEAD_IDS.map((id) => ['P in ' + id, (f) => f.t.p[id]])) },
-    { id: 'egm', group: TACHY, title: 'EGM in tachycardia', tachy: true, read: ['Septal VA < 70 ms ([[Knight 2000]]) or more A than V rules out ORT.'], mark: 'Amber: septal VA < 70 ms.',
-      cols: [['A : V', (f) => (twoToOne(f) ? '2 : 1' : '1 : 1')], ['TCL', (f) => f.t.tcl], ['Earliest A', (f) => f.t.first], ['Then', (f) => f.t.order.filter((x) => x[0] === 'His' || x[0] === 'HRA' || x[0] === 'CS 9-10' || x[0] === 'CS 1-2').slice(1).map((x) => `${x[0]} +${x[1]}`).join(', ')],
-        ['Septal VA', (f) => num(f.t.va), (f) => f.t.va < 70], ['AH', (f, k) => (k === 'jt' ? '—' : f.t.ah)], ['HV', (f) => f.t.hv]] },
-    { id: 'ph', group: MANEUVERS, title: 'Para-Hisian pacing',
-      read: ['Output ≥ 15 mA captures the His and the ventricle (narrow QRS), below that the ventricle alone (wide QRS).',
-        'S-A longer without the His: AV node. Same S-A and sequence: pathway. New sequence: both ([[Hirao 1996]]).'], mark: 'Amber: pathway response.',
-      cols: [['S-A with the His', (f) => f.ph.his.sa], ['S-A without the His', (f) => f.ph.v.sa], ['Change', (f) => sgn(f.ph.d), (f) => !nodal(f)], ['Earliest A', (f) => f.ph.v.first], ['Response', (f) => (nodal(f) ? 'Nodal' : 'Pathway'), (f) => !nodal(f)], ['Done in', (f) => (f.ph.tachy ? 'Tachycardia' : 'Sinus rhythm') + `, CL ${f.ph.cl}`]] },
-    { id: 'diff', group: MANEUVERS, title: 'Differential RV pacing', read: ['In sinus rhythm, same CL from RV apex and RV base. Longer from the base: AV node. Shorter from the base: posteroseptal pathway ([[Martínez-Alday 1994]]).'], mark: 'Amber: shorter from the base.',
-      cols: [['S-A apex', (f) => f.vS1.RVA.sa], ['S-A base', (f) => f.vS1.RVB.sa], ['Base − apex', (f) => sgn(dRV(f)), (f) => dRV(f) < -10], ['Earliest A', (f) => f.vS1.RVA.first]] },
-    { id: 'vop', group: MANEUVERS, title: 'Ventricular overdrive', tachy: true,
-      read: ['First check: atrium 1:1, and the tachycardia goes on after pacing.',
-        'V-A-A-V: AT. V-A-V: AVNRT or ORT ([[Knight 1999]]). Pseudo V-A-A-V: a His between the two A, or S-A longer than the pacing CL.',
-        'PPI − TCL > 115 ms and S-A − VA > 85 ms: AVNRT; below: ORT ([[Michaud 2001]]). Long RP: 125 ms did better than 115 ([[Ho 2013]]).',
-        'Differential entrainment (from RV base and apex): base − apex > 30 ms (cPPI − TCL) or > 20 ms (S-A): AVNRT ([[Segal 2009]]). Junctional tachycardia and AT are above these limits too.'], mark: 'Amber: above the limits.',
-      cols: [['CL', (f) => f.t.cl], ['Response', (f) => v(f, 'RVA').response + (v(f, 'RVA').pseudo ? ' (pseudo)' : '')], ['With the His', (f) => v(f, 'RVA').withHis],
-        ['PPI − TCL', (f) => (applies(f) ? v(f, 'RVA').ppi : '—'), (f) => applies(f) && v(f, 'RVA').ppi > 115], ['S-A − VA', (f) => (applies(f) ? num(v(f, 'RVA').saVa) : '—'), (f) => applies(f) && v(f, 'RVA').saVa > 85],
-        ['cPPI − TCL: base − apex', (f) => (applies(f) ? sgn(dCppi(f)) : '—'), (f) => applies(f) && dCppi(f) > 30], ['S-A: base − apex', (f) => sgn(dSa(f)), (f) => dSa(f) > 20]] },
-    { id: 'pvc', group: MANEUVERS, title: 'His-sync PVC', tachy: true,
-      read: ['The A advances after the His (His refractory): a pathway. No advance does not rule one out, above all a left lateral one.', 'Termination without an A: not AT. The effect must be reproducible ([[Korkmaz 2021]]).'], mark: 'Amber: a pathway is there.',
-      cols: [['From RVA: A advances', (f) => early(f.pvc.RVA), (f) => isEarly(f.pvc.RVA)], ['Largest advance after the His', (f) => (isEarly(f.pvc.RVA) && f.pvc.RVA.most ? f.pvc.RVA.most.adv + ' ms' : '—')], ['From RVA: terminates without an A', (f) => stops(f.pvc.RVA), (f) => stops(f.pvc.RVA) !== 'No'],
-        ['From His d: A advances', (f) => early(f.pvc.HIS), (f) => isEarly(f.pvc.HIS)], ['From His d: terminates without an A', (f) => stops(f.pvc.HIS), (f) => stops(f.pvc.HIS) !== 'No']] },
-    { id: 'aod', group: MANEUVERS, title: 'Atrial overdrive', tachy: true,
-      read: ['A-H-H-A: junctional tachycardia. A-H-A: AVNRT ([[Fan 2011]]).', 'VA of the first beat always the same: AVNRT or ORT. Different each time: AT ([[Maruyama 2007]]).'], mark: 'Amber: not an answer of reentry.',
-      cols: [['CL', (f) => f.t.cl], ['Response', (f, k) => (k === 'at' ? 'The focus gives the next A' : f.aod.seq), (f, k) => k === 'at' || f.aod.seq !== 'A-H-A'], ['VA of the first beat', (f) => span(f.aod.va), (f) => f.aod.va[1] - f.aod.va[0] > 40 || f.aod.va[0] > 400], ['VA in the tachycardia', (f) => num(f.t.va)]] }
-  ];
-  function next(x, what) { return !x.then ? 'Still 1:1' : `CL ${x.then.cl}: ` + (x.then.how === 'block' ? `${what === 'AH' ? 'AV' : 'VA'} Wenckebach` : x.then.how === 'jump' ? `${what} jump` : 'tachycardia starts'); }
-  function echoText(e) { const o = Object.keys(e).map((n) => { const s = e[n].map(Number).sort((a, b) => b - a); return `${n === '1' ? 'one' : 'two'} at S2 ${s.length > 1 && s[0] - s[s.length - 1] === 10 * (s.length - 1) ? s[0] + '–' + s[s.length - 1] : list(s)}`; }).join('; '); return o ? o[0].toUpperCase() + o.slice(1) : 'None'; }
-  function isEarly(x) { return !!x.late && x.late.h >= 0; }
-  function early(x) { return isEarly(x) ? `Up to ${x.late.h} ms after the His` : 'No'; }
-  function stops(x) { return x.stop && !x.stop.reachedA ? vsHis(x.stop.h).replace(/^./, (c) => c.toUpperCase()) : 'No'; }
-
-  function topic(id, F) {
-    const t = TOPICS.find((x) => x.id === id);
-    const g = {
-      id: id, title: t.title, read: t.read, mark: t.text ? '' : 'Times in ms. ' + t.mark, text: !!t.text, cols: t.cols.map((c) => c[0]),
-      rows: ORDER.map((k) => (t.tachy && !F[k].t
-        ? { kind: k, name: NAMES[k], none: NO_TACHY }
-        : { kind: k, name: NAMES[k], cells: t.cols.map((c) => ({ text: String(c[1](F[k], k, F)), mark: !!(c[2] && c[2](F[k], k)) })) }))
-    };
-    g.refs = refsIn(JSON.stringify(g));
-    return g;
-  }
-
   const api = {
-    ORDER: ORDER, NAMES: NAMES, MENU: CASE_MENU, REFS: REFS, SECTIONS: SECTIONS, NO_TACHY: NO_TACHY,
-    TOPICS: TOPICS.map((t) => ({ id: t.id, group: t.group || '', title: t.title })), caseGuide: caseGuide, topic: topic
+    ORDER: ORDER, NAMES: NAMES, MENU: CASE_MENU, REFS: REFS, SECTIONS: SECTIONS, NO_TACHY: NO_TACHY, caseGuide: caseGuide
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.EPSGuide = api;
 })(this);
@@ -3109,29 +3018,20 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
   $('btnNotesClear').addEventListener('click', () => { S.notes = []; renderNotes(); });
 
   const Gd = window.EPSGuide, FACTS = window.EPS_FACTS;
-  const GV = { kind: null, topic: Gd.TOPICS[0].id };   // the case `kind`, otherwise the topic
+  let guideKind = null;   // the case shown in the guide
   const guideOpen = () => !$('guideDlg').hidden;
   const secret = () => S.hidden && !S.revealed;
   const rich = (s) => esc(s).replace(/CS \d+-\d+|\d+–\d+|\b[SVAH](?:-[VAH])+\b/g, '<span class="nb">$&</span>').replace(/(\d) ms\b/g, '$1\u00a0ms').replace(/(&gt;|&lt;|≤|≥) (?=\d)/g, '$1\u00a0').replace(/\[\[(.+?)\]\]/g, (m, id) => '<a href="https://doi.org/' + Gd.REFS[id] + '" target="_blank" rel="noopener noreferrer">' + id + '</a>');
   const para = (cls, s) => (s ? '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + rich(s) + '</p>' : '');
-  const caseLink = (kind, name) => '<button class="linkbtn" data-case="' + kind + '">' + esc(name) + '</button>';
 
   function guideSections(g) {
-    const row = (r) => '<div class="grow"><div>' + esc(r.label) + (r.during ? '<div class="sub">' + r.during + '</div>' : '') + '</div><div>' + para('lead', r.lead) + para(r.none ? 'sub' : '', r.text) + '</div></div>';
+    const row = (r) => '<div class="grow"><div>' + esc(r.label) + '</div><div>' + para('lead', r.lead) + para('', r.text) + '</div></div>';
     return [{ id: 'key', group: 'Key points', title: '', html: '<ul>' + g.key.map((x) => '<li>' + rich(x) + '</li>').join('') + '</ul>' }].concat(
       g.sections.map((s) => ({ id: s.id, group: s.group, title: s.title, html: s.none ? para('sub', s.none) : s.rows.map(row).join('') })));
   }
-  function guideTable(t) {
-    const cur = secret() ? null : S.kind;
-    return '<h3>' + esc(t.title) + '</h3>' + t.read.map((x) => para('', x)).join('') + para('sub', t.mark) +
-      '<table class="gtable"><thead><tr><th scope="col">Case</th>' + t.cols.map((c) => '<th scope="col">' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' +
-      t.rows.map((r) => '<tr' + (r.kind === cur ? ' class="cur" title="The case on screen"' : '') + '><th scope="row">' + caseLink(r.kind, r.name) + '</th>' +
-        (r.none ? '<td class="sub" colspan="' + t.cols.length + '">' + esc(r.none) + '</td>' : r.cells.map((c) => '<td' + (c.mark ? ' class="mark"' : '') + '>' + rich(c.text) + '</td>').join('')) + '</tr>').join('') +
-      '</tbody></table>';
-  }
   function renderGuide() {
-    const kind = GV.kind, text = $('guideText'), nav = $('guideNav');
-    $('guideCase').value = GV.kind || ''; $('guideTopic').value = GV.kind ? '' : GV.topic;
+    const kind = guideKind, text = $('guideText'), nav = $('guideNav');
+    $('guideCase').value = kind || '';
     nav.hidden = !kind; nav.innerHTML = '';
     if (kind) {
       const g = Gd.caseGuide(kind, FACTS), secs = guideSections(g);
@@ -3144,7 +3044,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
         b.addEventListener('click', () => { const x = text.querySelector('[data-sec="' + s.id + '"]'); text.scrollTop += x.getBoundingClientRect().top - text.getBoundingClientRect().top - 12; text.focus(); });
         nav.appendChild(b);
       }
-    } else text.innerHTML = guideTable(Gd.topic(GV.topic, FACTS));
+    } else text.innerHTML = para('sub', 'Choose a case.');
     text.scrollTop = text.scrollLeft = 0;
     markSection();
     text.focus();
@@ -3157,7 +3057,7 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
     for (const b of $('guideNav').querySelectorAll('button')) b.setAttribute('aria-current', String(b.dataset.to === cur.dataset.sec));
   }
   function openGuide() {
-    GV.kind = secret() ? null : S.kind; GV.topic = Gd.TOPICS[0].id;
+    guideKind = secret() ? null : S.kind;
     guideModal(true);
     renderGuide();
   }
@@ -3165,15 +3065,8 @@ window.EPS_FACTS = {"normal":{"sinus":{"cl":809,"ah":65,"hv":45,"pr":149,"qrs":6
   function guideModal(on) { $('guideDlg').hidden = !on; for (const id of ['bar', 'stage', 'panel']) $(id).inert = on; }   // Tab stays in the guide
   const option = (value, label) => '<option value="' + value + '">' + esc(label) + '</option>';
   $('guideCase').innerHTML = '<option value="" disabled>Choose a case</option>' + Gd.ORDER.map((k) => option(k, Gd.NAMES[k])).join('');
-  $('guideTopic').innerHTML = '<option value="" disabled>Choose a topic</option>' + Gd.TOPICS.map((t, i, o) => (t.group && t.group !== o[i - 1].group ? '<optgroup label="' + t.group + '">' : '') + option(t.id, t.title) + (t.group && (!o[i + 1] || o[i + 1].group !== t.group) ? '</optgroup>' : '')).join('');
-  $('guideCase').addEventListener('change', (e) => { GV.kind = e.target.value; renderGuide(); });
-  $('guideTopic').addEventListener('change', (e) => { GV.kind = null; GV.topic = e.target.value; renderGuide(); });
+  $('guideCase').addEventListener('change', (e) => { guideKind = e.target.value; renderGuide(); });
   $('guideText').addEventListener('scroll', markSection);
-  $('guideText').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-case]'); if (!b) return;
-    GV.kind = b.dataset.case;
-    renderGuide();
-  });
   $('btnGuide').addEventListener('click', openGuide);
   $('guideClose').addEventListener('click', closeGuide);
   $('guideDlg').addEventListener('mousedown', (e) => { if (e.target === $('guideDlg')) closeGuide(); });
