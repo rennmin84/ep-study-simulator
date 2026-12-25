@@ -1956,8 +1956,13 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
     { id: 'tachy', group: TACHY, title: 'ECG and EGM', tachy: true,
       rows: () => [['rate', 'QRS'], ['p', 'P wave'], ['rp', 'RP'], ['av', 'A and V'], ['first', 'Earliest A'], ['va', 'Septal VA'], ['ah', 'AH and HV']] },
     { id: 'tachyMan', group: TACHY, title: 'Maneuvers', tachy: true,
-      rows: (f) => (f.ph.tachy ? [PH] : []).concat([['vop', 'Ventricular overdrive'], ['pvc', 'His-sync PVC'], ['aod', 'Atrial overdrive']]) }
+      rows: (f) => (f.ph.tachy ? [PH] : []).concat([['vop', 'Ventricular overdrive'], ['pvc', 'His-sync PVC'], ['aod', 'Atrial overdrive']]) },
+    { id: 'end', group: TACHY, title: 'How it ends', tachy: true, shared: true, rows: () => [['endA', 'Last wave: A'], ['endV', 'Last wave: V']] }
   ];
+  const SHARED = {
+    endA: { lead: 'Block on the way down; AT is very unlikely', text: 'AVNRT and ORT: in the AV node. Antidromic AVRT: in the pathway. An AT would have to stop on the very beat that is blocked in the AV node. In typical AVNRT the A and the V overlap: look for a last A without an H.' },
+    endV: { lead: 'Block on the way up; AT is not excluded', text: 'Typical AVNRT: in the fast pathway. Atypical AVNRT: in the slow pathway. ORT: in the accessory pathway. Antidromic AVRT: in the AV node. When an AT stops, its last A still conducts to the V.' }
+  };
 
   const TEXT = {
     normal: {
@@ -2423,7 +2428,7 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
 
   function make(x, f, F) { return typeof x === 'function' ? x(f, F) : x; }
   function rowOf(kind, id, label, F) {
-    const f = F[kind], t = TEXT[kind][id], own = t && typeof t === 'object' ? t : { text: t };
+    const f = F[kind], t = TEXT[kind][id] || SHARED[id], own = t && typeof t === 'object' ? t : { text: t };
     let lead = make(own.lead || LEAD[id], f, F);
     if (!own.lead && likeNormal(id, f, F)) lead = 'Normal: ' + lead[0].toLowerCase() + lead.slice(1);
     return { id: id, label: label, lead: lead, text: make(own.text, f, F) || '' };
@@ -2433,7 +2438,7 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
     const f = F[kind], T = TEXT[kind];
     const g = {
       kind: kind, title: NAMES[kind], circuit: [{ label: 'Anterograde conduction', text: T.down }, { label: 'Retrograde conduction', text: T.up }], dx: T.dx.map((x) => { const d = make(x, f, F); return { lead: d[0], text: d[1] }; }),
-      sections: SECTIONS.filter((s) => !f.brady || (!s.tachy && rowsOf(s, kind, f).length)).map((s) => (s.tachy && !f.t
+      sections: SECTIONS.filter((s) => (!s.shared || f.t) && (!f.brady || (!s.tachy && rowsOf(s, kind, f).length))).map((s) => (s.tachy && !f.t
         ? { id: s.id, group: s.group, title: s.title, rows: [], none: NO_TACHY }
         : { id: s.id, group: s.group, title: s.title, rows: rowsOf(s, kind, f).map((r) => rowOf(kind, r[0], r[1], F)) }))
     };
