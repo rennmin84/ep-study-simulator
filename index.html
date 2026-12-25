@@ -139,7 +139,6 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
 .induce { border-top: 1px solid var(--line); padding-top: 4px; font-size: 12px; line-height: 1.35; white-space: nowrap; }
 .induce:empty { display: none; }
 .induce b { display: block; font-weight: 600; color: var(--muted); }
-.induce b.ok { color: var(--accent); }
 /* EP study steps: a strip between Case and Stimulator that opens to a card with one step at a time */
 .steptab { display: flex; align-items: center; justify-content: center; gap: 8px; width: 34px; padding: 0; writing-mode: vertical-rl; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-size: 12px; font-weight: 500; }
 .steptab:hover { color: var(--accent); border-color: var(--accent); }
@@ -171,7 +170,7 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
 .caseguide { flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; color: var(--muted); background: var(--panel-2); border: 1px solid var(--line); border-radius: 3px; }
 .caseguide:hover, .caseguide:focus-visible { color: var(--accent); border-color: var(--accent); }
 .caseguide svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
-#btnReveal { flex: none;  border-color: var(--accent); background: #33290f; font-weight: 600; }
+#btnReveal { flex: none; }
 .casemenu { position: fixed; z-index: 40; display: flex; background: var(--panel); border: 1px solid #3a4651; border-radius: 4px; box-shadow: 0 8px 28px rgba(0,0,0,0.6); overflow: auto; }
 .casemenu[hidden] { display: none; }
 .casemenu button { background: none; border: 0; border-radius: 3px; text-align: left; white-space: nowrap; }
@@ -282,6 +281,12 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
 .gtext .lead { font-weight: 600; }
 .grow:first-of-type { border-top: 0; }
 .grow { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 18px; padding: 9px 0 7px; border-top: 1px solid var(--line); }
+.gtext table { width: 100%; table-layout: fixed; margin: 10px 0 4px; border-collapse: collapse; }  /* Rules */
+.gtext td p { margin: 0; }
+.gtext .gx { margin: 14px 0 4px; }
+.gtext th, .gtext td { padding: 6px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.gtext th { font-weight: 600; background: var(--panel-2); }
+.gtext ul { margin: 0; padding-left: 18px; max-width: 84ch; }
 .gtext.cmp { padding-top: 0; }
 .gcols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .ghalf { width: calc(50% - 12px); }  /* only one case chosen: everything stays under its list */
@@ -429,6 +434,7 @@ select.tsel { background: var(--panel); border: 1px solid var(--line); border-ra
         <div class="seg" role="group" aria-label="View of the guide">
           <button id="guideOne" aria-pressed="true">One case</button>
           <button id="guideCmp" aria-pressed="false" title="Compare two cases side by side">Compare</button>
+          <button id="guideRules" aria-pressed="false" title="General rules, for every case">Rules</button>
         </div>
         <div class="gpick" id="guidePick">
           <label>Case <select class="tsel" id="guideCase"></select></label>
@@ -1065,7 +1071,7 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
     this.q.push({ t: t + p.s2, type: 'stim', site: p.site, output: 'low', tag: 'hisPVC', extra: { pvcId: p.id, k: p.k++, s2: p.s2, sensedT: t, expectedH: expectedH, ma: p.ma, width: p.width } });
   };
 
-  const THRESHOLD = { A: 2, V: 1.6, H: 15 };
+  const THRESHOLD = { A: 2, V: 1.6, H: 9 };
 
   Sim.prototype.stim = function (t, site, output, tag, extra) {
     const s = SITES[site];
@@ -1291,7 +1297,7 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
 </script>
 <script>
 /* Surface 12-lead waveforms for sinus P waves and for ventricular beats conducted over the
- * His-Purkinje system. Values were measured from the reference 12-lead supplied
+ * His-Purkinje system. Values were measured from the reference 12-lead 
  * (25 mm/s, 10 mm/mV): amplitudes in mV, times in ms. Every other activation (paced, ectopic,
  * retrograde) goes through the schematic dipole at the end of this file.
  *
@@ -1796,7 +1802,7 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
     { name: 'V extrastimulus', mode: 'extra', ch: 'RVA', set: { s1: 600, n: 8, s2: 400, dec: 10 }, pace: 'RVA, S1 600 × 8, S2 400 ↓', look: 'Does the VA lengthen as S2 shortens?' },
     { name: 'A pace', mode: 'burst', ch: 'HRA', set: { cl: 500 }, pace: 'Burst HRA, CL 500', look: 'AH, HV and QRS: as in sinus rhythm? QRS wider with a faster CL, or from CS 1-2?' },
     { name: 'A extrastimulus', mode: 'extra', ch: 'HRA', set: { s1: 600, n: 8, s2: 480, dec: 10 }, pace: 'HRA, S1 600 × 8, S2 480 ↓', look: 'AH jump? Echo? Does the QRS change?' },
-    { name: 'Para-Hisian pacing', mode: 'burst', ch: 'His d', set: { cl: 600, ma: 15 }, pace: 'Burst His d, CL 600, 15 → 10 mA', look: 'QRS turns wide: does stim-A lengthen?' },
+    { name: 'Para-Hisian pacing', mode: 'burst', ch: 'His d', set: { cl: 600, ma: 10 }, pace: 'Burst His d, CL 600, 10 → 8 mA', look: 'QRS turns wide: does stim-A lengthen?' },
     { name: 'Ventricular overdrive', mode: 'burst', ch: 'RVA', tachy: true, key: 'cl', add: -20, set: {}, pace: 'Burst RVA, CL = TCL − 20', look: 'V-A-V or V-A-A-V? PPI − TCL?' },
     { name: 'His-sync PVC', mode: 'hisPVC', ch: 'RVA', tachy: true, key: 's2', add: 0, set: { dec: 10 }, pace: 'RVA, S2 = TCL ↓', look: 'PVC on the His: is the next A early?' }
   ];
@@ -1885,6 +1891,9 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
     'Martínez-Alday 1994': '10.1161/01.cir.89.3.1060',
     'McClelland 1994': '10.1161/01.cir.89.6.2655',
     'Michaud 2001': '10.1016/s0735-1097(01)01480-2',
+    'Nagashima 2024': '10.1002/joa3.13112',
+    'Ong 2007': '10.1016/j.ijcard.2006.09.010',
+    'Otomo 2007': '10.1016/j.hrthm.2006.12.035',
     'Owada 2005': '10.1111/j.1540-8159.2005.00151.x',
     'Scheinman 1982': '10.1016/0002-9149(82)90469-6',
     'Schweitzer 1981': '10.1016/s0022-0736(81)80003-9',
@@ -1922,7 +1931,7 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
   const LATERAL = 'Longer than the RP: the A starts at the lateral wall and reaches the septum late.';
   const PRE_SITES = (f) => { const x = f.preexcitation.sites; return `HRA: QRS ${x.HRA.qrs} ms at CL 600, ${x.fast.qrs} ms at ${x.fast.cl}. CS 1-2: ${x.CS.qrs} ms already at 600, and the delta wave starts ${x.CS.sv} ms after the stimulus instead of ${x.HRA.sv} ms ([[Denes 1977]]).`; };
 
-  const LEAD_IDS = ['II', 'III', 'aVF', 'V1'];   // the only leads the guide discusses for the P wave
+  const LEAD_IDS = ['II', 'III', 'aVF', 'V1'];
   function pText(p) {
     const has = (s) => LEAD_IDS.filter((id) => p[id] === s), out = [];
     for (const [s, word] of [['−', 'negative'], ['+', 'positive'], ['0', 'flat']]) if (has(s).length) out.push(word + ' in ' + list(has(s)));
@@ -1985,12 +1994,27 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
       rows: () => [['rate', 'QRS'], ['p', 'P wave'], ['rp', 'RP'], ['av', 'A and V'], ['first', 'Earliest A'], ['va', 'Septal VA'], ['ah', 'AH and HV']] },
     { id: 'tachyMan', group: TACHY, title: 'Maneuvers', tachy: true,
       rows: (f) => (f.ph.tachy ? [PH] : []).concat([['vop', 'Ventricular overdrive'], ['pvc', 'His-sync PVC'], ['aod', 'Atrial overdrive'], ['adeno', 'Adenosine']]) },
-    { id: 'end', group: TACHY, title: 'How it ends', tachy: true, shared: true, rows: () => [['endA', 'Last wave: A'], ['endV', 'Last wave: V']] }
   ];
-  const SHARED = {
-    endA: { lead: 'Block on the way down; AT is very unlikely', text: 'AVNRT and ORT: in the AV node. Antidromic AVRT: in the pathway. An AT would have to stop on the very beat that is blocked in the AV node. In typical AVNRT the A and the V overlap: look for a last A without an H.' },
-    endV: { lead: 'Block on the way up; AT is not excluded', text: 'Typical AVNRT: in the fast pathway. Atypical AVNRT: in the slow pathway. ORT: in the accessory pathway. Antidromic AVRT: in the AV node. When an AT stops, its last A still conducts to the V.' }
-  };
+  const RULES = [
+    { id: 'rTachy', group: TACHY, table: [
+      ['Finding', 'Conclusion', 'Exceptions'],
+      ['AV block, tachycardia goes on', ['Not ORT', 'A and V are both in its circuit.'], 'None'],
+      ['VA block, tachycardia goes on', ['Not AT, not ORT', 'Left: AVNRT, JT, nodofascicular pathway, VT ([[Nagashima 2024]]).'], 'None'],
+      ['Earliest A not septal', ['AVNRT unlikely', 'Lateral pathway or AT.'], '5–7% of AVNRT: earliest A inside the CS ([[Otomo 2007]], [[Ong 2007]]).'],
+      ['VA ≥ 35 ms longer with BBB (Coumel sign)', ['ORT', 'Free wall pathway on the side of the block ([[Kerr 1982]]).'], 'Septal pathway: 25 ms or less.']
+    ] },
+    { id: 'rEnd', group: 'How it ends', table: [
+      ['', 'AVNRT', 'ORT', 'AT'],
+      ['Ends with A', ['Block', 'Slow pathway (fast–slow: fast pathway).'], ['Block', 'AV node.'], ['Very unlikely', 'It must stop on the very beat that blocks.']],
+      ['Ends with V', ['Block', 'Fast pathway (atypical: slow pathway).'], ['Block', 'Accessory pathway.'], ['Possible', 'The focus stops, its last A still conducts.']]
+    ], list: [
+      ['AT can end with an A', 'AV block already present: 2:1, or adenosine, which stops some AT ([[Kall 1995]]).'],
+      ['Ends with V, yet not AT', 'a ventricular burst or a PVC stops it without an A ([[Knight 2000]]).'],
+      ['Typical AVNRT', 'A and V overlap. Look for a last A without an H.'],
+      ['AVNRT with 2:1 block', 'a last A does not show which pathway blocked.'],
+      ['Antidromic AVRT', 'reversed. Ends with A: accessory pathway; with V: AV node.']
+    ] }
+  ];
 
   const TEXT = {
     normal: {
@@ -2459,7 +2483,7 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
 
   function make(x, f, F) { return typeof x === 'function' ? x(f, F) : x; }
   function rowOf(kind, id, label, F) {
-    const f = F[kind], t = TEXT[kind][id] || SHARED[id], own = t && typeof t === 'object' ? t : { text: t };
+    const f = F[kind], t = TEXT[kind][id], own = t && typeof t === 'object' ? t : { text: t };
     let lead = make(own.lead || LEAD[id], f, F);
     if (!own.lead && likeNormal(id, f, F)) lead = 'Normal: ' + lead[0].toLowerCase() + lead.slice(1);
     return { id: id, label: label, lead: lead, text: make(own.text || DEFAULT[id], f, F) || '' };
@@ -2469,7 +2493,7 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
     const f = F[kind], T = TEXT[kind];
     const g = {
       kind: kind, title: NAMES[kind], circuit: [{ label: 'Anterograde conduction', text: T.down }, { label: 'Retrograde conduction', text: T.up }], dx: T.dx.map((x) => { const d = make(x, f, F); return { lead: d[0], text: d[1] }; }),
-      sections: SECTIONS.filter((s) => (!s.shared || f.t) && (!f.brady || (!s.tachy && rowsOf(s, kind, f).length))).map((s) => (s.tachy && !f.t
+      sections: SECTIONS.filter((s) => !f.brady || (!s.tachy && rowsOf(s, kind, f).length)).map((s) => (s.tachy && !f.t
         ? { id: s.id, group: s.group, title: s.title, rows: [], none: NO_TACHY }
         : { id: s.id, group: s.group, title: s.title, rows: rowsOf(s, kind, f).map((r) => rowOf(kind, r[0], r[1], F)) }))
     };
@@ -2496,10 +2520,10 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
       }) };
     }) };
   }
-  function refsIn(s) { const o = []; s.replace(/\[\[(.+?)\]\]/g, (m, id) => { if (o.indexOf(id) < 0) o.push(id); return m; }); return o.sort(); }
+  function refsIn(s) { const o = []; s.replace(/\[\[([^[\]"]+)\]\]/g, (m, id) => { if (o.indexOf(id) < 0) o.push(id); return m; }); return o.sort(); }
 
   const api = {
-    ORDER: ORDER, NAMES: NAMES, MENU: CASE_MENU, REFS: REFS, SECTIONS: SECTIONS, NO_TACHY: NO_TACHY, caseGuide: caseGuide, compareGuide: compareGuide
+    ORDER: ORDER, NAMES: NAMES, MENU: CASE_MENU, REFS: REFS, SECTIONS: SECTIONS, NO_TACHY: NO_TACHY, RULES: RULES, refsIn: refsIn, caseGuide: caseGuide, compareGuide: compareGuide
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.EPSGuide = api;
 })(this);
@@ -2613,7 +2637,8 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
       });
     }
   }
-  function spike(t, chamberCh, big) {
+  const SATURATION = 2, ARTIFACT = { spike: 3, perMa: 4, tau: 12, len: 120 };   // len stays below LAG
+  function spike(t, chamberCh, big, ma) {
     ensureCleared(t + 420);
     for (const c of CH) {
       const a = c.id === chamberCh ? 0 : (c.kind === 'ecg' ? (big ? 2.5 : 0.7) : (big ? 3 : 1.3));
@@ -2621,7 +2646,8 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
       addTo(c.data, t, (x) => (x >= 0 && x < 1.5 ? a : (x >= 1.5 && x < 3 ? -a * 0.5 : 0)), 0, 3);
     }
     if (chamberCh && chById[chamberCh]) {
-      addTo(chById[chamberCh].data, t, (x) => (x < 0 ? 0 : (x < 2 ? 4 : -1.5 * Math.exp(-(x - 2) / 6))), 0, 30);
+      const a = ARTIFACT, top = a.perMa * (ma == null ? 10 : ma);
+      addTo(chById[chamberCh].data, t, (x) => (x < 0 ? 0 : x < a.spike ? top : -top * Math.exp(-(x - a.spike) / a.tau)), 0, a.len);
     }
     if (big) for (const c of CH) addTo(c.data, t, (x) => (x < 0 ? 0 : 2.5 * Math.exp(-x / 60) * Math.cos(x / 25)), 0, 300);
   }
@@ -2643,7 +2669,8 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
   function onSim(type, rec) {
     if (type === 'act') onAct(rec);
     else if (type === 'stim') {
-      spike(rec.t, PACE_CHANNEL[rec.site], false);
+      const ch = S.stimSites[S.P[S.mode].site];   // both His channels pace one site: the artifact belongs on the one in use
+      spike(rec.t, CH_SITE[ch] === rec.site ? ch : PACE_CHANNEL[rec.site], false, rec.ma);
     } else if (type === 'shock') { spike(rec.t, null, true); S.tachy = false; setInduce(null); }
     else if (type === 'proto') {
       if (rec.type === 'start') { setStatus('Pacing ' + protoTitle(rec.proto), true); S.freezeAt = null; setInduce(null); }
@@ -2756,7 +2783,7 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
   function sample(c, i) {
     const k = ((i % RING) + RING) % RING;
     if (c.kind === 'ecg') return c.lead[0] * Dx[k] + c.lead[1] * Dy[k] + c.lead[2] * Dz[k] + c.data[k] + noise[k & 4095] * 0.2;
-    return c.data[k] + noise[(k * 7) & 4095];
+    return Math.max(-SATURATION, Math.min(SATURATION, c.data[k] + noise[(k * 7) & 4095]));
   }
   const TILE = 256;
   const REDRAW = 4;             // newest columns are drawn again: their right-hand neighbours were not final yet
@@ -3120,11 +3147,11 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
     $('btnInduce').disabled = busy || S.tachy;
     $('btnInduce').title = !busy && S.tachy ? 'A tachycardia is already running' : '';
     const say = !x ? '' : x.phase === 'pace' ? 'Pacing…' : x.phase === 'check' ? 'Watching…' : x.phase === 'wait' ? 'Wait a few seconds…'
-      : !x.ok ? 'No tachycardia induced' : x.self ? 'Tachycardia started' : 'Tachycardia induced';
-    $('induceSteps').innerHTML = x ? esc(x.how) + '<b' + (x.ok ? ' class="ok"' : '') + '>' + say + '</b>' : '';
+      : 'No tachycardia induced';
+    $('induceSteps').innerHTML = x ? esc(x.how) + '<b>' + say + '</b>' : '';
     followRhythm(); renderSteps();
   }
-  function induceDone(ok) { setInduce(Object.assign(S.induce, { phase: 'done', ok: ok })); if (ok) fillStep(); }
+  function induceDone(ok) { setInduce(ok ? null : Object.assign(S.induce, { phase: 'done' })); if (ok) fillStep(); }
 
   const stepFits = (i) => !!Pr.STEPS[i] && !!Pr.STEPS[i].tachy === S.tachy;
   function followRhythm() {
@@ -3190,7 +3217,7 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
     if (!S.live) goLive();
     if (pacingActive()) stopPacing();
     const r = Pr.induction(FACTS[S.kind]);
-    if (r.wait) { setInduce({ how: 'It starts by itself', phase: 'wait', self: true }); return; }
+    if (r.wait) { setInduce({ how: 'It starts by itself', phase: 'wait' }); return; }
     const P = S.P[r.mode], ch = Object.keys(CH_SITE).find((c) => CH_SITE[c] === r.site);
     setStimulator(r.mode, ch, Object.assign(r.mode === 'extra' ? { s1: r.s1, n: r.n, s2: r.s2 } : { cl: r.cl }, { ma: 10 }));
     S.sim.startProtocol(Object.assign(Pr.make(r.mode, r), { ma: P.ma }));
@@ -3736,24 +3763,30 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
 
   const Gd = window.EPSGuide, FACTS = window.EPS_FACTS;
   let guideKind = null;   // the case shown in the guide
+  let guideRules = false;  // Rules: what holds in every case, so it needs none and tells nothing about an unknown one
   let guideCmp = false, cmpKinds = [null, null];   // Compare: left and right column, null = no case chosen yet
   const guideOpen = () => !$('guideDlg').hidden;
   const secret = () => S.hidden && !S.revealed;
   const rich = (s) => esc(s).replace(/CS \d+-\d+|\d+–\d+|\b[SVAH](?:-[VAH])+\b/g, '<span class="nb">$&</span>').replace(/(\d) ms\b/g, '$1\u00a0ms').replace(/(&gt;|&lt;|≤|≥) (?=\d)/g, '$1\u00a0').replace(/\[\[(.+?)\]\]/g, (m, id) => '<a href="https://doi.org/' + Gd.REFS[id] + '" target="_blank" rel="noopener noreferrer">' + id + '</a>');
   const para = (cls, s) => (s ? '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + rich(s) + '</p>' : '');
 
+  const tcell = (x) => (Array.isArray(x) ? para('lead', x[0]) + para('', x[1]) : rich(x));
+  const table = (t) => '<table>' + t.map((r, i) => '<tr>' + r.map((x, k) => (i && k ? '<td>' + tcell(x) + '</td>' : '<th>' + rich(x) + '</th>')).join('') + '</tr>').join('') + '</table>';
+  const bullets = (l) => (l ? '<p class="lead gx">Exceptions</p><ul>' + l.map(([a, b]) => '<li><span class="lead">' + rich(a) + ':</span> ' + rich(b) + '</li>').join('') + '</ul>' : '');
+  const ruleSections = () => Gd.RULES.map((s) => ({ id: s.id, group: s.group, title: '', html: table(s.table) + bullets(s.list) }));
+  const body = (r) => para('lead', r.lead) + para('', r.text);
   const circuit = (x) => '<p><span class="sub">' + esc(x.label) + ':</span> ' + rich(x.text) + '</p>';
   const diagnosis = (g) => '<ol>' + g.dx.map((x) => '<li>' + para('lead', x.lead) + para('sub', x.text) + '</li>').join('') + '</ol>';
   const opening = (html) => [{ id: 'dx', group: 'Diagnostic criteria', title: '', html: html }];
 
   function guideSections(g) {
-    const row = (r) => '<div class="grow"><div>' + esc(r.label) + '</div><div>' + para('lead', r.lead) + para('', r.text) + '</div></div>';
+    const row = (r) => '<div class="grow"><div>' + esc(r.label) + '</div><div>' + body(r) + '</div></div>';
     return opening(diagnosis(g)).concat(
       g.sections.map((s) => ({ id: s.id, group: s.group, title: s.title, html: s.none ? para('sub', s.none) : s.rows.map(row).join('') })));
   }
   function compareSections(c) {
     const cols = (f) => '<div class="gcols">' + f.map((x) => '<div>' + x + '</div>').join('') + '</div>';
-    const cell = (x) => (x.none ? para('sub', x.none) : para('sub', x.during) + para('lead', x.lead) + para('', x.text));
+    const cell = (x) => (x.none ? para('sub', x.none) : para('sub', x.during) + body(x));
     const row = (r) => '<div class="crow' + (r.same ? ' same' : '') + '">' + (r.label ? '<div class="clabel">' + esc(r.label) + '</div>' : '') + cols(r.cells.map(cell)) + '</div>';
     return opening(cols(c.cases.map(diagnosis))).concat(
       c.sections.map((s) => ({ id: s.id, group: s.group, title: s.title, html: s.rows.map(row).join('') })));
@@ -3765,17 +3798,17 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
   }
   const headsHeight = () => { const h = $('guideText').querySelector('.gheads'); return h ? h.offsetHeight : 0; };
   function renderGuide(keepPlace) {
-    const kind = guideCmp ? cmpKinds.some(Boolean) : guideKind, text = $('guideText'), nav = $('guideNav'), place = keepPlace ? text.scrollTop : 0;
+    const kind = guideRules || (guideCmp ? cmpKinds.some(Boolean) : guideKind), text = $('guideText'), nav = $('guideNav'), place = keepPlace ? text.scrollTop : 0;
     $('guideCase').value = guideKind || '';
-    $('guidePick').style.visibility = guideCmp ? 'hidden' : '';   // it keeps its place, so the header does not change size
-    $('guideOne').setAttribute('aria-pressed', String(!guideCmp)); $('guideCmp').setAttribute('aria-pressed', String(guideCmp));
+    $('guidePick').style.visibility = guideCmp || guideRules ? 'hidden' : '';   // it keeps its place, so the header does not change size
+    $('guideOne').setAttribute('aria-pressed', String(!guideCmp && !guideRules)); $('guideRules').setAttribute('aria-pressed', String(guideRules)); $('guideCmp').setAttribute('aria-pressed', String(guideCmp));
     text.classList.toggle('cmp', guideCmp);
     nav.hidden = !kind; nav.innerHTML = '';
     const heads = guideCmp ? compareHeads() : '';
     if (kind) {
-      const g = guideCmp ? Gd.compareGuide(cmpKinds.filter(Boolean), FACTS) : Gd.caseGuide(guideKind, FACTS), secs = guideCmp ? compareSections(g) : guideSections(g);
+      const g = guideRules ? null : guideCmp ? Gd.compareGuide(cmpKinds.filter(Boolean), FACTS) : Gd.caseGuide(guideKind, FACTS), secs = guideRules ? ruleSections() : guideCmp ? compareSections(g) : guideSections(g);
       text.innerHTML = (guideCmp ? heads + '<div class="' + (cmpKinds.every(Boolean) ? '' : cmpKinds[0] ? 'ghalf' : 'ghalf right') + '">' + [0, 1].map((i) => '<div class="gcols">' + g.cases.map((x) => '<div>' + circuit(x.circuit[i]) + '</div>').join('') + '</div>').join('')
-        : '<h3>' + esc(g.title) + '</h3>' + g.circuit.map(circuit).join('')) + secs.map((s, i) => '<section data-sec="' + s.id + '">' + (i && secs[i - 1].group === s.group ? '' : '<h4>' + s.group + '</h4>') + (s.title ? '<h5>' + s.title + '</h5>' : '') + s.html + '</section>').join('') + (guideCmp ? '</div>' : '');
+        : guideRules ? '<h3>General rules</h3>' : '<h3>' + esc(g.title) + '</h3>' + g.circuit.map(circuit).join('')) + secs.map((s, i) => '<section data-sec="' + s.id + '">' + (i && secs[i - 1].group === s.group ? '' : '<h4>' + s.group + '</h4>') + (s.title ? '<h5>' + s.title + '</h5>' : '') + s.html + '</section>').join('') + (guideCmp ? '</div>' : '');
       let group = '';
       for (const s of secs) {
         if (s.title && s.group !== group) { const d = document.createElement('div'); d.textContent = s.group; nav.appendChild(d); }
@@ -3797,7 +3830,7 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
     for (const b of $('guideNav').querySelectorAll('button')) b.setAttribute('aria-current', String(b.dataset.to === cur.dataset.sec));
   }
   function openGuide() {
-    guideKind = secret() || !S.started ? null : S.kind; guideCmp = false;
+    guideKind = secret() || !S.started ? null : S.kind; guideCmp = guideRules = false;
     guideModal(true);
     renderGuide();
   }
@@ -3810,9 +3843,10 @@ window.EPS_SHOT = {"w":1280,"h":760,"at":{"home":[0.86,0.99,11.92,3.82],"view":[
   $('guideCmp').addEventListener('click', () => {
     if (guideCmp) return;
     if (guideKind && !cmpKinds.includes(guideKind)) cmpKinds[0] = guideKind;
-    guideCmp = true; renderGuide();
+    guideCmp = true; guideRules = false; renderGuide();
   });
-  $('guideOne').addEventListener('click', () => { if (guideCmp) { guideCmp = false; renderGuide(); } });
+  $('guideOne').addEventListener('click', () => { if (guideCmp || guideRules) { guideCmp = guideRules = false; renderGuide(); } });
+  $('guideRules').addEventListener('click', () => { if (!guideRules) { guideRules = true; guideCmp = false; renderGuide(); } });
   $('guideText').addEventListener('change', (e) => { if (e.target.dataset.col) { cmpKinds[+e.target.dataset.col] = e.target.value; renderGuide(true); } });
   $('guideText').addEventListener('scroll', markSection);
   $('guideClose').addEventListener('click', closeGuide);
